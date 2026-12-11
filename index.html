@@ -140,8 +140,6 @@ header{position:sticky; top:0; z-index:900;}
 #btnMenuAppCerrar{background:none; border:none; color:#fff; font-size:24px; line-height:1; padding:0 4px;}
 .drawer-label{font-size:10.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--gray-500); padding:14px 18px 6px;}
 #drawerApp .area-bar{background:none; padding:0 10px; display:flex; flex-direction:column; gap:3px;}
-#drawerApp .area-btn{background:#fff; color:var(--gray-700); border:1px solid var(--border); text-align:left; width:100%; padding:10px 12px; justify-content:flex-start;}
-#drawerApp .area-btn.active{background:var(--green-700); color:#fff; border-color:var(--green-700);}
 #drawerApp nav{width:auto; border:none; padding:0 10px; display:block; overflow:visible;}
 #drawerApp nav .group-label{display:block;}
 #drawerApp nav button.nav-item{width:100%; white-space:normal; margin-right:0;}
@@ -197,11 +195,6 @@ header{background:linear-gradient(90deg,#123020,#1d4a2c); padding:10px 16px; pad
 .drawer-label{color:#8a948c; font-size:10.5px; letter-spacing:.09em; padding:16px 20px 6px; display:flex; align-items:center; gap:8px;}
 .tag-admin{background:#f6e7b8; color:#6d5410; font-size:9.5px; letter-spacing:.04em; padding:2px 7px; border-radius:10px;}
 #drawerApp .area-bar{gap:2px; padding:0 10px;}
-#drawerApp .area-btn{border:none; background:transparent; color:#2d3a31; text-transform:none; letter-spacing:0; font-size:14px; font-weight:600; padding:10px 12px; border-radius:10px; gap:12px !important;}
-#drawerApp .area-btn > span{width:30px; height:30px; border-radius:9px; background:#e8f1ea; color:#245a36; align-items:center; justify-content:center;}
-#drawerApp .area-btn:hover{background:#eef4ef;}
-#drawerApp .area-btn.active{background:#e3f1e7; color:#16361f;}
-#drawerApp .area-btn.active > span{background:#245a36; color:#fff;}
 #drawerApp nav button.nav-item{border-radius:10px; padding:9px 12px; font-size:13.5px; color:#2d3a31;}
 #drawerApp nav button.nav-item.active{background:#e3f1e7; color:#16361f; font-weight:700; box-shadow:inset 3px 0 0 #2f7447;}
 #drawerApp nav .group-label{font-size:10.5px; color:#9aa39c; margin:12px 12px 4px;}
@@ -226,6 +219,53 @@ main:has(.adm-wrap){padding:0; max-width:none;}
 .adm-wrap{position:relative;}
 .adm-wrap iframe{display:block; width:100%; height:calc(100vh - 58px); height:calc(100dvh - 58px); border:0; background:#f4f7f3;}
 .adm-load{position:absolute; top:40px; left:0; right:0; text-align:center; color:#7a857d; font-size:13px;}
+/* ===== Menú por íconos con grupos desplegables (v6) ===== */
+#drawerApp{display:flex; flex-direction:column; padding-bottom:0; overflow:hidden;}
+.drawer-head{flex-shrink:0;}
+.dh-brand{display:flex; align-items:center; gap:9px; font-weight:800; letter-spacing:.06em; font-size:16px;}
+.dh-brand img{width:28px; height:28px; border-radius:8px;}
+.drawer-body{flex:1; overflow-y:auto; padding:10px 10px 14px;}
+.dm-sep{height:1px; background:#e6ebe5; margin:6px 8px;}
+.dm-row{width:100%; display:flex; align-items:center; gap:12px; border:none; background:transparent; padding:9px 10px; border-radius:12px; font-size:14.5px; font-weight:600; color:#25332a; text-align:left; text-transform:none; letter-spacing:0;}
+.dm-row:hover{background:#eef3ee;}
+.dm-row.active{background:#e6f1e9; color:#13321c;}
+.dm-tx{flex:1;}
+.dm-ic{width:34px; height:34px; border-radius:10px; display:inline-flex !important; align-items:center; justify-content:center; flex-shrink:0;}
+.dm-ic svg{width:18px; height:18px;}
+.c-home{background:#eef1ee; color:#3b4a40;}
+.c-campo{background:#e3f3e6; color:#23743d;}
+.c-primario{background:#f7ecdc; color:#9a5d17;}
+.c-transformacion{background:#efe7f7; color:#6b3fa0;}
+.c-agritec{background:#e3eef9; color:#2a64a5;}
+.c-agriquest{background:#ddf2f0; color:#137a70;}
+.c-admin{background:#fbf0cf; color:#8a6410;}
+.c-config{background:#eceeef; color:#4b5560;}
+.dm-row.active .dm-ic{box-shadow:0 0 0 2px #fff, 0 0 0 3.5px currentColor;}
+.dm-chev{color:#9aa49d; display:inline-flex; transition:transform .2s;}
+.dm-row.open .dm-chev{transform:rotate(90deg); color:#2f7447;}
+.dm-sub{margin:2px 0 8px 27px; padding-left:14px; border-left:2px solid #e3eae4;}
+.dm-sub[hidden]{display:none !important;}
+#drawerApp .dm-sub button.nav-item{width:100%; display:flex; align-items:center; gap:9px; border:none; background:none; text-align:left; padding:8px 10px; border-radius:9px; font-size:13.5px; color:#34433a; margin:1px 0;}
+#drawerApp .dm-sub button.nav-item:hover{background:#eef3ee;}
+#drawerApp .dm-sub button.nav-item.active{background:#e3f1e7; color:#13321c; font-weight:700; box-shadow:none;}
+#drawerApp .dm-sub .group-label{display:block; font-size:10px; letter-spacing:.07em; text-transform:uppercase; color:#a1aaa3; margin:10px 10px 3px;}
+#drawerApp .dm-sub .badge{margin-left:auto;}
+.dm-mi{display:inline-flex; color:#6b776f;}
+.btn-instalar{background:#eaf5ee !important; border:none !important; color:#13321c !important; font-weight:700;}
+/* tarjeta de usuario abajo */
+.drawer-foot{flex-shrink:0; position:relative; border-top:1px solid #e6ebe5; padding:8px 10px; padding-bottom:max(8px, env(safe-area-inset-bottom)); background:#fbfcfa;}
+.dm-user{width:100%; display:flex; align-items:center; gap:10px; border:none; background:transparent; padding:8px; border-radius:12px; text-align:left;}
+.dm-user:hover{background:#eef3ee;}
+.dm-av{width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,#2f7447,#16361f); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.dm-uinfo{flex:1; min-width:0; display:flex; flex-direction:column; line-height:1.25;}
+.dm-uinfo b{font-size:13.5px; color:#1d2a21; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.dm-uinfo small{font-size:11.5px; color:#7c877f; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.dm-umenu{position:absolute; left:10px; right:10px; bottom:calc(100% - 4px); background:#fff; border-radius:14px; box-shadow:0 10px 30px rgba(0,0,0,.18), 0 0 0 1px #e3e8e2; padding:6px; z-index:5;}
+.dm-umenu[hidden]{display:none;}
+.dm-umail{font-size:12px; color:#7c877f; padding:8px 10px 6px; border-bottom:1px solid #eef1ed; margin-bottom:4px; overflow:hidden; text-overflow:ellipsis;}
+.dm-umenu button{width:100%; display:flex; align-items:center; gap:10px; border:none; background:none; padding:9px 10px; border-radius:9px; font-size:13.5px; text-align:left;}
+.dm-umenu button:hover{background:#f1f5f1;}
+.dm-umenu button.danger{color:#b3382c;}
 .btn-file{display:inline-flex; align-items:center; gap:6px; padding:8px 12px; border-radius:var(--radius); cursor:pointer; font-size:13px;}
 .btn-file.primary{background:var(--green-700); color:#fff;}
 .btn-senamhi{font-size:12px; font-weight:600; padding:6px 10px; border:1px solid var(--green-600, #2a7a53); border-radius:6px; color:var(--green-700, #1f5c3f); text-decoration:none;}
@@ -286,37 +326,40 @@ main:has(.adm-wrap){padding:0; max-width:none;}
 </header>
 <div id="drawerOverlay"></div>
 <aside id="drawerApp" aria-label="Menú AGRIGIS">
-  <div class="drawer-head"><b>Menú AGRIGIS</b><button id="btnMenuAppCerrar" aria-label="Cerrar menú">&times;</button></div>
-  <div class="drawer-user"><div id="headerTitle">AGRIGIS</div><div id="predioSub">Cargando…</div></div>
-  <div style="padding:10px 10px 0;"><button class="drawer-home" id="btnPortada">Portada AGRIGIS</button></div>
-  <div class="drawer-label">Áreas</div>
-  <div class="area-bar" id="areaBar"></div>
-  <div class="drawer-label">Secciones</div>
-  <nav id="navList"></nav>
-  <div id="adminMenu" style="display:none;">
-    <div class="drawer-label">Administración <span class="tag-admin">Dueño</span></div>
-    <nav class="admin-nav">
-      <button class="nav-item" data-adm="resumen"><span>Resumen general</span></button>
-      <button class="nav-item" data-adm="cumplimiento"><span>Cumplimiento por predio</span></button>
-      <button class="nav-item" data-adm="predios"><span>Predios · Fincas</span></button>
-      <button class="nav-item" data-adm="unidades"><span>Unidades productivas</span></button>
-      <button class="nav-item" data-adm="primario"><span>Producción primaria</span></button>
-      <button class="nav-item" data-adm="transformacion"><span>Transformación</span></button>
-      <button class="nav-item" data-adm="productosTerminados"><span>Productos terminados</span></button>
-      <button class="nav-item" data-adm="agritec"><span>Técnicos AgriTec</span></button>
-      <button class="nav-item" data-adm="modulos"><span>Registros por módulo</span></button>
-      <button class="nav-item" data-adm="agriquest"><span>Mapas de todos</span></button>
-      <button class="nav-item" data-adm="campos"><span>Configurar formularios</span></button>
-      <button class="nav-item" data-adm="papelera"><span>Papelera</span></button>
-    </nav>
+  <div class="drawer-head"><span class="dh-brand"><img src="assets/logo.svg" alt="">AGRIGIS</span><button id="btnMenuAppCerrar" aria-label="Cerrar menú">&times;</button></div>
+  <div class="drawer-body">
+    <button class="dm-row" id="btnPortada"><span class="dm-ic c-home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span class="dm-tx">Portada</span></button>
+    <div class="dm-sep"></div>
+    <div id="areaBar"></div>
+    <nav id="navList" class="dm-sub" hidden></nav>
+    <div id="adminMenu" style="display:none;">
+      <button class="dm-row" data-grupo="admin"><span class="dm-ic c-admin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="dm-tx">Administración</span><span class="tag-admin">Dueño</span><span class="dm-chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
+      <nav class="dm-sub admin-nav" data-sub="admin" hidden>
+        <button class="nav-item" data-adm="resumen"><span>Resumen general</span></button><button class="nav-item" data-adm="cumplimiento"><span>Cumplimiento por predio</span></button><button class="nav-item" data-adm="predios"><span>Predios · Fincas</span></button><button class="nav-item" data-adm="unidades"><span>Unidades productivas</span></button><button class="nav-item" data-adm="primario"><span>Producción primaria</span></button><button class="nav-item" data-adm="transformacion"><span>Transformación</span></button><button class="nav-item" data-adm="productosTerminados"><span>Productos terminados</span></button><button class="nav-item" data-adm="agritec"><span>Técnicos AgriTec</span></button><button class="nav-item" data-adm="modulos"><span>Registros por módulo</span></button><button class="nav-item" data-adm="agriquest"><span>Mapas de todos</span></button><button class="nav-item" data-adm="campos"><span>Configurar formularios</span></button><button class="nav-item" data-adm="papelera"><span>Papelera</span></button>
+      </nav>
+    </div>
+    <button class="dm-row" data-grupo="config"><span class="dm-ic c-config"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="dm-tx">Configuración</span><span class="dm-chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
+    <div class="dm-sub" data-sub="config" hidden>
+      <button class="nav-item" id="btnAjustesArea"><span class="dm-mi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><span>Ajustes del área actual</span></button>
+      <button class="nav-item" id="btnBackup"><span class="dm-mi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></span><span>Descargar respaldo (JSON)</span></button>
+      <button class="nav-item" id="btnRestore"><span class="dm-mi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 20h16"/></svg></span><span>Importar respaldo (JSON)</span></button>
+      <input type="file" id="fileRestore" accept="application/json" style="display:none;">
+      <button class="nav-item btn-instalar" id="btnInstall"><span class="dm-mi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><span>Instalar AGRIGIS en este equipo</span></button>
+    </div>
   </div>
-  <div class="drawer-label">Mis datos</div>
-  <div class="drawer-tools">
-    <button id="btnBackup">Respaldo JSON</button>
-    <button id="btnRestore">Importar JSON</button>
-    <input type="file" id="fileRestore" accept="application/json" style="display:none;">
-    <button id="btnInstall" class="btn-instalar">📲 Instalar AGRIGIS en este equipo</button>
-    <button id="btnLogout" class="danger">Cerrar sesión</button>
+  <div class="drawer-foot">
+    <div class="dm-umenu" id="dmUserMenu" hidden>
+      <div class="dm-umail" id="dmUserMail"></div>
+      <button id="dmUserAjustes"><span class="dm-mi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>Mi configuración</button>
+      <button id="dmUserInstalar"><span class="dm-mi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>Instalar app</button>
+      <button id="btnLogout" class="danger"><span class="dm-mi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h10"/></svg></span>Cerrar sesión</button>
+    </div>
+    <button class="dm-user" id="dmUser">
+      <span class="dm-av" id="dmUserIni">·</span>
+      <span class="dm-uinfo"><b id="dmUserName">Usuario</b><small id="predioSub">Cargando…</small></span>
+      <span class="dm-chev up"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></span>
+    </button>
+    <span id="headerTitle" hidden></span>
   </div>
 </aside>
 <div class="layout">
@@ -975,18 +1018,47 @@ function renderPredioBar(){
   const prof = getPredioProfile(getCurrentPredio());
   const av = document.getElementById("avatarIni");
   if(av){ const n=(prof.nombre||currentUserName||"A").trim(); av.textContent = n.charAt(0).toUpperCase(); av.title = n; }
+  const nom=(prof.nombre||currentUserName||"Usuario").trim();
+  const ui=document.getElementById("dmUserIni"); if(ui) ui.textContent = nom.charAt(0).toUpperCase();
+  const un=document.getElementById("dmUserName"); if(un) un.textContent = nom;
+  const umail=document.getElementById("dmUserMail"); if(umail) umail.textContent = (sbUser && sbUser.email) ? sbUser.email : "";
   document.getElementById("headerTitle").textContent = "AGRIGIS · " + AREAS[currentArea].label;
   document.getElementById("predioSub").textContent =
-    `Usuario: ${prof.nombre||currentUserName||""} ${prof.dni?"(DNI "+prof.dni+")":""}${currentArea==="campo"?" · Predio: "+getCurrentPredio():""}`;
+    [getCurrentPredio() ? "Predio: "+getCurrentPredio() : "", window.esAdmin ? "Dueño" : ""].filter(Boolean).join(" · ");
 }
 
 function renderAreaBar(){
   const bar = document.getElementById("areaBar");
-  const NOMBRE_AREA = {campo:"Finca", primario:"Procesamiento primario", transformacion:"Transformación", agritec:"AgriTec · Técnicos", agriquest:"AgriQuest · Mapas y clima"};
-  bar.innerHTML = AREA_ORDER.map(a=>`<button class="area-btn ${a===currentArea?"active":""}" data-a="${a}" style="display:inline-flex; align-items:center; gap:6px;"><span style="display:inline-flex;">${AREAS[a].icon||""}</span> ${NOMBRE_AREA[a]||AREAS[a].label}</button>`).join("");
+  const NOMBRE_AREA = {campo:"Finca", primario:"Procesamiento primario", transformacion:"Transformación", agritec:"AgriTec", agriquest:"AgriQuest"};
+  const CHEV = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+  if(window.menuAbierto===undefined) window.menuAbierto = (currentModuleId==="portada" ? null : "area");
+  const abiertoArea = window.menuAbierto==="area";
+  const nav = document.getElementById("navList");
+  if(nav && bar.contains(nav)) bar.after(nav);   // sacarlo antes de redibujar para no perderlo
+  bar.innerHTML = AREA_ORDER.map(a=>`<button class="dm-row area-btn ${a===currentArea && currentModuleId!=="portada" && currentModuleId.indexOf("admin:")!==0 ?"active":""} ${a===currentArea && abiertoArea?"open":""}" data-a="${a}"><span class="dm-ic c-${a}">${AREAS[a].icon||""}</span><span class="dm-tx">${NOMBRE_AREA[a]||AREAS[a].label}</span><span class="dm-chev">${CHEV}</span></button>`).join("");
+  // Las secciones del área se despliegan justo debajo de su ícono
+  const activo = bar.querySelector(`[data-a="${currentArea}"]`);
+  if(activo) activo.after(nav);
+  nav.hidden = !abiertoArea;
   bar.querySelectorAll("button[data-a]").forEach(btn=>{
-    btn.onclick = ()=>{ currentArea = btn.dataset.a; currentModuleId="inicio"; renderAll(); };
+    btn.onclick = ()=>{
+      const a = btn.dataset.a;
+      if(a===currentArea && currentModuleId!=="portada" && currentModuleId.indexOf("admin:")!==0){
+        window.menuAbierto = (window.menuAbierto==="area") ? null : "area";
+        sincronizarMenu(); return;
+      }
+      currentArea = a; currentModuleId = "inicio"; window.menuAbierto = "area"; renderAll();
+    };
   });
+  sincronizarMenu();
+}
+/* Abre/cierra los grupos del menú (solo uno abierto a la vez) */
+function sincronizarMenu(){
+  const m = window.menuAbierto;
+  const nav = document.getElementById("navList"); if(nav) nav.hidden = (m!=="area");
+  document.querySelectorAll('#areaBar .dm-row').forEach(b=>b.classList.toggle("open", m==="area" && b.dataset.a===currentArea));
+  document.querySelectorAll('#drawerApp [data-grupo]').forEach(b=>b.classList.toggle("open", b.dataset.grupo===m));
+  document.querySelectorAll('#drawerApp [data-sub]').forEach(x=>x.hidden = (x.dataset.sub!==m));
 }
 
 function renderNav(){
@@ -2583,7 +2655,13 @@ function loadWeather(lat, lng){
 (function(){
   const d = document.getElementById("drawerApp"), ov = document.getElementById("drawerOverlay");
   if(!d) return;
-  const abrir = ()=>{ d.classList.add("open"); ov.classList.add("open"); };
+  const abrir = ()=>{
+    if(typeof currentModuleId==="string"){
+      window.menuAbierto = currentModuleId==="portada" ? null : (currentModuleId.indexOf("admin:")===0 ? "admin" : (currentModuleId==="config" ? (window.menuAbierto||"area") : "area"));
+      if(typeof sincronizarMenu==="function") sincronizarMenu();
+    }
+    d.classList.add("open"); ov.classList.add("open");
+  };
   const cerrar = ()=>{ d.classList.remove("open"); ov.classList.remove("open"); };
   window.cerrarMenuApp = cerrar;
   document.getElementById("btnMenuApp").addEventListener("click", ()=> d.classList.contains("open") ? cerrar() : abrir());
@@ -2629,9 +2707,25 @@ function loadWeather(lat, lng){
   window.addEventListener("appinstalled", ()=>{ [bi,bl].forEach(b=>b&&(b.style.display="none")); });
   ov.addEventListener("click", cerrar);
   document.addEventListener("keydown", e=>{ if(e.key==="Escape") cerrar(); });
-  // Elegir una sección o herramienta cierra el menú; elegir un área lo deja abierto para ver sus secciones.
+  // Grupos desplegables: Administración y Configuración
+  d.querySelectorAll("[data-grupo]").forEach(b=>b.addEventListener("click", ()=>{
+    window.menuAbierto = (window.menuAbierto===b.dataset.grupo) ? null : b.dataset.grupo;
+    if(typeof sincronizarMenu==="function") sincronizarMenu();
+  }));
+  // Ajustes del área actual
+  const irAjustes = ()=>{ if(currentModuleId==="portada" || currentModuleId.indexOf("admin:")===0){ currentArea = currentArea||"campo"; } currentModuleId="config"; window.menuAbierto="config"; renderAll(); };
+  document.getElementById("btnAjustesArea").addEventListener("click", irAjustes);
+  // Tarjeta de usuario (abajo)
+  const um = document.getElementById("dmUserMenu");
+  document.getElementById("dmUser").addEventListener("click", (e)=>{ e.stopPropagation(); um.hidden = !um.hidden; });
+  document.getElementById("dmUserAjustes").addEventListener("click", irAjustes);
+  document.getElementById("dmUserInstalar").addEventListener("click", ()=>bi.click());
+  d.addEventListener("click", e=>{ if(!um.hidden && !e.target.closest(".drawer-foot")) um.hidden = true; });
+  // Elegir una opción final cierra el menú; tocar un ícono solo despliega/recoge
   d.addEventListener("click", e=>{
-    if(e.target.closest(".nav-item") || e.target.closest(".drawer-tools button")){ setTimeout(cerrar, 0); window.scrollTo({top:0}); }
+    if(e.target.closest(".dm-sub button") || e.target.closest("#btnPortada") || e.target.closest(".dm-umenu button")){
+      um.hidden = true; setTimeout(cerrar, 0); window.scrollTo({top:0});
+    }
   });
 })();
 </script>
