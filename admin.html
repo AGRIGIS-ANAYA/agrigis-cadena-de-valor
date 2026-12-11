@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AGRIGIS · Panel de Administrador</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="src/core/agrigis_database_core.js"></script>
+<script src="src/core/database.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -79,10 +81,16 @@
     <div id="statusMsg">Cargando datos…</div>
     <div class="tabs">
       <button class="tab-btn active" data-tab="resumen">Resumen general</button>
+<button class="tab-btn" data-tab="predios">Predios · Fincas</button>
       <button class="tab-btn" data-tab="agritec">AgriTec · Técnicos</button>
       <button class="tab-btn" data-tab="modulos">Por módulo (Finca / Primario / Transformación)</button>
       <button class="tab-btn" data-tab="agriquest">AgriQuest · Mapas</button>
       <button class="tab-btn" data-tab="campos">Configurar campos</button>
+<button class="tab-btn" data-tab="unidades">Unidades productivas</button>
+<button class="tab-btn" data-tab="primario">Producción Primaria</button>
+<button class="tab-btn" data-tab="transformacion">Transformación</button>
+<button class="tab-btn" data-tab="productosTerminados">Productos Terminados</button>
+<button class="tab-btn" data-tab="papelera">Papelera</button>
       <button class="tab-btn" data-tab="cumplimiento">Cumplimiento por predio</button>
     </div>
     <div id="tabContent"></div>
@@ -380,6 +388,9 @@ const AREA_ORDER = ["campo","primario","transformacion","agritec","agriquest"];
 const SUPABASE_URL = "https://ldsencyeydodpgtmddji.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_OQd40jQcb-4OIryN8IaKHQ_k9GCdejW";
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+window.sb = sb;
+
+DB.init(sb);
 
 let allRows = [];      // filas crudas de agrigis_kv
 let allPerfiles = [];  // filas de agrigis_perfiles
@@ -912,10 +923,16 @@ function renderCumplimiento(container){
 function renderTab(){
   const container = document.getElementById("tabContent");
   if(currentTab==="resumen") renderResumen(container);
+else if(currentTab==="predios") renderPredios(container);
   else if(currentTab==="agritec") renderAgritec(container);
   else if(currentTab==="modulos") renderModulos(container);
   else if(currentTab==="agriquest") renderAgriquest(container);
   else if(currentTab==="campos") renderCampos(container);
+  else if(currentTab==="primario") renderPrimario(container);
+else if(currentTab==="transformacion") renderTransformacion(container);
+else if(currentTab==="productosTerminados") renderProductosTerminados(container);
+  else if(currentTab==="unidades") renderUnidadesProductivas(container);
+  else if(currentTab==="papelera") renderPapelera(container);
   else if(currentTab==="cumplimiento") renderCumplimiento(container);
 }
 
@@ -950,16 +967,38 @@ async function entrarAlPanel(user){
   document.getElementById("dashboardWrap").style.display="block";
   document.getElementById("adminWho").textContent = user.email;
   const ok = await cargarTodo();
+  // v2: sincroniza Predios/Unidades/Primario/Transformación/Productos con Supabase
+  try{ await hidratarDB(sb); }catch(e){ console.error("hidratarDB", e); }
   if(ok) renderTab();
 }
 
 (async function checkSession(){
+  // v2: espera a que carguen todos los módulos de src/admin/ (se incluyen
+  // al final de la página) antes de dibujar cualquier pestaña.
+  if(document.readyState !== "complete"){
+    await new Promise(r=>window.addEventListener("load", r, {once:true}));
+  }
   const { data } = await sb.auth.getSession();
   if(data && data.session && data.session.user){
     await entrarAlPanel(data.session.user);
   }
 })();
 </script>
-
+<script src="src/admin/entities.js"></script>
+<script src="src/admin/dashboard.js"></script>
+<script src="src/admin/predios.js"></script>
+<script src="src/admin/campos.js"></script>
+<script src="src/admin/primario.js"></script>
+<script src="src/admin/transformacion.js"></script>
+<script src="src/admin/productos_terminados.js"></script>
+<script src="src/admin/users.js"></script>
+<script src="src/admin/roles.js"></script>
+<script src="src/admin/licenses.js"></script>
+<script src="src/admin/papelera.js"></script>
 
 </html>
+
+
+
+
+

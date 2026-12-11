@@ -2212,5 +2212,13 @@ function loadWeather(lat, lng){
   } else fetchFor(-12.63,-73.77);
 }
 </script>
+<script>
+/* PWA v2 (2026-12-10): registra el service worker (antes nunca se registraba) */
+if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){
+  window.addEventListener("load", ()=>{
+    navigator.serviceWorker.register("./service-worker.js").catch(e=>console.warn("SW no registrado:", e));
+  });
+}
+</script>
 </body>
 </html>

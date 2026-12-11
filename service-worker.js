@@ -1,46 +1,99 @@
-// This is the "Offline page" service worker
+/* =====================================
+   AGRIGIS · Service Worker v2 (2026-12-10)
+   - Funciona en GitHub Pages (subcarpeta) y Netlify: rutas relativas.
+   - Páginas: red primero; sin conexión, copia guardada.
+   - Librerías CDN (Leaflet, Supabase JS, XLSX, jsPDF...): caché primero.
+   - NUNCA guarda en caché llamadas a Supabase (datos y login) ni
+     teselas de mapas (demasiado pesadas).
+   (La versión anterior pedía "ToDo-replace-this-name.html", que no
+   existe, por lo que nunca se instalaba; además no estaba registrada.)
+===================================== */
 
-importScripts('https://storage.googleapis.com/workbox-cdn/releases/5.1.2/workbox-sw.js');
+const VERSION = "agrigis-v2-20261210";
+const SHELL = [
+  "./",
+  "./index.html",
+  "./admin.html",
+  "./manifest.json",
+  "./AGRIGIS_icono_192.png"
+];
+const CDN_HOSTS = ["cdn.jsdelivr.net", "cdnjs.cloudflare.com", "unpkg.com"];
 
-const CACHE = "pwabuilder-page";
-
-// TODO: replace the following with the correct offline fallback page i.e.: const offlineFallbackPage = "offline.html";
-const offlineFallbackPage = "ToDo-replace-this-name.html";
-
-self.addEventListener("message", (event) => {
-  if (event.data && event.data.type === "SKIP_WAITING") {
-    self.skipWaiting();
-  }
-});
-
-self.addEventListener('install', async (event) => {
+self.addEventListener("install", (event)=>{
   event.waitUntil(
-    caches.open(CACHE)
-      .then((cache) => cache.add(offlineFallbackPage))
+    caches.open(VERSION).then(cache =>
+      // allSettled: si un archivo falla, el resto igual se guarda
+      Promise.allSettled(SHELL.map(u => cache.add(u)))
+    ).then(()=>self.skipWaiting())
   );
 });
 
-if (workbox.navigationPreload.isSupported()) {
-  workbox.navigationPreload.enable();
-}
+self.addEventListener("activate", (event)=>{
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))
+    ).then(()=>self.clients.claim())
+  );
+});
 
-self.addEventListener('fetch', (event) => {
-  if (event.request.mode === 'navigate') {
-    event.respondWith((async () => {
-      try {
-        const preloadResp = await event.preloadResponse;
+self.addEventListener("message", (event)=>{
+  if(event.data && event.data.type === "SKIP_WAITING") self.skipWaiting();
+});
 
-        if (preloadResp) {
-          return preloadResp;
+self.addEventListener("fetch", (event)=>{
+  const req = event.request;
+  if(req.method !== "GET") return;
+  const url = new URL(req.url);
+
+  // Datos, autenticación y fotos de Supabase: siempre en línea.
+  if(url.hostname.endsWith("supabase.co")) return;
+
+  // Navegación (abrir index.html / admin.html)
+  if(req.mode === "navigate"){
+    event.respondWith((async ()=>{
+      try{
+        const resp = await fetch(req);
+        const cache = await caches.open(VERSION);
+        cache.put(req, resp.clone());
+        return resp;
+      }catch(e){
+        return (await caches.match(req)) ||
+               (await caches.match("./index.html")) ||
+               new Response("Sin conexión", {status:503, headers:{"Content-Type":"text/plain; charset=utf-8"}});
+      }
+    })());
+    return;
+  }
+
+  // Librerías de CDN: caché primero
+  if(CDN_HOSTS.includes(url.hostname)){
+    event.respondWith((async ()=>{
+      const hit = await caches.match(req);
+      if(hit) return hit;
+      const resp = await fetch(req);
+      if(resp && (resp.ok || resp.type === "opaque")){
+        const cache = await caches.open(VERSION);
+        cache.put(req, resp.clone());
+      }
+      return resp;
+    })());
+    return;
+  }
+
+  // Archivos propios (js, css, imágenes): red primero, caché si no hay conexión
+  if(url.origin === self.location.origin){
+    event.respondWith((async ()=>{
+      try{
+        const resp = await fetch(req);
+        if(resp && resp.ok){
+          const cache = await caches.open(VERSION);
+          cache.put(req, resp.clone());
         }
-
-        const networkResp = await fetch(event.request);
-        return networkResp;
-      } catch (error) {
-
-        const cache = await caches.open(CACHE);
-        const cachedResp = await cache.match(offlineFallbackPage);
-        return cachedResp;
+        return resp;
+      }catch(e){
+        const hit = await caches.match(req);
+        if(hit) return hit;
+        throw e;
       }
     })());
   }
