@@ -2788,9 +2788,9 @@ function loadWeather(lat, lng){
   window.addEventListener("beforeinstallprompt", e=>{ e.preventDefault(); promptInstalar = e; });
   const pasos = ()=>{
     if(esIOS) return ["Abre esta página en <b>Safari</b>.", "Toca el botón <b>Compartir</b> (cuadro con flecha ↑).", "Elige <b>Agregar a pantalla de inicio</b> → <b>Agregar</b>."];
-    if(esAndroid && esOpera) return ["Toca el menú <b>⋮</b> (abajo o arriba a la derecha).", "Elige <b>Agregar a pantalla de inicio</b> / <b>Instalar</b>.", "Recomendado: abre la página en <b>Chrome</b> para la mejor experiencia."];
-    if(esAndroid && esSamsung) return ["Toca el menú <b>☰</b> abajo a la derecha.", "Elige <b>Agregar página a</b> → <b>Pantalla de inicio</b>."];
-    if(esAndroid) return ["Abre esta página en <b>Chrome</b>.", "Toca el menú <b>⋮</b> arriba a la derecha.", "Elige <b>Instalar aplicación</b> (o <b>Agregar a pantalla principal</b>)."];
+    if(esAndroid && esOpera) return ["Opera crea un acceso directo con su propio logo.", "Para tener el ícono de AGRIGIS limpio, abre esta página en <b>Chrome</b>.", "En Chrome: menú <b>⋮</b> → <b>Instalar aplicación</b>."];
+    if(esAndroid && esSamsung) return ["Toca el menú <b>☰</b> abajo a la derecha.", "Elige <b>Agregar página a</b> → <b>Pantalla de inicio</b> (o <b>Instalar</b> si aparece).", "Para el ícono limpio de AGRIGIS se recomienda <b>Chrome</b>: menú ⋮ → Instalar aplicación."];
+    if(esAndroid) return ["Abre esta página en <b>Chrome</b>.", "Toca el menú <b>⋮</b> arriba a la derecha.", "Elige <b>Instalar aplicación</b> y confirma <b>Instalar</b>.", "<b>No uses</b> \"Agregar a pantalla principal\": esa opción crea un acceso directo con el logo de Chrome."];
     if(esOpera) return ["En Opera para PC no se instala como app.", "Abre esta página en <b>Chrome</b> o <b>Edge</b> y pulsa el ícono <b>⊕ Instalar</b> en la barra de direcciones."];
     return ["Pulsa el ícono <b>⊕ Instalar</b> a la derecha de la barra de direcciones,", "o abre el menú <b>⋮</b> → <b>Guardar y compartir</b> → <b>Instalar página como aplicación</b>."];
   };

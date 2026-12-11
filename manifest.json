@@ -1,13 +1,13 @@
 {
-  "id": "./index.html",
+  "id": "./",
   "name": "AGRIGIS · Cadena de Valor",
   "short_name": "AGRIGIS",
   "description": "Registra tus actividades y conoce la trazabilidad de tu cultivo: BPA de campo, mapas GPS, monitoreo técnico y trazabilidad del cacao.",
   "lang": "es-PE",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#0f2a1a",
   "theme_color": "#1f5c3f",
   "categories": [
