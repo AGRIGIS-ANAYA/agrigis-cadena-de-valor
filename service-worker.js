@@ -9,13 +9,13 @@
    existe, por lo que nunca se instalaba; además no estaba registrada.)
 ===================================== */
 
-const VERSION = "agrigis-v12-20261211";  // cambiar en cada publicación importante
+const VERSION = "agrigis-v13-20261211";  // cambiar en cada publicación importante
 const SHELL = [
   "./",
   "./index.html",
   "./admin.html",
   "./manifest.json",
-  "./assets/logo.svg",
+  "./assets/logo.png",
   "./assets/icon-192.png",
   "./assets/icon-512.png",
   "./assets/portada_cacao.jpg"
