@@ -169,6 +169,14 @@ main{margin:0 auto;}
   .hero-txt{padding:0 18px 96px;}
 }
 main:has(.hero){padding:12px; max-width:none;}
+.am-tools{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--gray-500); margin-bottom:8px;}
+.am-tools button{font-size:12px; padding:6px 10px;}
+.am-wrap{position:relative; background:#eef3ef; border-radius:10px; overflow:hidden;}
+.am-map{height:72vh; min-height:380px; background:#eef3ef;}
+.am-wrap:fullscreen .am-map, .am-wrap.am-full .am-map{height:100vh;}
+.am-wrap.am-full{position:fixed; inset:0; z-index:2000; border-radius:0;}
+.btn-file{display:inline-flex; align-items:center; gap:6px; padding:8px 12px; border-radius:var(--radius); cursor:pointer; font-size:13px;}
+.btn-file.primary{background:var(--green-700); color:#fff;}
 .btn-senamhi{font-size:12px; font-weight:600; padding:6px 10px; border:1px solid var(--green-600, #2a7a53); border-radius:6px; color:var(--green-700, #1f5c3f); text-decoration:none;}
 </style>
 </head>
@@ -1509,61 +1517,105 @@ function openFieldConfig(moduleId){
 <script>
 /* ================= Agromapa (solo área Campo) ================= */
 function renderAgromapa(main){
+  /* v2 (2026-12-11): el mapa se sube en su resolución ORIGINAL (sin reducir ni
+     recomprimir) y se ve en un visor con zoom, arrastre y pantalla completa. */
   const img = getAgromapaImg();
   const sectores = getSectores();
   main.innerHTML = `
-    <div class="module-head"><div><h2>Agromapa</h2><p>Sube la imagen de tu predio y marca los sectores.</p></div>
-    <div class="toolbar"><input type="file" id="agromapaFile" accept="image/*"><button id="btnIrAgriQuest">Diseñar / dibujar área con GPS real</button></div></div>
-    <div class="card">
-      ${img ? `<div class="mapwrap" id="mapWrap"><img src="${img}" id="mapImg">${sectores.map(s=>`<div class="pin" style="left:${s.x}%; top:${s.y}%;">${s.codigo}</div>`).join("")}</div>
-      <p style="font-size:12px; color:var(--gray-500); margin-top:8px;">Toca la imagen para agregar un pin de sector.</p>`
-      : `<div class="empty">Aún no subes la imagen de tu predio.</div>`}
+    <div class="module-head"><div><h2>Agromapa</h2><p>Sube el plano de tu predio en alta resolución y marca los sectores.</p></div>
+    <div class="toolbar">
+      <label class="btn-file primary">📤 Subir mapa (alta resolución)<input type="file" id="agromapaFile" accept="image/png,image/jpeg,image/webp" hidden></label>
+      <button id="btnIrAgriQuest">Dibujar área con GPS</button>
+    </div></div>
+    <div id="agromapaEstado" style="font-size:12.5px; color:var(--gray-500); margin:-4px 0 8px;"></div>
+    <div class="card" style="padding:10px;">
+      ${img ? `
+      <div class="am-tools">
+        <span>🔍 Pellizca o usa la rueda para acercar · arrastra para moverte</span>
+        <span style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button id="amPin" title="Agregar un pin de sector">📍 Agregar sector</button>
+          <button id="amFull" title="Pantalla completa">⛶ Pantalla completa</button>
+          <a href="${img}" target="_blank" rel="noopener" download="agromapa"><button>⬇ Original</button></a>
+        </span>
+      </div>
+      <div id="amWrap" class="am-wrap"><div id="amMap" class="am-map"></div></div>`
+      : `<div class="empty">Aún no subes el plano de tu predio.<br><small>Sube el archivo original (PNG o JPG, hasta 25 MB) para que se vea nítido.</small></div>`}
     </div>
     <div class="card"><b>Sectores registrados</b><div style="margin-top:8px;">
       ${sectores.length===0 ? '<p style="font-size:12.5px; color:var(--gray-500);">Ninguno todavía.</p>' :
-        sectores.map((s,i)=>`<div class="cfg-row"><span>${s.codigo} ${s.nota?"— "+s.nota:""}</span><button data-idx="${i}" class="danger">Quitar</button></div>`).join("")}
+        sectores.map((s,i)=>`<div class="cfg-row"><span>${s.codigo} ${s.nota?"— "+s.nota:""}</span><button data-idx="${i}" class="danger am-del">Quitar</button></div>`).join("")}
     </div></div>`;
   document.getElementById("btnIrAgriQuest").onclick = ()=>{ currentArea="agriquest"; currentModuleId="inicio"; renderAll(); };
-  document.getElementById("agromapaFile").onchange = (e)=>{
+  const estado = document.getElementById("agromapaEstado");
+
+  // ---- Subida en resolución original ----
+  document.getElementById("agromapaFile").onchange = async (e)=>{
     const file = e.target.files[0]; if(!file) return;
-    const img2 = new Image(); const reader = new FileReader();
-    reader.onload = (ev)=>{
-      img2.onload = async ()=>{
-        const canvas = document.createElement("canvas");
-        const maxDim = 2600; let w=img2.width, h=img2.height;
-        if(w>maxDim || h>maxDim){ const ratio=Math.min(maxDim/w, maxDim/h); w=w*ratio; h=h*ratio; }
-        canvas.width=w; canvas.height=h;
-        canvas.getContext("2d").drawImage(img2,0,0,w,h);
-        const dataUrl = canvas.toDataURL("image/jpeg",0.92);
-        try{
-          const blob = await (await fetch(dataUrl)).blob();
-          const filePath = `${slug(getCurrentPredio())}/agromapa/${Date.now()}.jpg`;
-          const { error: upErr } = await sb.storage.from("fotos").upload(filePath, blob, { contentType:"image/jpeg", upsert:true });
-          if(upErr) throw upErr;
-          const { data: pub } = sb.storage.from("fotos").getPublicUrl(filePath);
-          setAgromapaImg(pub.publicUrl);
-        }catch(err){
-          setAgromapaImg(dataUrl); // respaldo local si falla la subida (sin conexión)
-        }
-        renderAgromapa(main);
-      };
-      img2.src = ev.target.result;
-    };
-    reader.readAsDataURL(file);
+    if(file.size > 25*1024*1024){ alert("El archivo pesa más de 25 MB. Expórtalo en PNG/JPG de menor peso (unos 6000 px de ancho es suficiente)."); return; }
+    estado.textContent = `Subiendo mapa original (${(file.size/1048576).toFixed(1)} MB)…`;
+    const ext = (file.name.split(".").pop()||"jpg").toLowerCase();
+    try{
+      const filePath = `${slug(getCurrentPredio())}/agromapa/${Date.now()}.${ext}`;
+      const { error: upErr } = await sb.storage.from("fotos").upload(filePath, file, { contentType:file.type||"image/jpeg", upsert:true, cacheControl:"31536000" });
+      if(upErr) throw upErr;
+      const { data: pub } = sb.storage.from("fotos").getPublicUrl(filePath);
+      setAgromapaImg(pub.publicUrl);
+      estado.textContent = "✓ Mapa subido en su resolución original.";
+    }catch(err){
+      // Sin conexión: se guarda una copia reducida en el equipo (el original se debe volver a subir con internet)
+      estado.textContent = "Sin conexión: se guardó una copia reducida en este equipo. Vuelve a subir el original cuando tengas internet.";
+      const url = URL.createObjectURL(file); const im = new Image();
+      await new Promise(r=>{ im.onload=r; im.src=url; });
+      const max=2600, k=Math.min(1, max/Math.max(im.width,im.height));
+      const c=document.createElement("canvas"); c.width=im.width*k; c.height=im.height*k;
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      try{ setAgromapaImg(c.toDataURL("image/jpeg",0.9)); }catch(e2){ alert("No hay espacio en el equipo para guardar el mapa sin conexión."); }
+      URL.revokeObjectURL(url);
+    }
+    renderAgromapa(main);
   };
-  const mapImg = document.getElementById("mapImg");
-  if(mapImg){
-    mapImg.addEventListener("click",(e)=>{
-      const rect = mapImg.getBoundingClientRect();
-      const x = ((e.clientX-rect.left)/rect.width*100).toFixed(1);
-      const y = ((e.clientY-rect.top)/rect.height*100).toFixed(1);
-      const codigo = prompt("Código de sector (ej. EA-01):"); if(!codigo) return;
-      const nota = prompt("Nota (opcional):")||"";
-      const list = getSectores(); list.push({codigo, nota, x, y}); setSectores(list);
-      renderAgromapa(main);
-    });
+
+  // ---- Visor con zoom (Leaflet en modo imagen) ----
+  if(img && window.L && L.map){
+    const im = new Image();
+    im.onload = ()=>{
+      const w = im.naturalWidth, h = im.naturalHeight;
+      const bounds = [[0,0],[h,w]];
+      const map = L.map("amMap", { crs:L.CRS.Simple, minZoom:-6, maxZoom:3, zoomSnap:0.25, zoomDelta:0.5, attributionControl:false, maxBounds:[[-h*0.2,-w*0.2],[h*1.2,w*1.2]] });
+      L.imageOverlay(img, bounds).addTo(map);
+      map.fitBounds(bounds);
+      map.setMinZoom(map.getZoom()-1);
+      estado.textContent = estado.textContent || `Resolución del mapa: ${w} × ${h} px`;
+      const icono = (t)=>L.divIcon({className:"", html:`<div class="pin">${t}</div>`, iconSize:null});
+      sectores.forEach(s=>{
+        const lat = h - (parseFloat(s.y)/100)*h, lng = (parseFloat(s.x)/100)*w;
+        L.marker([lat,lng], {icon:icono(s.codigo)}).addTo(map).bindPopup(`<b>${s.codigo}</b>${s.nota?"<br>"+s.nota:""}`);
+      });
+      let modoPin = false;
+      const bPin = document.getElementById("amPin");
+      bPin.onclick = ()=>{ modoPin=!modoPin; bPin.classList.toggle("primary", modoPin); bPin.textContent = modoPin ? "📍 Toca el mapa…" : "📍 Agregar sector"; };
+      map.on("click", (e)=>{
+        if(!modoPin) return;
+        const x = (e.latlng.lng/w*100).toFixed(2), y = ((h-e.latlng.lat)/h*100).toFixed(2);
+        if(x<0||x>100||y<0||y>100) return;
+        const codigo = prompt("Código de sector (ej. EA-01):"); if(!codigo) return;
+        const nota = prompt("Nota (opcional):")||"";
+        const list = getSectores(); list.push({codigo, nota, x, y}); setSectores(list);
+        renderAgromapa(main);
+      });
+      const wrap = document.getElementById("amWrap");
+      document.getElementById("amFull").onclick = ()=>{
+        if(document.fullscreenElement){ document.exitFullscreen(); }
+        else if(wrap.requestFullscreen){ wrap.requestFullscreen(); }
+        else { wrap.classList.toggle("am-full"); }   // iPhone: pantalla completa simulada
+        setTimeout(()=>map.invalidateSize(), 300);
+      };
+      document.addEventListener("fullscreenchange", ()=>setTimeout(()=>map.invalidateSize(),200));
+    };
+    im.onerror = ()=>{ estado.textContent = "No se pudo cargar el mapa. Revisa tu conexión."; };
+    im.src = img;
   }
-  main.querySelectorAll('.card button.danger').forEach(btn=>{
+  main.querySelectorAll('.am-del').forEach(btn=>{
     btn.onclick = ()=>{ const list=getSectores(); list.splice(parseInt(btn.dataset.idx),1); setSectores(list); renderAgromapa(main); };
   });
 }
