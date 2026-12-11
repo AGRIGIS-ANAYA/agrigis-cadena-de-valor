@@ -177,6 +177,8 @@ main:has(.hero){padding:12px; max-width:none;}
 .am-wrap.am-full{position:fixed; inset:0; z-index:2000; border-radius:0;}
 .am-prog{height:8px; background:#e1ebe4; border-radius:4px; margin-top:6px; overflow:hidden;}
 .am-prog i{display:block; height:100%; background:var(--green-600); transition:width .2s;}
+.modal-overlay{z-index:3000 !important;}
+.btn-instalar{background:#e9f4ee !important; border:1px solid var(--green-600) !important; color:var(--green-900) !important; font-weight:700;}
 .btn-file{display:inline-flex; align-items:center; gap:6px; padding:8px 12px; border-radius:var(--radius); cursor:pointer; font-size:13px;}
 .btn-file.primary{background:var(--green-700); color:#fff;}
 .btn-senamhi{font-size:12px; font-weight:600; padding:6px 10px; border:1px solid var(--green-600, #2a7a53); border-radius:6px; color:var(--green-700, #1f5c3f); text-decoration:none;}
@@ -196,6 +198,7 @@ main:has(.hero){padding:12px; max-width:none;}
     <div id="authError" style="display:none; color:var(--red-600); font-size:12px; margin-bottom:10px;"></div>
     <button class="primary" id="btnAuthLogin" style="width:100%;">Entrar</button>
     <p style="font-size:11px; color:var(--gray-500); margin-top:10px;">El acceso es solo por invitación. Si no tienes cuenta, contacta al administrador.</p>
+    <button id="btnInstallLogin" class="btn-instalar" style="width:100%; margin-top:6px;">📲 Instalar AGRIGIS en este celular</button>
   </div>
 </div>
 
@@ -245,7 +248,7 @@ main:has(.hero){padding:12px; max-width:none;}
     <button id="btnBackup">Respaldo JSON</button>
     <button id="btnRestore">Importar JSON</button>
     <input type="file" id="fileRestore" accept="application/json" style="display:none;">
-    <button id="btnInstall" style="display:none;">📲 Instalar AGRIGIS en este equipo</button>
+    <button id="btnInstall" class="btn-instalar">📲 Instalar AGRIGIS en este equipo</button>
     <button id="btnLogout" class="danger">Cerrar sesión</button>
   </div>
 </aside>
@@ -1540,7 +1543,7 @@ function renderAgromapa(main){
         <span style="display:flex; gap:6px; flex-wrap:wrap;">
           <button id="amPin" title="Agregar un pin de sector">📍 Agregar sector</button>
           <button id="amFull" title="Pantalla completa">⛶ Pantalla completa</button>
-          <a href="${img}" target="_blank" rel="noopener" download="agromapa"><button>⬇ Original</button></a>
+          <a href="${img}" target="_blank" rel="noopener" download="agromapa"><button>⬇ ${getAgromapaTiles() ? "Descargar imagen" : "Original"}</button></a>
         </span>
       </div>
       <div id="amWrap" class="am-wrap"><div id="amMap" class="am-map"></div></div>`
@@ -2491,18 +2494,41 @@ function loadWeather(lat, lng){
   const irPortada = ()=>{ currentArea="campo"; currentModuleId="portada"; if(typeof renderAll==="function") renderAll(); cerrar(); window.scrollTo({top:0}); };
   document.getElementById("btnHome").addEventListener("click", irPortada);
   document.getElementById("btnPortada").addEventListener("click", irPortada);
-  /* Instalar como app (PWA) */
+  /* Instalar como app (PWA) — botón siempre visible si aún no está instalada */
   let promptInstalar = null;
   const bi = document.getElementById("btnInstall");
-  const esIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const bl = document.getElementById("btnInstallLogin");
+  const ua = navigator.userAgent;
+  const esIOS = /iphone|ipad|ipod/i.test(ua);
+  const esAndroid = /android/i.test(ua);
+  const esOpera = /OPR\/|Opera/i.test(ua);
+  const esSamsung = /SamsungBrowser/i.test(ua);
   const instalada = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-  window.addEventListener("beforeinstallprompt", e=>{ e.preventDefault(); promptInstalar = e; if(!instalada) bi.style.display="block"; });
-  if(esIOS && !instalada) bi.style.display="block";
-  bi.addEventListener("click", async ()=>{
-    if(promptInstalar){ promptInstalar.prompt(); await promptInstalar.userChoice; promptInstalar=null; bi.style.display="none"; }
-    else if(esIOS){ alert("En iPhone: toca el botón Compartir (cuadro con flecha) y elige \"Agregar a pantalla de inicio\"."); }
-  });
-  window.addEventListener("appinstalled", ()=>{ bi.style.display="none"; });
+  [bi, bl].forEach(b=>{ if(b) b.style.display = instalada ? "none" : ""; });
+  window.addEventListener("beforeinstallprompt", e=>{ e.preventDefault(); promptInstalar = e; });
+  const pasos = ()=>{
+    if(esIOS) return ["Abre esta página en <b>Safari</b>.", "Toca el botón <b>Compartir</b> (cuadro con flecha ↑).", "Elige <b>Agregar a pantalla de inicio</b> → <b>Agregar</b>."];
+    if(esAndroid && esOpera) return ["Toca el menú <b>⋮</b> (abajo o arriba a la derecha).", "Elige <b>Agregar a pantalla de inicio</b> / <b>Instalar</b>.", "Recomendado: abre la página en <b>Chrome</b> para la mejor experiencia."];
+    if(esAndroid && esSamsung) return ["Toca el menú <b>☰</b> abajo a la derecha.", "Elige <b>Agregar página a</b> → <b>Pantalla de inicio</b>."];
+    if(esAndroid) return ["Abre esta página en <b>Chrome</b>.", "Toca el menú <b>⋮</b> arriba a la derecha.", "Elige <b>Instalar aplicación</b> (o <b>Agregar a pantalla principal</b>)."];
+    if(esOpera) return ["En Opera para PC no se instala como app.", "Abre esta página en <b>Chrome</b> o <b>Edge</b> y pulsa el ícono <b>⊕ Instalar</b> en la barra de direcciones."];
+    return ["Pulsa el ícono <b>⊕ Instalar</b> a la derecha de la barra de direcciones,", "o abre el menú <b>⋮</b> → <b>Guardar y compartir</b> → <b>Instalar página como aplicación</b>."];
+  };
+  const instalar = async ()=>{
+    if(promptInstalar){ promptInstalar.prompt(); const r = await promptInstalar.userChoice; promptInstalar = null; if(r.outcome==="accepted") [bi,bl].forEach(b=>b&&(b.style.display="none")); return; }
+    document.getElementById("modalArea").innerHTML = `
+      <div class="modal-overlay" id="instOverlay"><div class="modal" style="max-width:420px;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;"><img src="assets/icon-192.png" style="width:44px;height:44px;border-radius:10px;"><h3 style="margin:0;">Instalar AGRIGIS</h3></div>
+        <p style="font-size:13px; color:var(--gray-500); margin:4px 0 10px;">Quedará como una app en tu pantalla de inicio y se actualizará sola.</p>
+        <ol style="font-size:14px; line-height:1.6; padding-left:20px; margin:0 0 14px;">${pasos().map(p=>`<li>${p}</li>`).join("")}</ol>
+        <div class="modal-footer"><button class="primary" id="instOk">Entendido</button></div>
+      </div></div>`;
+    const cerrarM = ()=>{ document.getElementById("modalArea").innerHTML=""; };
+    document.getElementById("instOk").onclick = cerrarM;
+    document.getElementById("instOverlay").onclick = (e)=>{ if(e.target.id==="instOverlay") cerrarM(); };
+  };
+  [bi, bl].forEach(b=>{ if(b) b.addEventListener("click", instalar); });
+  window.addEventListener("appinstalled", ()=>{ [bi,bl].forEach(b=>b&&(b.style.display="none")); });
   ov.addEventListener("click", cerrar);
   document.addEventListener("keydown", e=>{ if(e.key==="Escape") cerrar(); });
   // Elegir una sección o herramienta cierra el menú; elegir un área lo deja abierto para ver sus secciones.
