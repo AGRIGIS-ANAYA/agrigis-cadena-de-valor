@@ -175,6 +175,8 @@ main:has(.hero){padding:12px; max-width:none;}
 .am-map{height:72vh; min-height:380px; background:#eef3ef;}
 .am-wrap:fullscreen .am-map, .am-wrap.am-full .am-map{height:100vh;}
 .am-wrap.am-full{position:fixed; inset:0; z-index:2000; border-radius:0;}
+.am-prog{height:8px; background:#e1ebe4; border-radius:4px; margin-top:6px; overflow:hidden;}
+.am-prog i{display:block; height:100%; background:var(--green-600); transition:width .2s;}
 .btn-file{display:inline-flex; align-items:center; gap:6px; padding:8px 12px; border-radius:var(--radius); cursor:pointer; font-size:13px;}
 .btn-file.primary{background:var(--green-700); color:#fff;}
 .btn-senamhi{font-size:12px; font-weight:600; padding:6px 10px; border:1px solid var(--green-600, #2a7a53); border-radius:6px; color:var(--green-700, #1f5c3f); text-decoration:none;}
@@ -790,6 +792,9 @@ function getSectores(){ return JSON.parse(localStorage.getItem(pKey("sectores"))
 function setSectores(list){ localStorage.setItem(pKey("sectores"), JSON.stringify(list)); }
 function getAgromapaImg(){ return localStorage.getItem(pKey("agromapa_img"))||""; }
 function setAgromapaImg(dataUrl){ localStorage.setItem(pKey("agromapa_img"), dataUrl); }
+/* Mapa en teselas (alta resolución tipo Google Maps): {base, W, H, maxZ, tile, preview} */
+function getAgromapaTiles(){ try{ return JSON.parse(localStorage.getItem(pKey("agromapa_tiles"))||"null"); }catch(e){ return null; } }
+function setAgromapaTiles(meta){ localStorage.setItem(pKey("agromapa_tiles"), meta ? JSON.stringify(meta) : ""); }
 function getDocs(){ return JSON.parse(localStorage.getItem(pKey(currentArea+"_docs"))||"[]"); }
 function setDocs(list){ localStorage.setItem(pKey(currentArea+"_docs"), JSON.stringify(list)); }
 function getHistorial(year){ return localStorage.getItem(pKey("historial_"+year))||""; }
@@ -1539,7 +1544,7 @@ function renderAgromapa(main){
         </span>
       </div>
       <div id="amWrap" class="am-wrap"><div id="amMap" class="am-map"></div></div>`
-      : `<div class="empty">Aún no subes el plano de tu predio.<br><small>Sube el archivo original (PNG o JPG, hasta 25 MB) para que se vea nítido.</small></div>`}
+      : `<div class="empty">Aún no subes el plano de tu predio.<br><small>Sube el archivo exportado de QGIS/ArcGIS (PNG o JPG). Si es muy grande, la app lo optimiza automáticamente.</small></div>`}
     </div>
     <div class="card"><b>Sectores registrados</b><div style="margin-top:8px;">
       ${sectores.length===0 ? '<p style="font-size:12.5px; color:var(--gray-500);">Ninguno todavía.</p>' :
@@ -1548,72 +1553,147 @@ function renderAgromapa(main){
   document.getElementById("btnIrAgriQuest").onclick = ()=>{ currentArea="agriquest"; currentModuleId="inicio"; renderAll(); };
   const estado = document.getElementById("agromapaEstado");
 
-  // ---- Subida en resolución original ----
+  // ---- Subida ----
+  // Mapas normales (≤ 6000 px): se sube la imagen tal cual.
+  // Mapas gigantes (> 6000 px): se cortan en teselas de 512 px en varios niveles
+  // de zoom (como Google Maps) y se suben a Supabase. Se ve TODO el detalle original.
   document.getElementById("agromapaFile").onchange = async (e)=>{
     const file = e.target.files[0]; if(!file) return;
-    if(file.size > 25*1024*1024){ alert("El archivo pesa más de 25 MB. Expórtalo en PNG/JPG de menor peso (unos 6000 px de ancho es suficiente)."); return; }
-    estado.textContent = `Subiendo mapa original (${(file.size/1048576).toFixed(1)} MB)…`;
-    const ext = (file.name.split(".").pop()||"jpg").toLowerCase();
+    const LIMITE_SIMPLE = 6000, TILE = 512;
+    const barra = (t,pct)=>{ estado.innerHTML = `${t}${pct!=null?`<div class="am-prog"><i style="width:${pct}%"></i></div>`:""}`; };
+    barra(`Leyendo mapa (${(file.size/1048576).toFixed(1)} MB)…`);
+    let bmp, W, H;
     try{
-      const filePath = `${slug(getCurrentPredio())}/agromapa/${Date.now()}.${ext}`;
-      const { error: upErr } = await sb.storage.from("fotos").upload(filePath, file, { contentType:file.type||"image/jpeg", upsert:true, cacheControl:"31536000" });
-      if(upErr) throw upErr;
-      const { data: pub } = sb.storage.from("fotos").getPublicUrl(filePath);
-      setAgromapaImg(pub.publicUrl);
-      estado.textContent = "✓ Mapa subido en su resolución original.";
+      bmp = await createImageBitmap(file);
+      W = bmp.width; H = bmp.height;
     }catch(err){
-      // Sin conexión: se guarda una copia reducida en el equipo (el original se debe volver a subir con internet)
-      estado.textContent = "Sin conexión: se guardó una copia reducida en este equipo. Vuelve a subir el original cuando tengas internet.";
-      const url = URL.createObjectURL(file); const im = new Image();
-      await new Promise(r=>{ im.onload=r; im.src=url; });
-      const max=2600, k=Math.min(1, max/Math.max(im.width,im.height));
-      const c=document.createElement("canvas"); c.width=im.width*k; c.height=im.height*k;
-      c.getContext("2d").drawImage(im,0,0,c.width,c.height);
-      try{ setAgromapaImg(c.toDataURL("image/jpeg",0.9)); }catch(e2){ alert("No hay espacio en el equipo para guardar el mapa sin conexión."); }
-      URL.revokeObjectURL(url);
+      console.error(err);
+      alert("Este mapa es demasiado grande para procesarlo en este equipo. Súbelo desde una computadora.");
+      estado.textContent = ""; return;
     }
-    renderAgromapa(main);
+    const lienzo = (w,h)=>{ const c=document.createElement("canvas"); c.width=w; c.height=h; const x=c.getContext("2d"); x.fillStyle="#ffffff"; x.fillRect(0,0,w,h); x.imageSmoothingQuality="high"; return [c,x]; };
+    const aJPG = (c,q)=>new Promise(r=>c.toBlob(r,"image/jpeg",q));
+    const predioSlug = slug(getCurrentPredio());
+    try{
+      if(Math.max(W,H) <= LIMITE_SIMPLE && file.size <= 20*1048576){
+        // ---- mapa normal: original sin tocar ----
+        barra(`Subiendo mapa original (${W}×${H} px)…`);
+        const ext=(file.name.split(".").pop()||"jpg").toLowerCase();
+        const fp=`${predioSlug}/agromapa/${Date.now()}.${ext}`;
+        const {error}=await sb.storage.from("fotos").upload(fp,file,{contentType:file.type||"image/jpeg",upsert:true,cacheControl:"31536000"});
+        if(error) throw error;
+        setAgromapaImg(sb.storage.from("fotos").getPublicUrl(fp).data.publicUrl);
+        setAgromapaTiles(null);
+      } else {
+        // ---- mapa gigante: pirámide de teselas ----
+        const id = Date.now();
+        const base = `${predioSlug}/agromapa_tiles/${id}`;
+        const maxZ = Math.ceil(Math.log2(Math.max(W,H)/TILE));
+        const trabajos = [];
+        for(let z=maxZ; z>=0; z--){
+          const esc = Math.pow(2, z-maxZ);           // escala de este nivel
+          const cols = Math.ceil(W*esc/TILE), filas = Math.ceil(H*esc/TILE);
+          for(let x=0;x<cols;x++) for(let y=0;y<filas;y++) trabajos.push([z,x,y,esc]);
+        }
+        // vista previa (2048 px) para listas, respaldo y panel admin
+        const kp = Math.min(1, 2048/Math.max(W,H));
+        const [pc,px] = lienzo(Math.round(W*kp), Math.round(H*kp)); px.drawImage(bmp,0,0,pc.width,pc.height);
+        const prevPath = `${base}/preview.jpg`;
+        let r = await sb.storage.from("fotos").upload(prevPath, await aJPG(pc,0.85), {contentType:"image/jpeg",upsert:true,cacheControl:"31536000"});
+        if(r.error) throw r.error;
+        let hechos = 0, fallos = 0;
+        const [tc,tx] = lienzo(TILE,TILE);
+        const subirUna = async ([z,x,y,esc])=>{
+          // recorta del original la zona de esta tesela
+          const lado = TILE/esc, sx = x*lado, sy = y*lado;
+          const sw = Math.min(lado, W-sx), sh = Math.min(lado, H-sy);
+          tx.fillStyle="#ffffff"; tx.fillRect(0,0,TILE,TILE);
+          tx.drawImage(bmp, sx, sy, sw, sh, 0, 0, sw*esc, sh*esc);
+          const blob = await aJPG(tc, 0.85);
+          for(let intento=0; intento<3; intento++){
+            const {error} = await sb.storage.from("fotos").upload(`${base}/${z}/${x}/${y}.jpg`, blob, {contentType:"image/jpeg",upsert:true,cacheControl:"31536000"});
+            if(!error){ hechos++; return; }
+            await new Promise(rr=>setTimeout(rr, 800*(intento+1)));
+          }
+          fallos++;
+        };
+        // genera de a una (comparten lienzo) y sube en paralelo (6 a la vez)
+        const enVuelo = new Set();
+        for(const t of trabajos){
+          const p = subirUna(t).finally(()=>enVuelo.delete(p));
+          enVuelo.add(p);
+          await p.constructor.resolve(); // deja que se genere el blob antes de reutilizar el lienzo
+          if(enVuelo.size >= 6) await Promise.race(enVuelo);
+          barra(`Procesando mapa de ${W}×${H} px en alta resolución… ${hechos+fallos} de ${trabajos.length} partes`, Math.round((hechos+fallos)/trabajos.length*100));
+        }
+        await Promise.all(enVuelo);
+        if(fallos > 0) throw new Error(`${fallos} partes no se pudieron subir`);
+        const prevUrl = sb.storage.from("fotos").getPublicUrl(prevPath).data.publicUrl;
+        setAgromapaTiles({ base: sb.storage.from("fotos").getPublicUrl(base).data.publicUrl, W, H, maxZ, tile:TILE, preview: prevUrl, partes: trabajos.length });
+        setAgromapaImg(prevUrl);
+      }
+      if(bmp.close) bmp.close();
+      renderAgromapa(main);
+    }catch(err){
+      console.error(err);
+      if(bmp && bmp.close) bmp.close();
+      estado.textContent = "No se pudo completar la subida (" + (err.message||"error") + "). Revisa tu conexión e inténtalo de nuevo.";
+    }
   };
 
-  // ---- Visor con zoom (Leaflet en modo imagen) ----
-  if(img && window.L && L.map){
-    const im = new Image();
-    im.onload = ()=>{
-      const w = im.naturalWidth, h = im.naturalHeight;
-      const bounds = [[0,0],[h,w]];
-      const map = L.map("amMap", { crs:L.CRS.Simple, minZoom:-6, maxZoom:3, zoomSnap:0.25, zoomDelta:0.5, attributionControl:false, maxBounds:[[-h*0.2,-w*0.2],[h*1.2,w*1.2]] });
-      L.imageOverlay(img, bounds).addTo(map);
-      map.fitBounds(bounds);
-      map.setMinZoom(map.getZoom()-1);
-      estado.textContent = estado.textContent || `Resolución del mapa: ${w} × ${h} px`;
-      const icono = (t)=>L.divIcon({className:"", html:`<div class="pin">${t}</div>`, iconSize:null});
-      sectores.forEach(s=>{
-        const lat = h - (parseFloat(s.y)/100)*h, lng = (parseFloat(s.x)/100)*w;
-        L.marker([lat,lng], {icon:icono(s.codigo)}).addTo(map).bindPopup(`<b>${s.codigo}</b>${s.nota?"<br>"+s.nota:""}`);
-      });
-      let modoPin = false;
-      const bPin = document.getElementById("amPin");
-      bPin.onclick = ()=>{ modoPin=!modoPin; bPin.classList.toggle("primary", modoPin); bPin.textContent = modoPin ? "📍 Toca el mapa…" : "📍 Agregar sector"; };
-      map.on("click", (e)=>{
-        if(!modoPin) return;
-        const x = (e.latlng.lng/w*100).toFixed(2), y = ((h-e.latlng.lat)/h*100).toFixed(2);
-        if(x<0||x>100||y<0||y>100) return;
-        const codigo = prompt("Código de sector (ej. EA-01):"); if(!codigo) return;
-        const nota = prompt("Nota (opcional):")||"";
-        const list = getSectores(); list.push({codigo, nota, x, y}); setSectores(list);
-        renderAgromapa(main);
-      });
-      const wrap = document.getElementById("amWrap");
-      document.getElementById("amFull").onclick = ()=>{
-        if(document.fullscreenElement){ document.exitFullscreen(); }
-        else if(wrap.requestFullscreen){ wrap.requestFullscreen(); }
-        else { wrap.classList.toggle("am-full"); }   // iPhone: pantalla completa simulada
-        setTimeout(()=>map.invalidateSize(), 300);
-      };
-      document.addEventListener("fullscreenchange", ()=>setTimeout(()=>map.invalidateSize(),200));
+  // ---- Visor con zoom (Leaflet en modo imagen o teselas) ----
+  const tiles = getAgromapaTiles();
+  const montarVisor = (W, H, agregarCapa, maxZoom)=>{
+    const map = L.map("amMap", { crs:L.CRS.Simple, minZoom:-8, maxZoom, zoomSnap:0.25, zoomDelta:0.5, attributionControl:false });
+    const aLatLng = (px,py)=> tiles ? map.unproject([px,py], tiles.maxZ) : L.latLng(H-py, px);
+    const bounds = L.latLngBounds(aLatLng(0,H), aLatLng(W,0));
+    agregarCapa(map, bounds);
+    map.fitBounds(bounds); map.setMinZoom(map.getZoom()-1);
+    map.setMaxBounds(bounds.pad(0.25));
+    const icono = (t)=>L.divIcon({className:"", html:`<div class="pin">${t}</div>`, iconSize:null});
+    sectores.forEach(s=>{
+      L.marker(aLatLng(parseFloat(s.x)/100*W, parseFloat(s.y)/100*H), {icon:icono(s.codigo)}).addTo(map).bindPopup(`<b>${s.codigo}</b>${s.nota?"<br>"+s.nota:""}`);
+    });
+    let modoPin = false;
+    const bPin = document.getElementById("amPin");
+    bPin.onclick = ()=>{ modoPin=!modoPin; bPin.classList.toggle("primary", modoPin); bPin.textContent = modoPin ? "📍 Toca el mapa…" : "📍 Agregar sector"; };
+    map.on("click", (e)=>{
+      if(!modoPin) return;
+      let px, py;
+      if(tiles){ const pt = map.project(e.latlng, tiles.maxZ); px=pt.x; py=pt.y; } else { px=e.latlng.lng; py=H-e.latlng.lat; }
+      const x=(px/W*100).toFixed(2), y=(py/H*100).toFixed(2);
+      if(x<0||x>100||y<0||y>100) return;
+      const codigo = prompt("Código de sector (ej. EA-01):"); if(!codigo) return;
+      const nota = prompt("Nota (opcional):")||"";
+      const list = getSectores(); list.push({codigo, nota, x, y}); setSectores(list);
+      renderAgromapa(main);
+    });
+    const wrap = document.getElementById("amWrap");
+    document.getElementById("amFull").onclick = ()=>{
+      if(document.fullscreenElement){ document.exitFullscreen(); }
+      else if(wrap.requestFullscreen){ wrap.requestFullscreen(); }
+      else { wrap.classList.toggle("am-full"); }
+      setTimeout(()=>map.invalidateSize(), 300);
     };
-    im.onerror = ()=>{ estado.textContent = "No se pudo cargar el mapa. Revisa tu conexión."; };
-    im.src = img;
+    document.addEventListener("fullscreenchange", ()=>setTimeout(()=>map.invalidateSize(),200));
+    return map;
+  };
+  if(img && window.L && L.map){
+    if(tiles){
+      estado.textContent = estado.textContent || `Mapa en alta resolución: ${tiles.W} × ${tiles.H} px (detalle completo al acercar)`;
+      montarVisor(tiles.W, tiles.H, (map, bounds)=>{
+        L.tileLayer(`${tiles.base}/{z}/{x}/{y}.jpg`, { tileSize:tiles.tile, minZoom:-8, maxZoom:tiles.maxZ+2, minNativeZoom:0, maxNativeZoom:tiles.maxZ, noWrap:true, bounds, keepBuffer:4 }).addTo(map);
+      }, tiles.maxZ+2);
+    } else {
+      const im = new Image();
+      im.onload = ()=>{
+        const W = im.naturalWidth, H = im.naturalHeight;
+        estado.textContent = estado.textContent || `Resolución del mapa: ${W} × ${H} px`;
+        montarVisor(W, H, (map, bounds)=>{ L.imageOverlay(img, bounds).addTo(map); }, 3);
+      };
+      im.onerror = ()=>{ estado.textContent = "No se pudo cargar el mapa. Revisa tu conexión."; };
+      im.src = img;
+    }
   }
   main.querySelectorAll('.am-del').forEach(btn=>{
     btn.onclick = ()=>{ const list=getSectores(); list.splice(parseInt(btn.dataset.idx),1); setSectores(list); renderAgromapa(main); };

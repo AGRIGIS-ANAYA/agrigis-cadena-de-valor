@@ -9,7 +9,7 @@
    existe, por lo que nunca se instalaba; además no estaba registrada.)
 ===================================== */
 
-const VERSION = "agrigis-v5-20261211";  // cambiar en cada publicación importante
+const VERSION = "agrigis-v6-20261211";  // cambiar en cada publicación importante
 const SHELL = [
   "./",
   "./index.html",
