@@ -2,7 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>AGRIGIS · Cadena de Valor Cacao</title>
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
@@ -146,7 +148,7 @@ header{position:sticky; top:0; z-index:900;}
 .drawer-tools{display:flex; flex-direction:column; gap:6px; padding:0 18px;}
 .drawer-tools button{text-align:left;}
 .layout{min-height:calc(100vh - 64px);}
-main{margin:0 auto;}
+main{margin:0 auto; width:100%; box-sizing:border-box;}
 /* Marca en la barra superior */
 .brand{display:flex; align-items:center; gap:9px; background:none; border:none; color:#fff; padding:0; font-size:18px; font-weight:800; letter-spacing:.06em;}
 .brand:hover{background:none; opacity:.9;}
@@ -179,6 +181,51 @@ main:has(.hero){padding:12px; max-width:none;}
 .am-prog i{display:block; height:100%; background:var(--green-600); transition:width .2s;}
 .modal-overlay{z-index:3000 !important;}
 .btn-instalar{background:#e9f4ee !important; border:1px solid var(--green-600) !important; color:var(--green-900) !important; font-weight:700;}
+/* ===== Pulido visual v5 (2026-12-11) ===== */
+:root{ --radius:12px; --green-900:#16361f; --green-700:#245a36; --green-600:#2f7447; --green-100:#e3f1e7; --green-50:#f3f8f4; --border:#e2e7e0; }
+body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:#f4f7f3; -webkit-font-smoothing:antialiased;}
+header{background:linear-gradient(90deg,#123020,#1d4a2c); padding:10px 16px; padding-top:max(10px, env(safe-area-inset-top)); box-shadow:0 2px 10px rgba(0,0,0,.15);}
+.hdr-right{display:flex; align-items:center; gap:10px;}
+#syncStatus{font-size:11px; color:#cfe6d6; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); padding:4px 9px; border-radius:20px; white-space:nowrap;}
+#syncStatus:empty{display:none;}
+.avatar{width:36px; height:36px; border-radius:50%; background:#e3f1e7; color:#16361f; font-weight:800; font-size:15px; border:2px solid rgba(255,255,255,.6); padding:0; display:flex; align-items:center; justify-content:center;}
+.avatar:hover{background:#fff;}
+@media (max-width:480px){ #syncStatus{max-width:96px; overflow:hidden; text-overflow:ellipsis;} }
+/* menú */
+#drawerApp{width:310px; background:#fbfcfa;}
+.drawer-head{background:linear-gradient(90deg,#123020,#1d4a2c);}
+.drawer-label{color:#8a948c; font-size:10.5px; letter-spacing:.09em; padding:16px 20px 6px; display:flex; align-items:center; gap:8px;}
+.tag-admin{background:#f6e7b8; color:#6d5410; font-size:9.5px; letter-spacing:.04em; padding:2px 7px; border-radius:10px;}
+#drawerApp .area-bar{gap:2px; padding:0 10px;}
+#drawerApp .area-btn{border:none; background:transparent; color:#2d3a31; text-transform:none; letter-spacing:0; font-size:14px; font-weight:600; padding:10px 12px; border-radius:10px; gap:12px !important;}
+#drawerApp .area-btn > span{width:30px; height:30px; border-radius:9px; background:#e8f1ea; color:#245a36; align-items:center; justify-content:center;}
+#drawerApp .area-btn:hover{background:#eef4ef;}
+#drawerApp .area-btn.active{background:#e3f1e7; color:#16361f;}
+#drawerApp .area-btn.active > span{background:#245a36; color:#fff;}
+#drawerApp nav button.nav-item{border-radius:10px; padding:9px 12px; font-size:13.5px; color:#2d3a31;}
+#drawerApp nav button.nav-item.active{background:#e3f1e7; color:#16361f; font-weight:700; box-shadow:inset 3px 0 0 #2f7447;}
+#drawerApp nav .group-label{font-size:10.5px; color:#9aa39c; margin:12px 12px 4px;}
+#drawerApp nav .badge{background:#eef2ee; color:#5d6a61; font-weight:600; min-width:24px; text-align:center;}
+.drawer-home{border-radius:10px; background:linear-gradient(90deg,#e3f1e7,#f3f8f4); border:1px solid #d5e6da; color:#16361f;}
+.drawer-tools button{border-radius:10px;}
+.admin-nav{padding:0 10px;}
+/* contenido */
+.module-head h2{font-size:21px; font-weight:800; letter-spacing:-.01em; color:#16361f;}
+.module-head p{color:#7a857d;}
+.card{border-radius:14px; box-shadow:0 1px 2px rgba(0,0,0,.04),0 0 0 1px var(--border); padding:16px;}
+.stats-row{gap:12px;}
+.stat{border-radius:14px; padding:14px 16px; box-shadow:0 1px 2px rgba(0,0,0,.04),0 0 0 1px var(--border); position:relative; overflow:hidden;}
+.stat::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:linear-gradient(#2f7447,#7cbf8e);}
+.stat .n{font-size:26px; font-weight:800; color:#16361f;}
+.alert{border-radius:10px; padding:11px 14px; font-size:13px; font-weight:500;}
+.alert::before{content:""; width:8px; height:8px; border-radius:50%; flex-shrink:0; background:currentColor; opacity:.8;}
+button{border-radius:10px;}
+button.primary{background:#245a36; border-color:#245a36; font-weight:600;}
+/* administración integrada */
+main:has(.adm-wrap){padding:0; max-width:none;}
+.adm-wrap{position:relative;}
+.adm-wrap iframe{display:block; width:100%; height:calc(100vh - 58px); height:calc(100dvh - 58px); border:0; background:#f4f7f3;}
+.adm-load{position:absolute; top:40px; left:0; right:0; text-align:center; color:#7a857d; font-size:13px;}
 .btn-file{display:inline-flex; align-items:center; gap:6px; padding:8px 12px; border-radius:var(--radius); cursor:pointer; font-size:13px;}
 .btn-file.primary{background:var(--green-700); color:#fff;}
 .btn-senamhi{font-size:12px; font-weight:600; padding:6px 10px; border:1px solid var(--green-600, #2a7a53); border-radius:6px; color:var(--green-700, #1f5c3f); text-decoration:none;}
@@ -232,7 +279,10 @@ main:has(.hero){padding:12px; max-width:none;}
     </button>
     <button id="btnHome" class="brand" title="Ir a la portada"><img src="assets/logo.svg" alt=""><span>AGRIGIS</span></button>
   </div>
-  <span id="syncStatus" style="font-size:11px; color:#cfe3d2;"></span>
+  <div class="hdr-right">
+    <span id="syncStatus"></span>
+    <button id="avatarIni" class="avatar" title="Mi cuenta">·</button>
+  </div>
 </header>
 <div id="drawerOverlay"></div>
 <aside id="drawerApp" aria-label="Menú AGRIGIS">
@@ -243,6 +293,23 @@ main:has(.hero){padding:12px; max-width:none;}
   <div class="area-bar" id="areaBar"></div>
   <div class="drawer-label">Secciones</div>
   <nav id="navList"></nav>
+  <div id="adminMenu" style="display:none;">
+    <div class="drawer-label">Administración <span class="tag-admin">Dueño</span></div>
+    <nav class="admin-nav">
+      <button class="nav-item" data-adm="resumen"><span>Resumen general</span></button>
+      <button class="nav-item" data-adm="cumplimiento"><span>Cumplimiento por predio</span></button>
+      <button class="nav-item" data-adm="predios"><span>Predios · Fincas</span></button>
+      <button class="nav-item" data-adm="unidades"><span>Unidades productivas</span></button>
+      <button class="nav-item" data-adm="primario"><span>Producción primaria</span></button>
+      <button class="nav-item" data-adm="transformacion"><span>Transformación</span></button>
+      <button class="nav-item" data-adm="productosTerminados"><span>Productos terminados</span></button>
+      <button class="nav-item" data-adm="agritec"><span>Técnicos AgriTec</span></button>
+      <button class="nav-item" data-adm="modulos"><span>Registros por módulo</span></button>
+      <button class="nav-item" data-adm="agriquest"><span>Mapas de todos</span></button>
+      <button class="nav-item" data-adm="campos"><span>Configurar formularios</span></button>
+      <button class="nav-item" data-adm="papelera"><span>Papelera</span></button>
+    </nav>
+  </div>
   <div class="drawer-label">Mis datos</div>
   <div class="drawer-tools">
     <button id="btnBackup">Respaldo JSON</button>
@@ -679,6 +746,8 @@ async function iniciarSesionUI(){
   await pullGlobalFieldOverrides();
   await pullSettings();
   const perfil = await getCloudProfile();
+  window.esAdmin = !!(perfil && perfil.is_admin);
+  if(typeof actualizarMenuAdmin==="function") actualizarMenuAdmin();
   if(perfil && perfil.predio){
     currentUserName = perfil.nombre || "";
     localStorage.setItem("agrigis_last_user", currentUserName);
@@ -904,6 +973,8 @@ function diagnosticoSuelo(r){
 /* ================= Barra de áreas y navegación ================= */
 function renderPredioBar(){
   const prof = getPredioProfile(getCurrentPredio());
+  const av = document.getElementById("avatarIni");
+  if(av){ const n=(prof.nombre||currentUserName||"A").trim(); av.textContent = n.charAt(0).toUpperCase(); av.title = n; }
   document.getElementById("headerTitle").textContent = "AGRIGIS · " + AREAS[currentArea].label;
   document.getElementById("predioSub").textContent =
     `Usuario: ${prof.nombre||currentUserName||""} ${prof.dni?"(DNI "+prof.dni+")":""}${currentArea==="campo"?" · Predio: "+getCurrentPredio():""}`;
@@ -911,7 +982,8 @@ function renderPredioBar(){
 
 function renderAreaBar(){
   const bar = document.getElementById("areaBar");
-  bar.innerHTML = AREA_ORDER.map(a=>`<button class="area-btn ${a===currentArea?"active":""}" data-a="${a}" style="display:inline-flex; align-items:center; gap:6px;"><span style="display:inline-flex;">${AREAS[a].icon||""}</span> ${AREAS[a].label}</button>`).join("");
+  const NOMBRE_AREA = {campo:"Finca", primario:"Procesamiento primario", transformacion:"Transformación", agritec:"AgriTec · Técnicos", agriquest:"AgriQuest · Mapas y clima"};
+  bar.innerHTML = AREA_ORDER.map(a=>`<button class="area-btn ${a===currentArea?"active":""}" data-a="${a}" style="display:inline-flex; align-items:center; gap:6px;"><span style="display:inline-flex;">${AREAS[a].icon||""}</span> ${NOMBRE_AREA[a]||AREAS[a].label}</button>`).join("");
   bar.querySelectorAll("button[data-a]").forEach(btn=>{
     btn.onclick = ()=>{ currentArea = btn.dataset.a; currentModuleId="inicio"; renderAll(); };
   });
@@ -921,15 +993,15 @@ function renderNav(){
   const nav = document.getElementById("navList");
   const area = AREAS[currentArea];
   if(area.isMapTool){
-    nav.innerHTML = `<button class="nav-item active" data-id="inicio"><span>MAPA Y CLIMA</span></button>
+    nav.innerHTML = `<button class="nav-item active" data-id="inicio"><span>Mapa y clima</span></button>
       <div class="group-label">Herramientas</div>
-      <button class="nav-item ${currentModuleId==="config"?"active":""}" data-id="config"><span>CONFIGURACIÓN</span></button>`;
+      <button class="nav-item ${currentModuleId==="config"?"active":""}" data-id="config"><span>Configuración</span></button>`;
     nav.querySelectorAll(".nav-item").forEach(btn=>{
       btn.onclick = ()=>{ currentModuleId = btn.dataset.id; renderAll(); };
     });
     return;
   }
-  let html = `<button class="nav-item ${currentModuleId==="inicio"?"active":""}" data-id="inicio"><span>INICIO</span></button>`;
+  let html = `<button class="nav-item ${currentModuleId==="inicio"?"active":""}" data-id="inicio"><span>Inicio</span></button>`;
   area.groups.forEach(g=>{
     html += `<div class="group-label">${g}</div>`;
     area.modules.filter(m=>m.group===g).forEach(m=>{
@@ -940,15 +1012,15 @@ function renderNav(){
   });
   html += `<div class="group-label">Herramientas</div>`;
   let tools = [];
-  if(area.hasAgromapa) tools.push(["agromapa","AGROMAPA"]);
-  let docsLabel = "DOCUMENTOS";
-  if(currentArea==="agritec") docsLabel = "INFORMES MENSUALES";
-  if(currentArea==="transformacion") docsLabel = "DOCUMENTOS Y RECONOCIMIENTOS";
+  if(area.hasAgromapa) tools.push(["agromapa","Agromapa"]);
+  let docsLabel = "Documentos";
+  if(currentArea==="agritec") docsLabel = "Informes mensuales";
+  if(currentArea==="transformacion") docsLabel = "Documentos y reconocimientos";
   tools.push(["documentos",docsLabel]);
-  tools.push(["historial_reg","HISTORIAL DE REGISTROS"]);
-  if(currentArea==="agritec") tools.push(["fotos_agritec","MIS FOTOS"]);
-  if(area.hasHistorial) tools.push(["historial_campo","HISTORIAL DE CAMPO (POR AÑOS)"]);
-  tools.push(["config","CONFIGURACIÓN"]);
+  tools.push(["historial_reg","Historial de registros"]);
+  if(currentArea==="agritec") tools.push(["fotos_agritec","Mis fotos"]);
+  if(area.hasHistorial) tools.push(["historial_campo","Historial de campo (por años)"]);
+  tools.push(["config","Configuración"]);
   tools.forEach(([id,label])=>{
     html += `<button class="nav-item ${id===currentModuleId?"active":""}" data-id="${id}"><span>${label}</span></button>`;
   });
@@ -963,6 +1035,8 @@ function renderAll(){
   renderAreaBar();
   renderNav();
   const main = document.getElementById("mainArea");
+  marcarMenuAdmin();
+  if(currentModuleId.indexOf("admin:")===0){ renderAdminIntegrado(main, currentModuleId.slice(6)); return; }
   if(currentModuleId==="portada"){ renderPortada(main); return; }
   if(currentArea==="agriquest" && currentModuleId!=="config"){ renderAgriQuest(main); return; }
   if(currentModuleId==="inicio") renderInicio(main);
@@ -1050,6 +1124,29 @@ function renderInicio(main){
   html += alerts.length===0 ? `<div class="alert ok">Todo al día en esta área.</div>` : alerts.map(a=>`<div class="alert ${a.level}">${a.text}</div>`).join("");
   html += `</div></div>`;
   main.innerHTML = html;
+}
+
+/* ================= Administración integrada (solo dueño/admin) ================= */
+function actualizarMenuAdmin(){
+  const m = document.getElementById("adminMenu"); if(!m) return;
+  m.style.display = window.esAdmin ? "" : "none";
+  m.querySelectorAll("[data-adm]").forEach(b=>{
+    b.onclick = ()=>{ currentModuleId = "admin:"+b.dataset.adm; renderAll(); window.scrollTo({top:0}); };
+  });
+}
+function marcarMenuAdmin(){
+  document.querySelectorAll("#adminMenu [data-adm]").forEach(b=>b.classList.toggle("active", currentModuleId==="admin:"+b.dataset.adm));
+}
+function renderAdminIntegrado(main, tab){
+  if(!window.esAdmin){ currentModuleId="portada"; renderPortada(main); return; }
+  const t = document.querySelector(`#adminMenu [data-adm="${tab}"] span`);
+  const tit = document.getElementById("headerTitle"); if(tit) tit.textContent = "Administración · " + (t ? t.textContent : "");
+  let fr = document.getElementById("adminFrame");
+  if(fr && main.contains(fr)){ fr.contentWindow.location.hash = tab; return; }
+  main.innerHTML = `<div class="adm-wrap"><div class="adm-load" id="admLoad">Cargando administración…</div>
+    <iframe id="adminFrame" title="Administración AGRIGIS" src="admin.html?embed=1#${tab}"></iframe></div>`;
+  fr = document.getElementById("adminFrame");
+  fr.onload = ()=>{ const l=document.getElementById("admLoad"); if(l) l.remove(); };
 }
 
 /* ================= Portada AGRIGIS (pantalla principal, v4) ================= */
@@ -2491,6 +2588,7 @@ function loadWeather(lat, lng){
   window.cerrarMenuApp = cerrar;
   document.getElementById("btnMenuApp").addEventListener("click", ()=> d.classList.contains("open") ? cerrar() : abrir());
   document.getElementById("btnMenuAppCerrar").addEventListener("click", cerrar);
+  document.getElementById("avatarIni").addEventListener("click", abrir);
   const irPortada = ()=>{ currentArea="campo"; currentModuleId="portada"; if(typeof renderAll==="function") renderAll(); cerrar(); window.scrollTo({top:0}); };
   document.getElementById("btnHome").addEventListener("click", irPortada);
   document.getElementById("btnPortada").addEventListener("click", irPortada);

@@ -10,6 +10,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script>
+/* v3: modo integrado dentro de la app de usuario (admin.html?embed=1#seccion) */
+if(new URLSearchParams(location.search).get("embed")) document.documentElement.classList.add("embed");
+</script>
 <style>
   :root{
     --green-700:#1f5c3f; --green-600:#2a7a53; --green-500:#3a9a6a;
@@ -52,6 +56,13 @@
   select{padding:7px 10px; border-radius:6px; border:1px solid var(--gray-200); font-size:12.5px;}
   .empty{color:var(--gray-500); font-size:13px; padding:16px; text-align:center;}
   #statusMsg{font-size:12px; color:var(--gray-500); margin-bottom:10px;}
+  /* ===== Modo integrado en la app (v3) ===== */
+  html.embed header, html.embed #menuLateral, html.embed #menuOverlay{display:none !important;}
+  html.embed body{background:#f4f7f3;}
+  html.embed main{padding:14px 16px 90px;}
+  html.embed #statusMsg{font-size:11.5px;}
+  html.embed section{border-radius:14px; box-shadow:0 1px 2px rgba(0,0,0,.04),0 0 0 1px #e1e7df;}
+  html.embed .stat-card{border-radius:14px; box-shadow:0 0 0 1px #e1e7df;}
   /* ===== Menú lateral desplegable (v2 · 2026-12-10) ===== */
   header{position:sticky; top:0; z-index:900;}
   .hdr-left{display:flex; align-items:center; gap:12px;}
@@ -973,6 +984,17 @@ document.querySelectorAll(".tab-btn").forEach(btn=>{
   };
 });
 
+/* v3: la sección se puede elegir desde la URL (#predios, #papelera…) — la usa la app integrada */
+function tabDesdeHash(){
+  const t = decodeURIComponent(location.hash.slice(1));
+  const btn = t && document.querySelector(`.tab-btn[data-tab="${t}"]`);
+  if(!btn) return;
+  currentTab = t;
+  document.querySelectorAll(".tab-btn").forEach(b=>b.classList.toggle("active", b===btn));
+  const sa = document.getElementById("seccionActual"); if(sa) sa.textContent = btn.textContent.trim();
+}
+window.addEventListener("hashchange", ()=>{ tabDesdeHash(); if(document.getElementById("dashboardWrap").style.display!=="none") renderTab(); });
+
 /* ================= Autenticación admin ================= */
 document.getElementById("btnAdmLogin").onclick = async ()=>{
   const email = document.getElementById("admEmail").value.trim();
@@ -997,6 +1019,7 @@ async function entrarAlPanel(user){
   const ok = await cargarTodo();
   // v2: sincroniza Predios/Unidades/Primario/Transformación/Productos con Supabase
   try{ await hidratarDB(sb); }catch(e){ console.error("hidratarDB", e); }
+  tabDesdeHash();
   if(ok) renderTab();
 }
 
