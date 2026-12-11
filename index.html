@@ -280,6 +280,7 @@ header{position:sticky; justify-content:space-between;}
 .usr-act b{font-size:16px; color:#16361f;}
 .btn-wa{display:inline-block; margin-top:8px; background:#25D366; color:#fff; font-weight:700; padding:9px 14px; border-radius:10px; text-decoration:none;}
 /* ===== v8: portada pública ===== */
+#drawerApp, #drawerOverlay{-webkit-user-select:none; user-select:none; touch-action:pan-y;}
 body.publico #voiceBtn, body.publico .voice-btn, body.publico #voiceHelpBtn{display:none !important;}
 #landingScreen{min-height:100vh; background:#f4f7f3;}
 .land-head{position:sticky; top:0; z-index:900; display:flex; align-items:center; justify-content:space-between; background:linear-gradient(90deg,#123020,#1d4a2c); color:#fff; padding:10px 16px; padding-top:max(10px, env(safe-area-inset-top)); min-height:58px; box-shadow:0 2px 10px rgba(0,0,0,.15);}
@@ -2827,10 +2828,74 @@ function loadWeather(lat, lng){
   d.addEventListener("click", e=>{ if(!um.hidden && !e.target.closest(".drawer-foot")) um.hidden = true; });
   // Elegir una opción final cierra el menú; tocar un ícono solo despliega/recoge
   d.addEventListener("click", e=>{
-    if(e.target.closest(".dm-sub button") || e.target.closest("#btnPortada") || e.target.closest(".dm-umenu button")){
+    if(e.target.closest(".dm-sub button") || e.target.closest(".nav-item") || e.target.closest("#btnPortada") || e.target.closest(".dm-umenu button")){
       um.hidden = true; setTimeout(cerrar, 0); window.scrollTo({top:0});
     }
   });
+})();
+</script>
+<script>
+/* Gestos del menú (v9): deslizar a la izquierda cierra, a la derecha abre.
+   Funciona con el dedo y con el ratón; sigue el movimiento mientras arrastras. */
+(function(){
+  const d = document.getElementById("drawerApp"), ov = document.getElementById("drawerOverlay");
+  if(!d || !ov) return;
+  const ancho = ()=> d.getBoundingClientRect().width || 300;
+  const abierto = ()=> d.classList.contains("open");
+  const abrir = ()=>{ document.getElementById("btnMenuApp").click(); };
+  const cerrar = ()=>{ if(window.cerrarMenuApp) window.cerrarMenuApp(); };
+  // Zonas donde NO se activa el gesto (mapas, tablas con scroll, admin, campos de texto)
+  const excluido = el => !!(el && el.closest && el.closest(".leaflet-container, .tbl-wrap, .adm-wrap, iframe, input, textarea, select, .am-wrap, .modal-overlay, [data-no-swipe]"));
+  const enApp = ()=> document.getElementById("appScreen") && document.getElementById("appScreen").style.display!=="none";
+  let x0=0, y0=0, modo=null, dx=0, activo=false, t0=0;
+  const inicio = (x,y,target)=>{
+    if(!enApp()) return;
+    if(abierto()){ if(target.closest && (target.closest("#drawerApp") || target===ov)){ modo="cerrar"; } else return; }
+    else { if(excluido(target)) return; if(x > window.innerWidth*0.45) return; modo="abrir"; }
+    x0=x; y0=y; dx=0; activo=false; t0=Date.now();
+  };
+  const mover = (x,y,ev)=>{
+    if(!modo) return;
+    const mx=x-x0, my=y-y0;
+    if(!activo){
+      if(Math.abs(mx)<12) return;
+      if(Math.abs(my)>Math.abs(mx)){ modo=null; return; }       // era scroll vertical
+      if(modo==="cerrar" && mx>0){ modo=null; return; }
+      if(modo==="abrir" && mx<0){ modo=null; return; }
+      activo=true; d.style.transition="none"; ov.style.transition="none";
+      if(modo==="abrir"){ d.classList.add("open"); ov.classList.add("open"); }
+    }
+    if(ev && ev.cancelable) ev.preventDefault();
+    const w=ancho();
+    dx = modo==="cerrar" ? Math.min(0, mx) : Math.max(0, Math.min(w, mx));
+    const pos = modo==="cerrar" ? dx : (dx - w);                   // desplazamiento del menú
+    d.style.transform = `translateX(${pos}px)`;
+    ov.style.opacity = String(Math.max(0, Math.min(1, 1 + pos/w)));
+  };
+  const fin = ()=>{
+    if(!modo){ return; }
+    const w=ancho(), rapido = (Date.now()-t0) < 250;
+    d.style.transition=""; ov.style.transition=""; d.style.transform=""; ov.style.opacity="";
+    if(activo){
+      if(modo==="cerrar"){ if(-dx > w*0.3 || (rapido && -dx>40)) cerrar(); }
+      else { d.classList.remove("open"); ov.classList.remove("open"); if(dx > w*0.3 || (rapido && dx>40)) abrir(); }
+    }
+    modo=null; activo=false;
+  };
+  // Dedo
+  document.addEventListener("touchstart", e=>{ const t=e.touches[0]; inicio(t.clientX,t.clientY,e.target); }, {passive:true});
+  document.addEventListener("touchmove",  e=>{ const t=e.touches[0]; mover(t.clientX,t.clientY,e); }, {passive:false});
+  document.addEventListener("touchend", fin, {passive:true});
+  document.addEventListener("touchcancel", fin, {passive:true});
+  // Ratón (arrastrar con clic)
+  let raton=false;
+  document.addEventListener("mousedown", e=>{
+    if(e.button!==0) return; raton=true; inicio(e.clientX,e.clientY,e.target);
+    if(modo){ e.preventDefault(); const sel=window.getSelection&&window.getSelection(); if(sel) sel.removeAllRanges(); }  // evita seleccionar texto al arrastrar
+  });
+  d.addEventListener("dragstart", e=>e.preventDefault());
+  document.addEventListener("mousemove", e=>{ if(raton) mover(e.clientX,e.clientY,e); });
+  document.addEventListener("mouseup", ()=>{ if(raton){ raton=false; const fueArrastre=activo; fin(); if(fueArrastre){ const bloq=ev=>{ ev.stopPropagation(); ev.preventDefault(); }; window.addEventListener("click", bloq, {capture:true, once:true}); setTimeout(()=>window.removeEventListener("click", bloq, {capture:true}), 50); } } });
 })();
 </script>
 <script>
