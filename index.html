@@ -266,6 +266,29 @@ main:has(.adm-wrap){padding:0; max-width:none;}
 .dm-umenu button{width:100%; display:flex; align-items:center; gap:10px; border:none; background:none; padding:9px 10px; border-radius:9px; font-size:13.5px; text-align:left;}
 .dm-umenu button:hover{background:#f1f5f1;}
 .dm-umenu button.danger{color:#b3382c;}
+/* ===== v7: encabezado centrado y usuarios ===== */
+#avatarIni{display:none !important;}
+header{position:sticky; justify-content:space-between;}
+.brand{position:absolute; left:50%; transform:translateX(-50%); font-size:19px; letter-spacing:.14em;}
+.usr-row{display:flex; align-items:center; gap:12px; padding:10px 8px; border-bottom:1px solid #eef1ed;}
+.usr-row:last-child{border-bottom:none;}
+.usr-av{width:38px; height:38px; border-radius:50%; background:linear-gradient(135deg,#2f7447,#16361f); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.usr-info{flex:1; min-width:0; display:flex; flex-direction:column;}
+.usr-info b{font-size:14px; display:flex; align-items:center; gap:6px;}
+.usr-info small, .usr-act small{font-size:11.5px; color:#7c877f;}
+.usr-act{text-align:right; display:flex; flex-direction:column;}
+.usr-act b{font-size:16px; color:#16361f;}
+.btn-wa{display:inline-block; margin-top:8px; background:#25D366; color:#fff; font-weight:700; padding:9px 14px; border-radius:10px; text-decoration:none;}
+/* ===== v8: portada pública ===== */
+body.publico #voiceBtn, body.publico .voice-btn, body.publico #voiceHelpBtn{display:none !important;}
+#landingScreen{min-height:100vh; background:#f4f7f3;}
+.land-head{position:sticky; top:0; z-index:900; display:flex; align-items:center; justify-content:space-between; background:linear-gradient(90deg,#123020,#1d4a2c); color:#fff; padding:10px 16px; padding-top:max(10px, env(safe-area-inset-top)); min-height:58px; box-shadow:0 2px 10px rgba(0,0,0,.15);}
+.land-izq{width:90px;}
+.land-brand{position:absolute; left:50%; transform:translateX(-50%); color:#fff; font-size:19px; font-weight:800; letter-spacing:.14em;}
+.land-btn{background:#fff; color:#16361f; border:none; font-weight:700; padding:9px 16px; border-radius:10px;}
+.land-btn:hover{background:#e3f1e7;}
+.land-main{padding:12px; max-width:none;}
+.land-volver{background:none; border:none; color:#2f7447; font-weight:600; padding:0 0 10px; font-size:13px;}
 .btn-file{display:inline-flex; align-items:center; gap:6px; padding:8px 12px; border-radius:var(--radius); cursor:pointer; font-size:13px;}
 .btn-file.primary{background:var(--green-700); color:#fff;}
 .btn-senamhi{font-size:12px; font-weight:600; padding:6px 10px; border:1px solid var(--green-600, #2a7a53); border-radius:6px; color:var(--green-700, #1f5c3f); text-decoration:none;}
@@ -273,8 +296,18 @@ main:has(.adm-wrap){padding:0; max-width:none;}
 </head>
 <body>
 
-<div id="authScreen" class="login-wrap">
+<!-- Portada pública: es lo primero que se ve al abrir la app (v8) -->
+<div id="landingScreen">
+  <header class="land-head">
+    <span class="land-izq"></span>
+    <span class="brand land-brand">AGRIGIS</span>
+    <button id="btnIrLogin" class="land-btn">Ingresar</button>
+  </header>
+  <main class="land-main" id="landingMain"></main>
+</div>
+<div id="authScreen" class="login-wrap" style="display:none;">
   <div class="login-card">
+    <button id="btnVolverPortada" class="land-volver">← Volver a la portada</button>
     <img src="assets/logo.svg" alt="AGRIGIS" style="width:64px;height:64px;display:block;margin:0 auto 10px;">
     <h2 style="text-align:center;">AGRIGIS · Cadena de Valor</h2>
     <p class="sub">Ingresa con la cuenta que te compartieron</p>
@@ -317,11 +350,11 @@ main:has(.adm-wrap){padding:0; max-width:none;}
     <button id="btnMenuApp" aria-label="Abrir menú" title="Menú">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
-    <button id="btnHome" class="brand" title="Ir a la portada"><img src="assets/logo.svg" alt=""><span>AGRIGIS</span></button>
+    <button id="btnHome" class="brand" title="Ir a la portada"><span>AGRIGIS</span></button>
   </div>
   <div class="hdr-right">
     <span id="syncStatus"></span>
-    <button id="avatarIni" class="avatar" title="Mi cuenta">·</button>
+    <button id="avatarIni" class="avatar" title="Mi cuenta" hidden>·</button>
   </div>
 </header>
 <div id="drawerOverlay"></div>
@@ -335,7 +368,8 @@ main:has(.adm-wrap){padding:0; max-width:none;}
     <div id="adminMenu" style="display:none;">
       <button class="dm-row" data-grupo="admin"><span class="dm-ic c-admin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="dm-tx">Administración</span><span class="tag-admin">Dueño</span><span class="dm-chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
       <nav class="dm-sub admin-nav" data-sub="admin" hidden>
-        <button class="nav-item" data-adm="resumen"><span>Resumen general</span></button><button class="nav-item" data-adm="cumplimiento"><span>Cumplimiento por predio</span></button><button class="nav-item" data-adm="predios"><span>Predios · Fincas</span></button><button class="nav-item" data-adm="unidades"><span>Unidades productivas</span></button><button class="nav-item" data-adm="primario"><span>Producción primaria</span></button><button class="nav-item" data-adm="transformacion"><span>Transformación</span></button><button class="nav-item" data-adm="productosTerminados"><span>Productos terminados</span></button><button class="nav-item" data-adm="agritec"><span>Técnicos AgriTec</span></button><button class="nav-item" data-adm="modulos"><span>Registros por módulo</span></button><button class="nav-item" data-adm="agriquest"><span>Mapas de todos</span></button><button class="nav-item" data-adm="campos"><span>Configurar formularios</span></button><button class="nav-item" data-adm="papelera"><span>Papelera</span></button>
+        <button class="nav-item" data-adm="usuarios"><span>Usuarios y accesos</span></button>
+      <button class="nav-item" data-adm="resumen"><span>Resumen general</span></button><button class="nav-item" data-adm="cumplimiento"><span>Cumplimiento por predio</span></button><button class="nav-item" data-adm="predios"><span>Predios · Fincas</span></button><button class="nav-item" data-adm="unidades"><span>Unidades productivas</span></button><button class="nav-item" data-adm="primario"><span>Producción primaria</span></button><button class="nav-item" data-adm="transformacion"><span>Transformación</span></button><button class="nav-item" data-adm="productosTerminados"><span>Productos terminados</span></button><button class="nav-item" data-adm="agritec"><span>Técnicos AgriTec</span></button><button class="nav-item" data-adm="modulos"><span>Registros por módulo</span></button><button class="nav-item" data-adm="agriquest"><span>Mapas de todos</span></button><button class="nav-item" data-adm="campos"><span>Configurar formularios</span></button><button class="nav-item" data-adm="papelera"><span>Papelera</span></button>
       </nav>
     </div>
     <button class="dm-row" data-grupo="config"><span class="dm-ic c-config"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="dm-tx">Configuración</span><span class="dm-chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
@@ -783,6 +817,8 @@ async function syncPushAllLocal(){
 
 async function iniciarSesionUI(){
   document.getElementById("authScreen").style.display = "none";
+  document.getElementById("landingScreen").style.display = "none";
+  document.body.classList.remove("publico");
   document.getElementById("loginScreen").style.display = "none";
   document.getElementById("appScreen").style.display = "none";
   await syncPullAll();
@@ -826,7 +862,10 @@ document.getElementById("btnLogout").onclick = async ()=>{
   sbUser = null;
   document.getElementById("appScreen").style.display = "none";
   document.getElementById("loginScreen").style.display = "none";
-  document.getElementById("authScreen").style.display = "flex";
+  document.getElementById("authScreen").style.display = "none";
+  document.getElementById("landingScreen").style.display = "block";
+  document.body.classList.add("publico");
+  window.scrollTo({top:0});
   document.getElementById("authEmail").value = "";
   document.getElementById("authPassword").value = "";
 };
@@ -1108,6 +1147,7 @@ function renderAll(){
   renderNav();
   const main = document.getElementById("mainArea");
   marcarMenuAdmin();
+  if(currentModuleId==="admin:usuarios"){ renderUsuarios(main); return; }
   if(currentModuleId.indexOf("admin:")===0){ renderAdminIntegrado(main, currentModuleId.slice(6)); return; }
   if(currentModuleId==="portada"){ renderPortada(main); return; }
   if(currentArea==="agriquest" && currentModuleId!=="config"){ renderAgriQuest(main); return; }
@@ -1221,19 +1261,106 @@ function renderAdminIntegrado(main, tab){
   fr.onload = ()=>{ const l=document.getElementById("admLoad"); if(l) l.remove(); };
 }
 
+/* ================= Usuarios y accesos (solo dueño) ================= */
+async function renderUsuarios(main){
+  if(!window.esAdmin){ currentModuleId="portada"; renderPortada(main); return; }
+  const tit = document.getElementById("headerTitle"); if(tit) tit.textContent = "Administración · Usuarios";
+  main.innerHTML = `<div class="module-head"><div><h2>Usuarios y accesos</h2><p>Personas registradas en AGRIGIS y su actividad.</p></div>
+    <div class="toolbar"><button class="primary" id="btnNuevoUsuario">+ Registrar usuario</button></div></div>
+    <div id="usrCuerpo"><div class="card"><p style="color:var(--gray-500); font-size:13px;">Cargando usuarios…</p></div></div>`;
+  document.getElementById("btnNuevoUsuario").onclick = abrirRegistroUsuario;
+  const [{data:perf, error:e1}, {data:kv, error:e2}] = await Promise.all([
+    sb.from("agrigis_perfiles").select("*"),
+    sb.from("agrigis_kv").select("user_id,updated_at,data_key")
+  ]);
+  const cuerpo = document.getElementById("usrCuerpo"); if(!cuerpo) return;
+  if(e1){ cuerpo.innerHTML = `<div class="card"><div class="alert danger">No se pudieron cargar los usuarios: ${e1.message}</div></div>`; return; }
+  const act = {};
+  (kv||[]).forEach(r=>{ const a = act[r.user_id] || (act[r.user_id]={claves:0, ultima:null}); if(r.data_key.indexOf("_mod_")>-1) a.claves++; if(!a.ultima || r.updated_at>a.ultima) a.ultima=r.updated_at; });
+  const lista = (perf||[]).map(p=>({...p, ...(act[p.user_id]||{claves:0, ultima:null})})).sort((a,b)=>String(b.ultima||"").localeCompare(String(a.ultima||"")));
+  const hace = d=>{ if(!d) return "sin actividad"; const n=Math.floor((Date.now()-new Date(d))/86400000); return n<=0?"hoy":n===1?"ayer":`hace ${n} días`; };
+  const activos = lista.filter(u=>u.ultima && (Date.now()-new Date(u.ultima))/86400000<=7).length;
+  const esc = v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  cuerpo.innerHTML = `
+    <div class="stats-row">
+      <div class="stat"><div class="n">${lista.length}</div><div class="l">Usuarios registrados</div></div>
+      <div class="stat"><div class="n">${activos}</div><div class="l">Activos últimos 7 días</div></div>
+      <div class="stat"><div class="n">${lista.filter(u=>u.is_admin).length}</div><div class="l">Administradores</div></div>
+    </div>
+    <div class="card" style="padding:6px 8px;">
+      ${lista.length ? lista.map(u=>`
+        <div class="usr-row">
+          <span class="usr-av">${esc((u.nombre||"?").trim().charAt(0).toUpperCase())}</span>
+          <span class="usr-info"><b>${esc(u.nombre||"Sin nombre")} ${u.is_admin?'<span class="tag-admin">Dueño</span>':''}</b>
+            <small>${esc(u.predio||"Sin predio")}${u.institucion?" · "+esc(u.institucion):""}${u.dni?" · DNI "+esc(u.dni):""}</small></span>
+          <span class="usr-act"><b>${u.claves}</b><small>${hace(u.ultima)}</small></span>
+        </div>`).join("") : `<p style="color:var(--gray-500); padding:10px;">Aún no hay usuarios.</p>`}
+    </div>
+    <p style="font-size:11.5px; color:var(--gray-500);">El número de la derecha es la cantidad de fichas con registros de cada usuario. Las personas recién registradas aparecen aquí cuando confirman su correo y completan su perfil al primer ingreso.</p>`;
+}
+
+function abrirRegistroUsuario(){
+  const clave = "Agri-" + Math.random().toString(36).slice(2,6) + Math.floor(1000+Math.random()*9000);
+  document.getElementById("modalArea").innerHTML = `
+  <div class="modal-overlay" id="usrOverlay"><div class="modal" style="max-width:440px;">
+    <h3 style="margin-top:0;">Registrar usuario</h3>
+    <p style="font-size:12.5px; color:var(--gray-500); margin-top:-4px;">Se crea su cuenta y le llega un correo para confirmarla. Luego entra con estos datos.</p>
+    <label>Correo electrónico</label><input type="email" id="nuCorreo" placeholder="correo@ejemplo.com">
+    <label>Contraseña inicial</label><input type="text" id="nuClave" value="${clave}">
+    <div id="nuMsg" style="font-size:12.5px; margin-top:8px;"></div>
+    <div class="modal-footer" style="margin-top:12px;"><button id="nuCancelar">Cancelar</button><button class="primary" id="nuCrear">Crear acceso</button></div>
+  </div></div>`;
+  const cerrarM = ()=>{ document.getElementById("modalArea").innerHTML=""; };
+  document.getElementById("nuCancelar").onclick = cerrarM;
+  document.getElementById("usrOverlay").onclick = e=>{ if(e.target.id==="usrOverlay") cerrarM(); };
+  document.getElementById("nuCrear").onclick = async ()=>{
+    const correo = document.getElementById("nuCorreo").value.trim().toLowerCase();
+    const pass = document.getElementById("nuClave").value;
+    const msg = document.getElementById("nuMsg");
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)){ msg.innerHTML='<span style="color:var(--red-600)">Escribe un correo válido.</span>'; return; }
+    if(pass.length < 8){ msg.innerHTML='<span style="color:var(--red-600)">La contraseña debe tener al menos 8 caracteres.</span>'; return; }
+    msg.textContent = "Creando acceso…";
+    // Cliente aparte sin guardar sesión: así el dueño NO pierde su propia sesión
+    const sb2 = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth:{ persistSession:false, autoRefreshToken:false, storageKey:"agrigis_tmp_registro" } });
+    const { data, error } = await sb2.auth.signUp({ email:correo, password:pass, options:{ emailRedirectTo: location.origin + location.pathname } });
+    if(error){ msg.innerHTML = `<span style="color:var(--red-600)">No se pudo crear: ${error.message}</span>`; return; }
+    if(data && data.user && Array.isArray(data.user.identities) && data.user.identities.length===0){
+      msg.innerHTML = '<span style="color:var(--red-600)">Ese correo ya tiene una cuenta en AGRIGIS.</span>'; return;
+    }
+    const url = location.origin + location.pathname;
+    const texto = `Hola, te di acceso a AGRIGIS.\n1) Confirma tu cuenta con el correo que te llegó de Supabase.\n2) Entra a ${url}\nCorreo: ${correo}\nContraseña: ${pass}\n3) Instala la app desde el botón "Instalar AGRIGIS".`;
+    msg.innerHTML = `<div class="alert ok" style="display:block;">✓ Acceso creado para <b>${correo}</b>. Pídele que confirme el correo que le llegó.</div>
+      <a class="btn-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(texto)}">Enviar datos por WhatsApp</a>`;
+    document.getElementById("nuCrear").remove();
+    document.getElementById("nuCancelar").textContent = "Listo";
+  };
+}
+
 /* ================= Portada AGRIGIS (pantalla principal, v4) ================= */
-function renderPortada(main){
-  main.innerHTML = `
+function portadaHTML(){
+  return `
   <section class="hero" aria-label="Portada AGRIGIS">
     <img class="hero-img" src="assets/portada_cacao.jpg" srcset="assets/portada_cacao.jpg 1280w, assets/portada_cacao_2400.jpg 2400w" sizes="100vw" fetchpriority="high" decoding="async" alt="Productora de cacao del VRAEM con AGRIGIS">
     <div class="hero-shade"></div>
     <div class="hero-txt">
-      <span class="hero-kicker">AGRIGIS Consultores &amp; Constructores · VRAEM</span>
+      <span class="hero-kicker">AGRIGIS Consultores &amp; Constructores S.A.C.</span>
       <h2>Registra tus actividades y conoce la trazabilidad de tu cultivo</h2>
       <p>Cada labor, cosecha y lote queda registrado y ubicado en el mapa: del campo al producto final, desde tu celular y aun sin señal.</p>
     </div>
   </section>`;
 }
+function renderPortada(main){
+  main.innerHTML = portadaHTML();
+}
+/* Portada pública (antes de iniciar sesión) */
+(function(){
+  document.body.classList.add("publico");
+  const lm = document.getElementById("landingMain");
+  if(lm) lm.innerHTML = portadaHTML();
+  const irLogin = ()=>{ document.getElementById("landingScreen").style.display="none"; document.getElementById("authScreen").style.display="flex"; setTimeout(()=>{ const e=document.getElementById("authEmail"); if(e) e.focus(); },50); };
+  const bl = document.getElementById("btnIrLogin"); if(bl) bl.onclick = irLogin;
+  const bv = document.getElementById("btnVolverPortada"); if(bv) bv.onclick = ()=>{ document.getElementById("authScreen").style.display="none"; document.getElementById("landingScreen").style.display="block"; };
+})();
 
 /* ================= Vista de módulo ================= */
 let currentFilterText = "";
