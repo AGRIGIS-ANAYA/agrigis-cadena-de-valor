@@ -122,6 +122,37 @@
     nav button.nav-item{white-space:nowrap; width:auto; margin-right:4px;}
     .field-grid{grid-template-columns:1fr;}
   }
+/* ===== Menú lateral desplegable (v2 · 2026-12-10) ===== */
+header{position:sticky; top:0; z-index:900;}
+.hdr-left{display:flex; align-items:center; gap:12px;}
+#btnMenuApp{background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.35); color:#fff; width:40px; height:40px; padding:0; border-radius:8px; display:flex; align-items:center; justify-content:center;}
+#btnMenuApp:hover{background:rgba(255,255,255,.25);}
+#drawerOverlay{position:fixed; inset:0; background:rgba(10,25,18,.45); z-index:950; opacity:0; pointer-events:none; transition:opacity .2s;}
+#drawerOverlay.open{opacity:1; pointer-events:auto;}
+#drawerApp{position:fixed; top:0; left:0; bottom:0; width:300px; max-width:86vw; background:#fff; z-index:1000; overflow-y:auto; transform:translateX(-102%); transition:transform .22s ease; box-shadow:4px 0 18px rgba(0,0,0,.2); padding-bottom:20px;}
+#drawerApp.open{transform:translateX(0);}
+.drawer-head{background:var(--green-900); color:#fff; padding:15px 18px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:2;}
+#btnMenuAppCerrar{background:none; border:none; color:#fff; font-size:24px; line-height:1; padding:0 4px;}
+.drawer-label{font-size:10.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--gray-500); padding:14px 18px 6px;}
+#drawerApp .area-bar{background:none; padding:0 10px; display:flex; flex-direction:column; gap:3px;}
+#drawerApp .area-btn{background:#fff; color:var(--gray-700); border:1px solid var(--border); text-align:left; width:100%; padding:10px 12px; justify-content:flex-start;}
+#drawerApp .area-btn.active{background:var(--green-700); color:#fff; border-color:var(--green-700);}
+#drawerApp nav{width:auto; border:none; padding:0 10px; display:block; overflow:visible;}
+#drawerApp nav .group-label{display:block;}
+#drawerApp nav button.nav-item{width:100%; white-space:normal; margin-right:0;}
+.drawer-tools{display:flex; flex-direction:column; gap:6px; padding:0 18px;}
+.drawer-tools button{text-align:left;}
+.layout{min-height:calc(100vh - 64px);}
+main{margin:0 auto;}
+/* Portada */
+.hero{background:linear-gradient(135deg,var(--green-900),var(--green-700)); color:#fff; border-radius:12px; padding:20px; margin-bottom:16px;}
+.hero h2{margin:0 0 4px; font-size:20px;}
+.hero p{margin:0; font-size:13px; color:#d7eadb;}
+.hero-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-top:14px;}
+.hero-tile{background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.25); color:#fff; border-radius:10px; padding:12px; text-align:left; cursor:pointer;}
+.hero-tile:hover{background:rgba(255,255,255,.2);}
+.hero-tile b{display:flex; align-items:center; gap:6px; font-size:13px;}
+.hero-tile span{display:block; font-size:11.5px; color:#d7eadb; margin-top:3px;}
 .btn-senamhi{font-size:12px; font-weight:600; padding:6px 10px; border:1px solid var(--green-600, #2a7a53); border-radius:6px; color:var(--green-700, #1f5c3f); text-decoration:none;}
 </style>
 </head>
@@ -165,21 +196,33 @@
 
 <div id="appScreen" style="display:none;">
 <header>
-  <div>
-    <h1 id="headerTitle">AGRIGIS</h1>
-    <div class="sub" id="predioSub">Cargando…</div>
+  <div class="hdr-left">
+    <button id="btnMenuApp" aria-label="Abrir menú" title="Menú">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <div>
+      <h1 id="headerTitle">AGRIGIS</h1>
+      <div class="sub" id="predioSub">Cargando…</div>
+    </div>
   </div>
-  <div class="predio-bar">
-    <span id="syncStatus" style="font-size:11px; color:#cfe3d2;"></span>
-    <button class="ghost-light" id="btnBackup">Respaldo JSON</button>
-    <button class="ghost-light" id="btnRestore">Importar JSON</button>
-    <input type="file" id="fileRestore" accept="application/json" style="display:none;">
-    <button class="ghost-light" id="btnLogout">Cerrar sesión</button>
-  </div>
+  <span id="syncStatus" style="font-size:11px; color:#cfe3d2;"></span>
 </header>
-<div class="area-bar" id="areaBar"></div>
-<div class="layout">
+<div id="drawerOverlay"></div>
+<aside id="drawerApp" aria-label="Menú AGRIGIS">
+  <div class="drawer-head"><b>Menú AGRIGIS</b><button id="btnMenuAppCerrar" aria-label="Cerrar menú">&times;</button></div>
+  <div class="drawer-label">Áreas</div>
+  <div class="area-bar" id="areaBar"></div>
+  <div class="drawer-label">Secciones</div>
   <nav id="navList"></nav>
+  <div class="drawer-label">Mis datos</div>
+  <div class="drawer-tools">
+    <button id="btnBackup">Respaldo JSON</button>
+    <button id="btnRestore">Importar JSON</button>
+    <input type="file" id="fileRestore" accept="application/json" style="display:none;">
+    <button id="btnLogout" class="danger">Cerrar sesión</button>
+  </div>
+</aside>
+<div class="layout">
   <main id="mainArea"></main>
 </div>
 </div>
@@ -512,6 +555,8 @@ function setSyncStatus(text){
   const el = document.getElementById("syncStatus");
   if(el) el.textContent = text;
 }
+/* v2: setStatus se usaba en syncPushAllLocal pero no existía (error al subir registros) */
+function setStatus(text){ setSyncStatus(text); }
 
 /* Envía (o actualiza) una clave de localStorage hacia Supabase.
    Se ejecuta en segundo plano; si no hay internet, simplemente falla
@@ -646,6 +691,10 @@ document.getElementById("btnLogout").onclick = async ()=>{
 
 /* Al cargar la página: si ya había una sesión activa, entra directo */
 (async function checkExistingSession(){
+  // v2: espera a que se carguen todos los scripts antes de dibujar la app
+  if(document.readyState !== "complete"){
+    await new Promise(r=>window.addEventListener("load", r, {once:true}));
+  }
   const { data } = await sb.auth.getSession();
   if(data && data.session && data.session.user){
     sbUser = data.session.user;
@@ -957,7 +1006,23 @@ function renderInicio(main){
     if(recs.length===0){ alerts.push({level:"danger", text:`${m.name}: aún no tiene ningún registro.`}); }
     else if(umbral && dias!==null && dias>umbral){ alerts.push({level:"warn", text:`${m.name}: sin registros hace ${dias} días (revisar cada ${umbral} días aprox.).`}); }
   });
-  let html = `<div class="module-head"><div><h2>Inicio — ${area.label}</h2><p>Resumen de esta área y alertas de registros pendientes.</p></div></div>`;
+  let html = "";
+  if(currentArea==="campo"){
+    const tiles = [
+      ["campo", ICON_FINCA, "Finca", "Registro BPA de campo"],
+      ["primario", ICON_PRIMARIO, "Primario", "Acopio, fermentado, secado"],
+      ["transformacion", ICON_TRANSFORM, "Transformación", "Procesos y trazabilidad"],
+      ["agritec", ICON_AGRITEC, "AgriTec", "Visitas de técnicos"],
+      ["agriquest", ICON_AGRIQUEST, "AgriQuest", "Mapas, GPS y clima"]
+    ];
+    html += `<div class="hero">
+      <h2>AGRIGIS · Cadena de Valor</h2>
+      <p>AGRIGIS Consultores &amp; Constructores · Kimbiri, VRAEM — gestión agropecuaria y territorial con SIG.</p>
+      <p style="margin-top:6px;">Registra, mapea y da trazabilidad a tu producción, del campo al producto final.</p>
+      <div class="hero-grid">${tiles.map(t=>`<button class="hero-tile" data-ir="${t[0]}"><b>${t[1]} ${t[2]}</b><span>${t[3]}</span></button>`).join("")}</div>
+    </div>`;
+  }
+  html += `<div class="module-head"><div><h2>Inicio — ${area.label}</h2><p>Resumen de esta área y alertas de registros pendientes.</p></div></div>`;
   html += `<div class="stats-row">
     <div class="stat"><div class="n">${total}</div><div class="l">Registros totales en esta área</div></div>
     <div class="stat"><div class="n">${area.modules.length}</div><div class="l">Módulos / fichas</div></div>
@@ -966,6 +1031,9 @@ function renderInicio(main){
   html += alerts.length===0 ? `<div class="alert ok">Todo al día en esta área.</div>` : alerts.map(a=>`<div class="alert ${a.level}">${a.text}</div>`).join("");
   html += `</div></div>`;
   main.innerHTML = html;
+  main.querySelectorAll(".hero-tile").forEach(b=>{
+    b.onclick = ()=>{ currentArea = b.dataset.ir; currentModuleId = "inicio"; renderAll(); window.scrollTo({top:0}); };
+  });
 }
 
 /* ================= Vista de módulo ================= */
@@ -2263,6 +2331,24 @@ function loadWeather(lat, lng){
       ()=> fetchFor(-12.63,-73.77));
   } else fetchFor(-12.63,-73.77);
 }
+</script>
+<script>
+/* Menú lateral desplegable de la app (v2 · 2026-12-10) */
+(function(){
+  const d = document.getElementById("drawerApp"), ov = document.getElementById("drawerOverlay");
+  if(!d) return;
+  const abrir = ()=>{ d.classList.add("open"); ov.classList.add("open"); };
+  const cerrar = ()=>{ d.classList.remove("open"); ov.classList.remove("open"); };
+  window.cerrarMenuApp = cerrar;
+  document.getElementById("btnMenuApp").addEventListener("click", ()=> d.classList.contains("open") ? cerrar() : abrir());
+  document.getElementById("btnMenuAppCerrar").addEventListener("click", cerrar);
+  ov.addEventListener("click", cerrar);
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape") cerrar(); });
+  // Elegir una sección o herramienta cierra el menú; elegir un área lo deja abierto para ver sus secciones.
+  d.addEventListener("click", e=>{
+    if(e.target.closest(".nav-item") || e.target.closest(".drawer-tools button")){ setTimeout(cerrar, 0); window.scrollTo({top:0}); }
+  });
+})();
 </script>
 <script>
 /* PWA v2 (2026-12-10): registra el service worker (antes nunca se registraba) */
