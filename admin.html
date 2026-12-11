@@ -52,6 +52,23 @@
   select{padding:7px 10px; border-radius:6px; border:1px solid var(--gray-200); font-size:12.5px;}
   .empty{color:var(--gray-500); font-size:13px; padding:16px; text-align:center;}
   #statusMsg{font-size:12px; color:var(--gray-500); margin-bottom:10px;}
+  /* ===== Menú lateral desplegable (v2 · 2026-12-10) ===== */
+  header{position:sticky; top:0; z-index:900;}
+  .hdr-left{display:flex; align-items:center; gap:12px;}
+  #btnMenu{background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.35); color:#fff; width:40px; height:40px; border-radius:8px; cursor:pointer; display:flex; align-items:center; justify-content:center;}
+  #btnMenu:hover{background:rgba(255,255,255,.28);}
+  #seccionActual{font-size:12px; opacity:.9; margin-top:2px;}
+  #menuOverlay{position:fixed; inset:0; background:rgba(10,25,18,.45); z-index:950; opacity:0; pointer-events:none; transition:opacity .2s;}
+  #menuOverlay.open{opacity:1; pointer-events:auto;}
+  .tabs{position:fixed; top:0; left:0; bottom:0; width:290px; max-width:85vw; background:#fff; z-index:1000; display:flex; flex-direction:column; flex-wrap:nowrap; gap:2px; margin:0; padding:0 0 16px; overflow-y:auto; transform:translateX(-102%); transition:transform .22s ease; box-shadow:4px 0 18px rgba(0,0,0,.18);}
+  .tabs.open{transform:translateX(0);}
+  .menu-head{background:var(--green-700); color:#fff; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0;}
+  .menu-head b{font-size:15px;}
+  #btnMenuCerrar{background:none; border:none; color:#fff; font-size:22px; cursor:pointer; line-height:1;}
+  .menu-grupo{font-size:10.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--gray-500); padding:14px 18px 4px;}
+  .tabs .tab-btn{border:none; border-radius:0; background:#fff; text-align:left; padding:11px 18px 11px 22px; font-size:13.5px; font-weight:600; color:var(--gray-700); border-left:4px solid transparent; width:100%;}
+  .tabs .tab-btn:hover{background:var(--gray-100);}
+  .tabs .tab-btn.active{background:#e9f4ee; color:var(--green-700); border-left-color:var(--green-600);}
 </style>
 </head>
 <body>
@@ -71,28 +88,39 @@
 
 <div id="dashboardWrap" style="display:none;">
   <header>
-    <div>
-      <h1>AGRIGIS · Panel de Administrador</h1>
-      <div class="sub" id="adminWho"></div>
+    <div class="hdr-left">
+      <button id="btnMenu" aria-label="Abrir menú" title="Menú">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <div>
+        <h1>AGRIGIS · Panel de Administrador</h1>
+        <div class="sub"><span id="seccionActual">Resumen general</span> · <span id="adminWho"></span></div>
+      </div>
     </div>
     <button id="btnLogoutAdmin">Cerrar sesión</button>
   </header>
   <main>
     <div id="statusMsg">Cargando datos…</div>
-    <div class="tabs">
+    <div id="menuOverlay"></div>
+    <nav class="tabs" id="menuLateral" aria-label="Menú del panel">
+      <div class="menu-head"><b>Menú AGRIGIS</b><button id="btnMenuCerrar" aria-label="Cerrar menú">&times;</button></div>
+      <div class="menu-grupo">General</div>
       <button class="tab-btn active" data-tab="resumen">Resumen general</button>
-<button class="tab-btn" data-tab="predios">Predios · Fincas</button>
-      <button class="tab-btn" data-tab="agritec">AgriTec · Técnicos</button>
-      <button class="tab-btn" data-tab="modulos">Por módulo (Finca / Primario / Transformación)</button>
-      <button class="tab-btn" data-tab="agriquest">AgriQuest · Mapas</button>
-      <button class="tab-btn" data-tab="campos">Configurar campos</button>
-<button class="tab-btn" data-tab="unidades">Unidades productivas</button>
-<button class="tab-btn" data-tab="primario">Producción Primaria</button>
-<button class="tab-btn" data-tab="transformacion">Transformación</button>
-<button class="tab-btn" data-tab="productosTerminados">Productos Terminados</button>
-<button class="tab-btn" data-tab="papelera">Papelera</button>
       <button class="tab-btn" data-tab="cumplimiento">Cumplimiento por predio</button>
-    </div>
+      <div class="menu-grupo">Cadena de valor</div>
+      <button class="tab-btn" data-tab="predios">Predios · Fincas</button>
+      <button class="tab-btn" data-tab="unidades">Unidades productivas</button>
+      <button class="tab-btn" data-tab="primario">Producción primaria</button>
+      <button class="tab-btn" data-tab="transformacion">Transformación</button>
+      <button class="tab-btn" data-tab="productosTerminados">Productos terminados</button>
+      <div class="menu-grupo">Monitoreo</div>
+      <button class="tab-btn" data-tab="agritec">AgriTec · Técnicos</button>
+      <button class="tab-btn" data-tab="modulos">Registros por módulo</button>
+      <button class="tab-btn" data-tab="agriquest">AgriQuest · Mapas</button>
+      <div class="menu-grupo">Configuración</div>
+      <button class="tab-btn" data-tab="campos">Configurar campos</button>
+      <button class="tab-btn" data-tab="papelera">Papelera</button>
+    </nav>
     <div id="tabContent"></div>
   </main>
 </div>
@@ -995,6 +1023,24 @@ async function entrarAlPanel(user){
 <script src="src/admin/roles.js"></script>
 <script src="src/admin/licenses.js"></script>
 <script src="src/admin/papelera.js"></script>
+<script>
+/* Menú lateral desplegable (v2 · 2026-12-10) */
+(function(){
+  const nav = document.getElementById("menuLateral");
+  const ov = document.getElementById("menuOverlay");
+  const abrir = ()=>{ nav.classList.add("open"); ov.classList.add("open"); };
+  const cerrar = ()=>{ nav.classList.remove("open"); ov.classList.remove("open"); };
+  document.getElementById("btnMenu").addEventListener("click", ()=> nav.classList.contains("open") ? cerrar() : abrir());
+  document.getElementById("btnMenuCerrar").addEventListener("click", cerrar);
+  ov.addEventListener("click", cerrar);
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape") cerrar(); });
+  nav.querySelectorAll(".tab-btn").forEach(b=>b.addEventListener("click", ()=>{
+    document.getElementById("seccionActual").textContent = b.textContent.trim();
+    cerrar();
+    window.scrollTo({top:0, behavior:"smooth"});
+  }));
+})();
+</script>
 
 </html>
 

@@ -122,6 +122,7 @@
     nav button.nav-item{white-space:nowrap; width:auto; margin-right:4px;}
     .field-grid{grid-template-columns:1fr;}
   }
+.btn-senamhi{font-size:12px; font-weight:600; padding:6px 10px; border:1px solid var(--green-600, #2a7a53); border-radius:6px; color:var(--green-700, #1f5c3f); text-decoration:none;}
 </style>
 </head>
 <body>
@@ -2178,6 +2179,47 @@ function renderAqLists(){
   });
 }
 
+/* ---- SENAMHI: estaciones oficiales cercanas (v2 · 2026-12-10) ----
+   Catálogo tomado del mapa oficial de estaciones de SENAMHI (VRAEM y alrededores).
+   SENAMHI no ofrece API pública y protege los datos de cada estación con
+   verificación anti-robot; por eso AGRIGIS enlaza a la página OFICIAL de la
+   estación más cercana (el usuario la abre y ve los datos reales), y a los
+   avisos y pronósticos oficiales. */
+const SENAMHI_ESTACIONES = [
+  {nom:"PICHARI", cod:"47E880E2", cate:"EMA", estado:"AUTOMATICA", ico:"M", cod_old:"", lat:-12.52296, lon:-73.83956},
+  {nom:"LA QUINUA", cod:"113021", cate:"CO", estado:"REAL", ico:"M", cod_old:"", lat:-13.05548, lon:-74.14159},
+  {nom:"HUANTA", cod:"112068", cate:"CO", estado:"DIFERIDO", ico:"M", cod_old:"000660", lat:-12.9113, lon:-74.2832},
+  {nom:"WAYLLAPAMPA", cod:"112069", cate:"CO", estado:"REAL", ico:"M", cod_old:"", lat:-13.0765, lon:-74.21651},
+  {nom:"PAUCARBAMBA", cod:"112066", cate:"CO", estado:"DIFERIDO", ico:"M", cod_old:"000658", lat:-12.55573, lon:-74.53592},
+  {nom:"SAN PEDRO DE CACHI", cod:"100127", cate:"CO", estado:"REAL", ico:"M", cod_old:"", lat:-13.08742, lon:-74.39067},
+  {nom:"ACOBAMBA", cod:"112067", cate:"MAP", estado:"REAL", ico:"M", cod_old:"", lat:-12.84361, lon:-74.5616},
+  {nom:"PAMPAS", cod:"113138", cate:"CO", estado:"REAL", ico:"M", cod_old:"", lat:-13.43488, lon:-73.82427},
+  {nom:"COCHABAMBA GRANDE", cod:"112269", cate:"EMA", estado:"AUTOMATICA", ico:"M", cod_old:"", lat:-12.19238, lon:-74.51493},
+  {nom:"COLCABAMBA", cod:"112163", cate:"CO", estado:"REAL", ico:"M", cod_old:"", lat:-12.415, lon:-74.6835}
+];
+function _kmEntre(a1,o1,a2,o2){ const R=6371,r=x=>x*Math.PI/180; const h=Math.sin(r(a2-a1)/2)**2+Math.cos(r(a1))*Math.cos(r(a2))*Math.sin(r(o2-o1)/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
+function senamhiPanelHTML(lat, lng){
+  lat = Number(lat)||-12.63; lng = Number(lng)||-73.77;
+  const cercanas = SENAMHI_ESTACIONES.map(e=>({...e, km:_kmEntre(lat,lng,e.lat,e.lon)})).sort((a,b)=>a.km-b.km).slice(0,3);
+  const url = e => `https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/map_red_graf.php?cod=${e.cod}&estado=${e.estado}&tipo_esta=${e.ico}&cate=${e.cate}&cod_old=${e.cod_old}`;
+  const tipo = e => e.estado==="AUTOMATICA" ? "Automática (horaria)" : (e.estado==="REAL" ? "Convencional (tiempo real)" : "Convencional (diferida)");
+  return `
+  <div style="margin-top:12px; border-top:1px solid var(--gray-200); padding-top:10px;">
+    <b style="font-size:13px;">SENAMHI · datos oficiales de la zona</b>
+    <div style="margin-top:6px;">${cercanas.map((e,i)=>`
+      <div class="cfg-row" style="align-items:center;">
+        <span style="font-size:12.5px;">${i===0?"⭐ ":""}<b>${e.nom}</b> · ${tipo(e)} · ${e.km.toFixed(1)} km</span>
+        <a href="${url(e)}" target="_blank" rel="noopener" style="font-size:12px; font-weight:600; color:var(--green-700);">Ver datos ↗</a>
+      </div>`).join("")}
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+      <a href="https://www.senamhi.gob.pe/?p=aviso-meteorologico" target="_blank" rel="noopener" class="btn-senamhi">Avisos meteorológicos ↗</a>
+      <a href="https://www.senamhi.gob.pe/main.php?p=pronostico-detalle&dp=cusco" target="_blank" rel="noopener" class="btn-senamhi">Pronóstico SENAMHI Cusco ↗</a>
+    </div>
+    <p style="font-size:10.5px; color:var(--gray-500); margin-top:6px;">Los datos de estación se abren en la web oficial de SENAMHI (puede pedir verificación "no soy un robot").</p>
+  </div>`;
+}
+
 /* ---- Clima vía Open-Meteo (gratis, sin clave) ---- */
 function loadWeather(lat, lng){
   const panel = document.getElementById("weatherPanel");
@@ -2202,7 +2244,9 @@ function loadWeather(lat, lng){
           </div>
           <div><b style="font-size:12.5px;">Ventana de pulverización: ${recomendado?"Recomendado":"No recomendado"}</b>
           <div class="spray-bar"></div>
-          <p style="font-size:11px; color:var(--gray-500);">Referencial: evalúa viento bajo y baja probabilidad de lluvia. No reemplaza el criterio técnico ni la etiqueta del producto.</p></div>`;
+          <p style="font-size:11px; color:var(--gray-500);">Referencial: evalúa viento bajo y baja probabilidad de lluvia. No reemplaza el criterio técnico ni la etiqueta del producto.</p></div>
+          <p style="font-size:10.5px; color:var(--gray-500); margin-top:4px;">Valores de modelo meteorológico (Open-Meteo) para tu ubicación.</p>
+          ${senamhiPanelHTML(lat, lng)}`;
       }).catch(()=>{ panel.innerHTML = '<p style="font-size:12.5px; color:var(--gray-500);">No se pudo obtener el clima (revisa tu conexión).</p>'; });
   }
   if(lat && lng){ fetchFor(lat,lng); return; }
