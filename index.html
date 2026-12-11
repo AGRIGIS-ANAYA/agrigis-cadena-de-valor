@@ -4,8 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AGRIGIS · Cadena de Valor Cacao</title>
-<link rel="icon" type="image/png" href="AGRIGIS_icono_192.png">
-<link rel="apple-touch-icon" href="AGRIGIS_icono_192.png">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="AGRIGIS">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1f5c3f">
 <meta name="mobile-web-app-capable" content="yes">
@@ -144,40 +147,40 @@ header{position:sticky; top:0; z-index:900;}
 .drawer-tools button{text-align:left;}
 .layout{min-height:calc(100vh - 64px);}
 main{margin:0 auto;}
-/* Portada publicitaria (v3) */
-.hero{position:relative; border-radius:14px; overflow:hidden; min-height:360px; margin-bottom:14px; background:#1b3a26; color:#fff; box-shadow:0 6px 22px rgba(0,0,0,.18);}
-.hero-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:62% 35%;}
-.hero-shade{position:absolute; inset:0; background:linear-gradient(90deg,rgba(12,32,20,.92) 0%,rgba(12,32,20,.75) 38%,rgba(12,32,20,.10) 70%,rgba(12,32,20,0) 100%);}
-.hero-txt{position:relative; z-index:2; max-width:430px; padding:28px 26px;}
-.hero-kicker{display:inline-block; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.3); padding:4px 10px; border-radius:20px;}
-.hero h2{margin:12px 0 6px; font-size:28px; line-height:1.15;}
-.hero p{margin:0; font-size:14px; color:#dcefe2; line-height:1.45;}
-.hero-cta{display:inline-flex; gap:8px; margin-top:16px; flex-wrap:wrap;}
-.hero-cta button{background:#fff; color:var(--green-900); border:none; font-weight:700; padding:9px 14px; border-radius:8px;}
-.hero-cta button.sec{background:transparent; color:#fff; border:1px solid rgba(255,255,255,.6);}
-/* celular dibujado con la app */
-.phone{position:absolute; z-index:3; left:47%; bottom:-22px; width:150px; height:290px; background:#111; border-radius:24px; padding:7px; box-shadow:0 14px 30px rgba(0,0,0,.45); transform:rotate(-7deg);}
-.phone-scr{width:100%; height:100%; background:#f4f8f5; border-radius:18px; overflow:hidden; color:#14201a; font-size:9px;}
-.phone-top{background:#1b3a26; color:#fff; padding:14px 8px 7px; font-weight:700; font-size:9.5px;}
-.phone-card{background:#fff; margin:7px; border-radius:8px; padding:7px; box-shadow:0 1px 3px rgba(0,0,0,.12);}
-.phone-card b{display:block; font-size:9.5px; margin-bottom:4px;}
-.phone-row{display:flex; justify-content:space-between; border-bottom:1px solid #e6ede9; padding:3px 0;}
-.phone-ok{margin:6px 7px; background:#2a7a53; color:#fff; text-align:center; border-radius:6px; padding:6px; font-weight:700;}
-/* accesos */
-.hero-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:18px;}
-.hero-tile{background:#fff; border:1px solid var(--border); color:var(--gray-900); border-radius:12px; padding:13px; text-align:left; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,.05);}
-.hero-tile:hover{border-color:var(--green-600); background:var(--green-50);}
-.hero-tile b{display:flex; align-items:center; gap:7px; font-size:13.5px; color:var(--green-900);}
-.hero-tile span{display:block; font-size:11.5px; color:var(--gray-500); margin-top:3px;}
+/* Marca en la barra superior */
+.brand{display:flex; align-items:center; gap:9px; background:none; border:none; color:#fff; padding:0; font-size:18px; font-weight:800; letter-spacing:.06em;}
+.brand:hover{background:none; opacity:.9;}
+.brand img{width:34px; height:34px; border-radius:9px; box-shadow:0 0 0 1px rgba(255,255,255,.25);}
+.drawer-user{padding:12px 18px; background:var(--green-50, #eef6f1); border-bottom:1px solid var(--border);}
+#headerTitle{font-weight:700; font-size:13px; color:var(--green-900);}
+#predioSub{font-size:11.5px; color:var(--gray-500); margin-top:2px;}
+.drawer-home{width:100%; text-align:left; font-weight:700; background:#fff; border:1px solid var(--border); padding:10px 12px;}
+/* Portada (v4): foto a pantalla completa, texto centrado */
+.hero{position:relative; overflow:hidden; border-radius:16px; min-height:calc(100vh - 110px); background:#0f2a1a; color:#fff; box-shadow:0 10px 30px rgba(0,0,0,.2); display:flex; align-items:flex-end; justify-content:center;}
+.hero-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:65% 30%;}
+.hero-shade{position:absolute; inset:0; background:linear-gradient(180deg,rgba(10,28,18,0) 35%,rgba(10,28,18,.55) 62%,rgba(10,28,18,.94) 100%);}
+.hero-txt{position:relative; z-index:2; text-align:center; max-width:760px; padding:0 24px 40px;}
+.hero-kicker{display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.35); padding:6px 14px; border-radius:20px; backdrop-filter:blur(4px);}
+.hero h2{margin:14px 0 10px; font-size:clamp(24px,3.4vw,40px); line-height:1.12; text-shadow:0 2px 12px rgba(0,0,0,.35);}
+.hero p{margin:0 auto; max-width:600px; font-size:clamp(14px,1.4vw,17px); color:#e3f1e7; line-height:1.5;}
+/* celular dibujado con la app, junto a la productora */
+.phone{position:absolute; z-index:3; left:calc(50% + 40px); top:14%; width:158px; height:306px; background:#0d0d0d; border-radius:26px; padding:7px; box-shadow:0 18px 38px rgba(0,0,0,.5); transform:rotate(-8deg);}
+.phone::before{content:""; position:absolute; top:10px; left:50%; width:44px; height:5px; margin-left:-22px; background:#2b2b2b; border-radius:3px; z-index:2;}
+.phone-scr{width:100%; height:100%; background:#f4f8f5; border-radius:20px; overflow:hidden; color:#14201a; font-size:9.5px;}
+.phone-top{background:#1b3a26; color:#fff; padding:20px 9px 8px; font-weight:800; font-size:10px; letter-spacing:.06em; display:flex; align-items:center; gap:6px;}
+.phone-top img{width:16px; height:16px; border-radius:4px;}
+.phone-card{background:#fff; margin:8px; border-radius:9px; padding:8px; box-shadow:0 1px 3px rgba(0,0,0,.12);}
+.phone-card b{display:block; font-size:10px; margin-bottom:5px;}
+.phone-row{display:flex; justify-content:space-between; border-bottom:1px solid #e6ede9; padding:4px 0;}
+.phone-ok{margin:6px 8px; background:#2a7a53; color:#fff; text-align:center; border-radius:7px; padding:7px; font-weight:700;}
 @media (max-width:900px){
-  .hero{min-height:0; display:flex; flex-direction:column;}
-  .hero-img{position:relative; height:320px; object-position:78% 22%;}
-  .hero-shade{display:none;}
-  .hero-txt{max-width:none; padding:18px; background:linear-gradient(180deg,#163a25,#0f2a1a);}
-  .hero h2{font-size:22px;}
-  .phone{left:14px; top:120px; bottom:auto; width:108px; height:206px; border-radius:18px; padding:5px;}
-  .phone-scr{font-size:7.5px;} .phone-top{font-size:8px; padding:10px 6px 5px;} .phone-card b{font-size:8px;}
+  .hero{min-height:calc(100vh - 96px); border-radius:14px;}
+  .hero-img{object-position:74% 25%;}
+  .phone{left:auto; right:auto; left:6%; top:16%; width:118px; height:230px; border-radius:20px; padding:5px;}
+  .phone-scr{font-size:7.6px;} .phone-top{font-size:8px; padding:15px 6px 6px;} .phone-card b{font-size:8px;}
+  .hero-txt{padding:0 18px 96px;}
 }
+main:has(.hero){padding:12px; max-width:none;}
 .btn-senamhi{font-size:12px; font-weight:600; padding:6px 10px; border:1px solid var(--green-600, #2a7a53); border-radius:6px; color:var(--green-700, #1f5c3f); text-decoration:none;}
 </style>
 </head>
@@ -185,7 +188,8 @@ main{margin:0 auto;}
 
 <div id="authScreen" class="login-wrap">
   <div class="login-card">
-    <h2>AGRIGIS · Cadena de Valor</h2>
+    <img src="assets/logo.svg" alt="AGRIGIS" style="width:64px;height:64px;display:block;margin:0 auto 10px;">
+    <h2 style="text-align:center;">AGRIGIS · Cadena de Valor</h2>
     <p class="sub">Ingresa con la cuenta que te compartieron</p>
     <label>Correo electrónico</label>
     <input type="email" id="authEmail" placeholder="tucorreo@ejemplo.com">
@@ -225,16 +229,15 @@ main{margin:0 auto;}
     <button id="btnMenuApp" aria-label="Abrir menú" title="Menú">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
-    <div>
-      <h1 id="headerTitle">AGRIGIS</h1>
-      <div class="sub" id="predioSub">Cargando…</div>
-    </div>
+    <button id="btnHome" class="brand" title="Ir a la portada"><img src="assets/logo.svg" alt=""><span>AGRIGIS</span></button>
   </div>
   <span id="syncStatus" style="font-size:11px; color:#cfe3d2;"></span>
 </header>
 <div id="drawerOverlay"></div>
 <aside id="drawerApp" aria-label="Menú AGRIGIS">
   <div class="drawer-head"><b>Menú AGRIGIS</b><button id="btnMenuAppCerrar" aria-label="Cerrar menú">&times;</button></div>
+  <div class="drawer-user"><div id="headerTitle">AGRIGIS</div><div id="predioSub">Cargando…</div></div>
+  <div style="padding:10px 10px 0;"><button class="drawer-home" id="btnPortada">Portada AGRIGIS</button></div>
   <div class="drawer-label">Áreas</div>
   <div class="area-bar" id="areaBar"></div>
   <div class="drawer-label">Secciones</div>
@@ -244,6 +247,7 @@ main{margin:0 auto;}
     <button id="btnBackup">Respaldo JSON</button>
     <button id="btnRestore">Importar JSON</button>
     <input type="file" id="fileRestore" accept="application/json" style="display:none;">
+    <button id="btnInstall" style="display:none;">📲 Instalar AGRIGIS en este equipo</button>
     <button id="btnLogout" class="danger">Cerrar sesión</button>
   </div>
 </aside>
@@ -683,7 +687,7 @@ async function iniciarSesionUI(){
     setPredioProfile(perfil.predio, {nombre: perfil.nombre, dni: perfil.dni, area: perfil.area_ha, institucion: perfil.institucion, proyecto: perfil.proyecto});
     if(perfil.predio.toUpperCase().replace(/[^A-Z0-9]/g,"")==="FUNDOANAYA"){ seedFundoAnayaIfNeeded(); }
     document.getElementById("appScreen").style.display = "block";
-    currentArea="campo"; currentModuleId="inicio";
+    currentArea="campo"; currentModuleId="portada";
     renderAll();
     syncPushAllLocal();
   } else {
@@ -830,7 +834,7 @@ document.getElementById("btnLogin").onclick = async ()=>{
   if(predio.toUpperCase().replace(/[^A-Z0-9]/g,"")==="FUNDOANAYA"){ seedFundoAnayaIfNeeded(); }
   document.getElementById("loginScreen").style.display="none";
   document.getElementById("appScreen").style.display="block";
-  currentArea="campo"; currentModuleId="inicio";
+  currentArea="campo"; currentModuleId="portada";
   renderAll();
 };
 
@@ -955,6 +959,7 @@ function renderAll(){
   renderAreaBar();
   renderNav();
   const main = document.getElementById("mainArea");
+  if(currentModuleId==="portada"){ renderPortada(main); return; }
   if(currentArea==="agriquest" && currentModuleId!=="config"){ renderAgriQuest(main); return; }
   if(currentModuleId==="inicio") renderInicio(main);
   else if(currentModuleId==="agromapa") renderAgromapa(main);
@@ -1032,40 +1037,6 @@ function renderInicio(main){
     else if(umbral && dias!==null && dias>umbral){ alerts.push({level:"warn", text:`${m.name}: sin registros hace ${dias} días (revisar cada ${umbral} días aprox.).`}); }
   });
   let html = "";
-  if(currentArea==="campo"){
-    const tiles = [
-      ["campo", ICON_FINCA, "Finca", "Registro BPA de campo"],
-      ["primario", ICON_PRIMARIO, "Primario", "Acopio, fermentado, secado"],
-      ["transformacion", ICON_TRANSFORM, "Transformación", "Procesos y trazabilidad"],
-      ["agritec", ICON_AGRITEC, "AgriTec", "Visitas de técnicos"],
-      ["agriquest", ICON_AGRIQUEST, "AgriQuest", "Mapas, GPS y clima"]
-    ];
-    html += `<div class="hero">
-      <img class="hero-img" src="assets/portada_cacao.jpg" alt="Productora en parcela de cacao">
-      <div class="hero-shade"></div>
-      <div class="hero-txt">
-        <span class="hero-kicker">AGRIGIS Consultores &amp; Constructores · VRAEM</span>
-        <h2>Tu cacao, registrado del campo al producto final</h2>
-        <p>Gestión agropecuaria y territorial con SIG desde Kimbiri: buenas prácticas, mapas y trazabilidad en tu celular.</p>
-        <div class="hero-cta">
-          <button data-ir="campo" class="hero-go">+ Registrar en campo</button>
-          <button data-ir="agriquest" class="hero-go sec">Ver mi mapa</button>
-        </div>
-      </div>
-      <div class="phone" aria-hidden="true"><div class="phone-scr">
-        <div class="phone-top">AGRIGIS · FINCA</div>
-        <div class="phone-card"><b>Nuevo registro · Cosecha</b>
-          <div class="phone-row"><span>Cultivo</span><span>Cacao</span></div>
-          <div class="phone-row"><span>Sector</span><span>A-100</span></div>
-          <div class="phone-row"><span>Peso</span><span>120 kg</span></div>
-          <div class="phone-row"><span>GPS</span><span>✓ capturado</span></div>
-          <div class="phone-row"><span>Foto</span><span>✓ 1</span></div>
-        </div>
-        <div class="phone-ok">Guardado ✓ Sincronizado</div>
-      </div></div>
-    </div>
-    <div class="hero-grid">${tiles.map(t=>`<button class="hero-tile" data-ir="${t[0]}"><b>${t[1]} ${t[2]}</b><span>${t[3]}</span></button>`).join("")}</div>`;
-  }
   html += `<div class="module-head"><div><h2>Inicio — ${area.label}</h2><p>Resumen de esta área y alertas de registros pendientes.</p></div></div>`;
   html += `<div class="stats-row">
     <div class="stat"><div class="n">${total}</div><div class="l">Registros totales en esta área</div></div>
@@ -1075,13 +1046,31 @@ function renderInicio(main){
   html += alerts.length===0 ? `<div class="alert ok">Todo al día en esta área.</div>` : alerts.map(a=>`<div class="alert ${a.level}">${a.text}</div>`).join("");
   html += `</div></div>`;
   main.innerHTML = html;
-  main.querySelectorAll(".hero-tile, .hero-go").forEach(b=>{
-    b.onclick = ()=>{
-      // "Registrar en campo" abre el menú en Finca para elegir la ficha
-      if(b.classList.contains("hero-go") && b.dataset.ir==="campo"){ document.getElementById("btnMenuApp").click(); return; }
-      currentArea = b.dataset.ir; currentModuleId = "inicio"; renderAll(); window.scrollTo({top:0});
-    };
-  });
+}
+
+/* ================= Portada AGRIGIS (pantalla principal, v4) ================= */
+function renderPortada(main){
+  main.innerHTML = `
+  <section class="hero" aria-label="Portada AGRIGIS">
+    <img class="hero-img" src="assets/portada_cacao.jpg" alt="Productora de cacao del VRAEM llevando su registro con AGRIGIS">
+    <div class="hero-shade"></div>
+    <div class="phone" aria-hidden="true"><div class="phone-scr">
+      <div class="phone-top"><img src="assets/logo.svg" alt=""> AGRIGIS</div>
+      <div class="phone-card"><b>Nuevo registro · Cosecha</b>
+        <div class="phone-row"><span>Cultivo</span><span>Cacao</span></div>
+        <div class="phone-row"><span>Sector</span><span>A-100</span></div>
+        <div class="phone-row"><span>Peso</span><span>120 kg</span></div>
+        <div class="phone-row"><span>Ubicación</span><span>✓ GPS</span></div>
+        <div class="phone-row"><span>Lote</span><span>CAC-26-014</span></div>
+      </div>
+      <div class="phone-ok">✓ Guardado y sincronizado</div>
+    </div></div>
+    <div class="hero-txt">
+      <span class="hero-kicker">AGRIGIS Consultores &amp; Constructores · VRAEM</span>
+      <h2>Registra tus actividades y conoce la trazabilidad de tu cultivo</h2>
+      <p>Cada labor, cosecha y lote queda registrado y ubicado en el mapa: del campo al producto final, desde tu celular y aun sin señal.</p>
+    </div>
+  </section>`;
 }
 
 /* ================= Vista de módulo ================= */
@@ -2390,6 +2379,21 @@ function loadWeather(lat, lng){
   window.cerrarMenuApp = cerrar;
   document.getElementById("btnMenuApp").addEventListener("click", ()=> d.classList.contains("open") ? cerrar() : abrir());
   document.getElementById("btnMenuAppCerrar").addEventListener("click", cerrar);
+  const irPortada = ()=>{ currentArea="campo"; currentModuleId="portada"; if(typeof renderAll==="function") renderAll(); cerrar(); window.scrollTo({top:0}); };
+  document.getElementById("btnHome").addEventListener("click", irPortada);
+  document.getElementById("btnPortada").addEventListener("click", irPortada);
+  /* Instalar como app (PWA) */
+  let promptInstalar = null;
+  const bi = document.getElementById("btnInstall");
+  const esIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const instalada = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  window.addEventListener("beforeinstallprompt", e=>{ e.preventDefault(); promptInstalar = e; if(!instalada) bi.style.display="block"; });
+  if(esIOS && !instalada) bi.style.display="block";
+  bi.addEventListener("click", async ()=>{
+    if(promptInstalar){ promptInstalar.prompt(); await promptInstalar.userChoice; promptInstalar=null; bi.style.display="none"; }
+    else if(esIOS){ alert("En iPhone: toca el botón Compartir (cuadro con flecha) y elige \"Agregar a pantalla de inicio\"."); }
+  });
+  window.addEventListener("appinstalled", ()=>{ bi.style.display="none"; });
   ov.addEventListener("click", cerrar);
   document.addEventListener("keydown", e=>{ if(e.key==="Escape") cerrar(); });
   // Elegir una sección o herramienta cierra el menú; elegir un área lo deja abierto para ver sus secciones.
@@ -2402,7 +2406,15 @@ function loadWeather(lat, lng){
 /* PWA v2 (2026-12-10): registra el service worker (antes nunca se registraba) */
 if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){
   window.addEventListener("load", ()=>{
-    navigator.serviceWorker.register("./service-worker.js").catch(e=>console.warn("SW no registrado:", e));
+    navigator.serviceWorker.register("./service-worker.js", {updateViaCache:"none"}).then(reg=>{
+      // Busca versiones nuevas al volver a la app: así el celular se actualiza solo
+      document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="visible") reg.update(); });
+      setInterval(()=>reg.update(), 30*60*1000);
+    }).catch(e=>console.warn("SW no registrado:", e));
+    // Cuando se activa una versión nueva, recarga una vez para mostrarla
+    let recargado = false;
+    const habiaControl = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", ()=>{ if(habiaControl && !recargado){ recargado = true; location.reload(); } });
   });
 }
 </script>

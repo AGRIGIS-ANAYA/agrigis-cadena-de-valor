@@ -9,13 +9,16 @@
    existe, por lo que nunca se instalaba; además no estaba registrada.)
 ===================================== */
 
-const VERSION = "agrigis-v2-20261210";
+const VERSION = "agrigis-v4-20261211";  // cambiar en cada publicación importante
 const SHELL = [
   "./",
   "./index.html",
   "./admin.html",
   "./manifest.json",
-  "./AGRIGIS_icono_192.png"
+  "./assets/logo.svg",
+  "./assets/icon-192.png",
+  "./assets/icon-512.png",
+  "./assets/portada_cacao.jpg"
 ];
 const CDN_HOSTS = ["cdn.jsdelivr.net", "cdnjs.cloudflare.com", "unpkg.com"];
 
