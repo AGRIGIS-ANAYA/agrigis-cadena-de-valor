@@ -144,15 +144,40 @@ header{position:sticky; top:0; z-index:900;}
 .drawer-tools button{text-align:left;}
 .layout{min-height:calc(100vh - 64px);}
 main{margin:0 auto;}
-/* Portada */
-.hero{background:linear-gradient(135deg,var(--green-900),var(--green-700)); color:#fff; border-radius:12px; padding:20px; margin-bottom:16px;}
-.hero h2{margin:0 0 4px; font-size:20px;}
-.hero p{margin:0; font-size:13px; color:#d7eadb;}
-.hero-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-top:14px;}
-.hero-tile{background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.25); color:#fff; border-radius:10px; padding:12px; text-align:left; cursor:pointer;}
-.hero-tile:hover{background:rgba(255,255,255,.2);}
-.hero-tile b{display:flex; align-items:center; gap:6px; font-size:13px;}
-.hero-tile span{display:block; font-size:11.5px; color:#d7eadb; margin-top:3px;}
+/* Portada publicitaria (v3) */
+.hero{position:relative; border-radius:14px; overflow:hidden; min-height:360px; margin-bottom:14px; background:#1b3a26; color:#fff; box-shadow:0 6px 22px rgba(0,0,0,.18);}
+.hero-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:62% 35%;}
+.hero-shade{position:absolute; inset:0; background:linear-gradient(90deg,rgba(12,32,20,.92) 0%,rgba(12,32,20,.75) 38%,rgba(12,32,20,.10) 70%,rgba(12,32,20,0) 100%);}
+.hero-txt{position:relative; z-index:2; max-width:430px; padding:28px 26px;}
+.hero-kicker{display:inline-block; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.3); padding:4px 10px; border-radius:20px;}
+.hero h2{margin:12px 0 6px; font-size:28px; line-height:1.15;}
+.hero p{margin:0; font-size:14px; color:#dcefe2; line-height:1.45;}
+.hero-cta{display:inline-flex; gap:8px; margin-top:16px; flex-wrap:wrap;}
+.hero-cta button{background:#fff; color:var(--green-900); border:none; font-weight:700; padding:9px 14px; border-radius:8px;}
+.hero-cta button.sec{background:transparent; color:#fff; border:1px solid rgba(255,255,255,.6);}
+/* celular dibujado con la app */
+.phone{position:absolute; z-index:3; left:47%; bottom:-22px; width:150px; height:290px; background:#111; border-radius:24px; padding:7px; box-shadow:0 14px 30px rgba(0,0,0,.45); transform:rotate(-7deg);}
+.phone-scr{width:100%; height:100%; background:#f4f8f5; border-radius:18px; overflow:hidden; color:#14201a; font-size:9px;}
+.phone-top{background:#1b3a26; color:#fff; padding:14px 8px 7px; font-weight:700; font-size:9.5px;}
+.phone-card{background:#fff; margin:7px; border-radius:8px; padding:7px; box-shadow:0 1px 3px rgba(0,0,0,.12);}
+.phone-card b{display:block; font-size:9.5px; margin-bottom:4px;}
+.phone-row{display:flex; justify-content:space-between; border-bottom:1px solid #e6ede9; padding:3px 0;}
+.phone-ok{margin:6px 7px; background:#2a7a53; color:#fff; text-align:center; border-radius:6px; padding:6px; font-weight:700;}
+/* accesos */
+.hero-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:18px;}
+.hero-tile{background:#fff; border:1px solid var(--border); color:var(--gray-900); border-radius:12px; padding:13px; text-align:left; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,.05);}
+.hero-tile:hover{border-color:var(--green-600); background:var(--green-50);}
+.hero-tile b{display:flex; align-items:center; gap:7px; font-size:13.5px; color:var(--green-900);}
+.hero-tile span{display:block; font-size:11.5px; color:var(--gray-500); margin-top:3px;}
+@media (max-width:640px){
+  .hero{min-height:0; display:flex; flex-direction:column;}
+  .hero-img{position:relative; height:300px; object-position:78% 22%;}
+  .hero-shade{display:none;}
+  .hero-txt{max-width:none; padding:18px; background:linear-gradient(180deg,#163a25,#0f2a1a);}
+  .hero h2{font-size:22px;}
+  .phone{left:14px; top:120px; bottom:auto; width:108px; height:206px; border-radius:18px; padding:5px;}
+  .phone-scr{font-size:7.5px;} .phone-top{font-size:8px; padding:10px 6px 5px;} .phone-card b{font-size:8px;}
+}
 .btn-senamhi{font-size:12px; font-weight:600; padding:6px 10px; border:1px solid var(--green-600, #2a7a53); border-radius:6px; color:var(--green-700, #1f5c3f); text-decoration:none;}
 </style>
 </head>
@@ -1016,11 +1041,30 @@ function renderInicio(main){
       ["agriquest", ICON_AGRIQUEST, "AgriQuest", "Mapas, GPS y clima"]
     ];
     html += `<div class="hero">
-      <h2>AGRIGIS · Cadena de Valor</h2>
-      <p>AGRIGIS Consultores &amp; Constructores · Kimbiri, VRAEM — gestión agropecuaria y territorial con SIG.</p>
-      <p style="margin-top:6px;">Registra, mapea y da trazabilidad a tu producción, del campo al producto final.</p>
-      <div class="hero-grid">${tiles.map(t=>`<button class="hero-tile" data-ir="${t[0]}"><b>${t[1]} ${t[2]}</b><span>${t[3]}</span></button>`).join("")}</div>
-    </div>`;
+      <img class="hero-img" src="assets/portada_cacao.jpg" alt="Productora en parcela de cacao">
+      <div class="hero-shade"></div>
+      <div class="hero-txt">
+        <span class="hero-kicker">AGRIGIS Consultores &amp; Constructores · VRAEM</span>
+        <h2>Tu cacao, registrado del campo al producto final</h2>
+        <p>Gestión agropecuaria y territorial con SIG desde Kimbiri: buenas prácticas, mapas y trazabilidad en tu celular.</p>
+        <div class="hero-cta">
+          <button data-ir="campo" class="hero-go">+ Registrar en campo</button>
+          <button data-ir="agriquest" class="hero-go sec">Ver mi mapa</button>
+        </div>
+      </div>
+      <div class="phone" aria-hidden="true"><div class="phone-scr">
+        <div class="phone-top">AGRIGIS · FINCA</div>
+        <div class="phone-card"><b>Nuevo registro · Cosecha</b>
+          <div class="phone-row"><span>Cultivo</span><span>Cacao</span></div>
+          <div class="phone-row"><span>Sector</span><span>A-100</span></div>
+          <div class="phone-row"><span>Peso</span><span>120 kg</span></div>
+          <div class="phone-row"><span>GPS</span><span>✓ capturado</span></div>
+          <div class="phone-row"><span>Foto</span><span>✓ 1</span></div>
+        </div>
+        <div class="phone-ok">Guardado ✓ Sincronizado</div>
+      </div></div>
+    </div>
+    <div class="hero-grid">${tiles.map(t=>`<button class="hero-tile" data-ir="${t[0]}"><b>${t[1]} ${t[2]}</b><span>${t[3]}</span></button>`).join("")}</div>`;
   }
   html += `<div class="module-head"><div><h2>Inicio — ${area.label}</h2><p>Resumen de esta área y alertas de registros pendientes.</p></div></div>`;
   html += `<div class="stats-row">
@@ -1031,8 +1075,12 @@ function renderInicio(main){
   html += alerts.length===0 ? `<div class="alert ok">Todo al día en esta área.</div>` : alerts.map(a=>`<div class="alert ${a.level}">${a.text}</div>`).join("");
   html += `</div></div>`;
   main.innerHTML = html;
-  main.querySelectorAll(".hero-tile").forEach(b=>{
-    b.onclick = ()=>{ currentArea = b.dataset.ir; currentModuleId = "inicio"; renderAll(); window.scrollTo({top:0}); };
+  main.querySelectorAll(".hero-tile, .hero-go").forEach(b=>{
+    b.onclick = ()=>{
+      // "Registrar en campo" abre el menú en Finca para elegir la ficha
+      if(b.classList.contains("hero-go") && b.dataset.ir==="campo"){ document.getElementById("btnMenuApp").click(); return; }
+      currentArea = b.dataset.ir; currentModuleId = "inicio"; renderAll(); window.scrollTo({top:0});
+    };
   });
 }
 
