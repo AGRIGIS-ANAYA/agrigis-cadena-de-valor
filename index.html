@@ -2209,14 +2209,22 @@ function senamhiPanelHTML(lat, lng){
     <div style="margin-top:6px;">${cercanas.map((e,i)=>`
       <div class="cfg-row" style="align-items:center;">
         <span style="font-size:12.5px;">${i===0?"⭐ ":""}<b>${e.nom}</b> · ${tipo(e)} · ${e.km.toFixed(1)} km</span>
-        <a href="${url(e)}" target="_blank" rel="noopener" style="font-size:12px; font-weight:600; color:var(--green-700);">Ver datos ↗</a>
+        <span style="display:flex; gap:10px;">
+          <a href="#" onclick="document.getElementById('senamhiFrame').src='${url(e)}'; document.getElementById('senamhiFrameTit').textContent='${e.nom}'; return false;" style="font-size:12px; font-weight:600; color:var(--green-700);">Ver aquí</a>
+          <a href="${url(e)}" target="_blank" rel="noopener" style="font-size:12px; color:var(--gray-500);">Abrir ↗</a>
+        </span>
       </div>`).join("")}
+    </div>
+    <div style="margin-top:10px;">
+      <div style="font-size:12px; font-weight:600; margin-bottom:4px;">Estación <span id="senamhiFrameTit">${cercanas[0].nom}</span> · gráfico y tabla oficiales de SENAMHI</div>
+      <iframe id="senamhiFrame" src="${url(cercanas[0])}" loading="lazy" title="Datos oficiales SENAMHI"
+        style="width:100%; height:430px; border:1px solid var(--gray-200); border-radius:8px; background:#fff;"></iframe>
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
       <a href="https://www.senamhi.gob.pe/?p=aviso-meteorologico" target="_blank" rel="noopener" class="btn-senamhi">Avisos meteorológicos ↗</a>
       <a href="https://www.senamhi.gob.pe/main.php?p=pronostico-detalle&dp=cusco" target="_blank" rel="noopener" class="btn-senamhi">Pronóstico SENAMHI Cusco ↗</a>
     </div>
-    <p style="font-size:10.5px; color:var(--gray-500); margin-top:6px;">Los datos de estación se abren en la web oficial de SENAMHI (puede pedir verificación "no soy un robot").</p>
+    <p style="font-size:10.5px; color:var(--gray-500); margin-top:6px;">Fuente: SENAMHI (página oficial incrustada). Usa las pestañas "Gráfico" y "Tabla" del recuadro. Si aparece "no soy un robot", márcalo para ver los datos.</p>
   </div>`;
 }
 
@@ -2245,7 +2253,7 @@ function loadWeather(lat, lng){
           <div><b style="font-size:12.5px;">Ventana de pulverización: ${recomendado?"Recomendado":"No recomendado"}</b>
           <div class="spray-bar"></div>
           <p style="font-size:11px; color:var(--gray-500);">Referencial: evalúa viento bajo y baja probabilidad de lluvia. No reemplaza el criterio técnico ni la etiqueta del producto.</p></div>
-          <p style="font-size:10.5px; color:var(--gray-500); margin-top:4px;">Valores de modelo meteorológico (Open-Meteo) para tu ubicación.</p>
+          <p style="font-size:10.5px; color:var(--gray-500); margin-top:4px;">Recuadros superiores: <b>estimado de modelo (Open-Meteo)</b> para tu ubicación, no es dato de estación. Los datos medidos están abajo (SENAMHI).</p>
           ${senamhiPanelHTML(lat, lng)}`;
       }).catch(()=>{ panel.innerHTML = '<p style="font-size:12.5px; color:var(--gray-500);">No se pudo obtener el clima (revisa tu conexión).</p>'; });
   }
