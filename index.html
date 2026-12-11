@@ -2376,9 +2376,8 @@ let aqMap=null, aqDrawing=false, aqDrawPoints=[], aqDrawLayer=null, aqMarkersLay
 
 function renderAgriQuest(main){
   main.innerHTML = `
-    <div class="module-head"><div><h2>AGRIQUEST</h2><p>Mapa satelital y mapa con límites administrativos, ubicación GPS en tiempo real, dibujo de áreas, puntos de interés y clima para tus actividades de campo.</p></div></div>
-    <p style="font-size:11.5px; color:var(--gray-500); margin:-8px 0 10px;">Nota: la nitidez del satélite depende de lo que el proveedor gratuito tenga fotografiado en esta zona — en el VRAEM puede verse con menos detalle que en una ciudad. Usa el control de capas (arriba a la derecha del mapa) para alternar a "Mapa" y ver límites y nombres de lugares.</p>
-    <div id="weatherPanel" class="card"><p style="font-size:12.5px; color:var(--gray-500);">Obteniendo clima de tu ubicación...</p></div>
+    <div class="module-head"><div><h2>AgriQuest</h2><p>Mapa GPS de tus parcelas y datos oficiales de SENAMHI.</p></div></div>
+    <div id="weatherPanel" class="card"><p style="font-size:12.5px; color:var(--gray-500);">Buscando la estación SENAMHI más cercana…</p></div>
     <div class="aq-toolbar">
       <button id="btnAqLocate">Centrar en mi ubicación</button>
       <button id="btnAqDraw">Dibujar área</button>
@@ -2616,39 +2615,17 @@ function senamhiPanelHTML(lat, lng){
 
 /* ---- Clima vía Open-Meteo (gratis, sin clave) ---- */
 function loadWeather(lat, lng){
+  /* v3: solo datos oficiales medidos (SENAMHI). Se quitó el estimado de modelo. */
   const panel = document.getElementById("weatherPanel");
   if(!panel) return;
-  function fetchFor(lat, lng){
-    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,wind_speed_10m,precipitation&daily=sunrise,sunset,precipitation_probability_max&timezone=auto`)
-      .then(r=>r.json())
-      .then(d=>{
-        const t = d.current.temperature_2m;
-        const wind = d.current.wind_speed_10m;
-        const precip = d.current.precipitation;
-        const probLluvia = d.daily.precipitation_probability_max[0];
-        const sunrise = d.daily.sunrise[0].split("T")[1];
-        const sunset = d.daily.sunset[0].split("T")[1];
-        const recomendado = (wind < 12 && probLluvia < 40);
-        panel.innerHTML = `
-          <div class="weather-grid">
-            <div class="weather-card"><div class="l">Temperatura</div><div class="v">${t}°C</div></div>
-            <div class="weather-card"><div class="l">Viento</div><div class="v">${wind} km/h</div></div>
-            <div class="weather-card"><div class="l">Prob. lluvia hoy</div><div class="v">${probLluvia}%</div></div>
-            <div class="weather-card"><div class="l">Amanecer / Atardecer</div><div class="v" style="font-size:13px;">${sunrise} - ${sunset}</div></div>
-          </div>
-          <div><b style="font-size:12.5px;">Ventana de pulverización: ${recomendado?"Recomendado":"No recomendado"}</b>
-          <div class="spray-bar"></div>
-          <p style="font-size:11px; color:var(--gray-500);">Referencial: evalúa viento bajo y baja probabilidad de lluvia. No reemplaza el criterio técnico ni la etiqueta del producto.</p></div>
-          <p style="font-size:10.5px; color:var(--gray-500); margin-top:4px;">Recuadros superiores: <b>estimado de modelo (Open-Meteo)</b> para tu ubicación, no es dato de estación. Los datos medidos están abajo (SENAMHI).</p>
-          ${senamhiPanelHTML(lat, lng)}`;
-      }).catch(()=>{ panel.innerHTML = '<p style="font-size:12.5px; color:var(--gray-500);">No se pudo obtener el clima (revisa tu conexión).</p>'; });
-  }
-  if(lat && lng){ fetchFor(lat,lng); return; }
+  const pintar = (la, lo)=>{ panel.innerHTML = senamhiPanelHTML(la, lo).replace('margin-top:12px; border-top:1px solid var(--gray-200); padding-top:10px;','' ); };
+  if(lat && lng){ pintar(lat,lng); return; }
+  pintar(-12.63,-73.77);   // Kimbiri mientras llega el GPS
   if(navigator.geolocation){
-    navigator.geolocation.getCurrentPosition(pos=> fetchFor(pos.coords.latitude, pos.coords.longitude),
-      ()=> fetchFor(-12.63,-73.77));
-  } else fetchFor(-12.63,-73.77);
+    navigator.geolocation.getCurrentPosition(pos=> pintar(pos.coords.latitude, pos.coords.longitude), ()=>{}, {timeout:8000});
+  }
 }
+
 </script>
 <script>
 /* Menú lateral desplegable de la app (v2 · 2026-12-10) */
