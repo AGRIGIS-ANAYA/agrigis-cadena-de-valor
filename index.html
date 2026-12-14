@@ -1525,9 +1525,18 @@ async function calcularAlmacenamiento(){
   const box = document.getElementById("stBox"); if(!box) return;
   box.innerHTML = `<div style="font-size:12px;">Calculando…</div>`;
   // 1) Datos guardados en este dispositivo (localStorage, límite típico ~5 MB)
-  let local = 0;
-  for(let i=0;i<localStorage.length;i++){ const k = localStorage.key(i); if(k && k.indexOf("agrigis_")===0) local += (k.length + (localStorage.getItem(k)||"").length)*2; }
-  let html = barraUso("Datos en este celular/PC", local, 5*1048576, "El navegador suele permitir unos 5 MB para datos de la app. Las fotos no se guardan aquí, van a la nube.");
+  // Los navegadores limitan localStorage a ~5 millones de caracteres por sitio (se cuenta todo el sitio)
+  let local = 0, fotosLocales = 0;
+  for(let i=0;i<localStorage.length;i++){
+    const k = localStorage.key(i), v = localStorage.getItem(k)||"";
+    local += k.length + v.length;
+    if(k.indexOf("agrigis_")===0 && v.indexOf("data:image")>=0) fotosLocales += (v.match(/data:image\//g)||[]).length;
+  }
+  let html = barraUso("Datos en este celular/PC", local, 5*1048576, "El navegador permite unos 5 MB de datos de la app. Si se llena, los registros nuevos podrían no guardarse sin internet.");
+  if(fotosLocales){
+    html += `<div class="st-row" style="font-size:12.5px;background:#fff8e1;border-radius:10px;padding:8px 10px;">Hay <b>${fotosLocales} foto(s)</b> guardadas dentro de los datos del celular (se tomaron sin internet o con una versión anterior). Pasarlas a la nube libera espacio; la foto se conserva en el mismo registro.
+      <div style="margin-top:6px;"><button id="btnMigrarFotos" class="primary">Pasar fotos a la nube</button> <span id="migMsg"></span></div></div>`;
+  }
   // 2) Registros en la nube
   if(sbUser){
     try{
@@ -1547,6 +1556,38 @@ async function calcularAlmacenamiento(){
     try{ const e = await navigator.storage.estimate(); html += barraUso("Copia sin conexión de la app", e.usage||0, 0, `Espacio usado por la app instalada (caché y mapas guardados). Disponible en el equipo: ${fmtBytes(e.quota||0)}.`); }catch(e){}
   }
   box.innerHTML = html;
+  const bm = document.getElementById("btnMigrarFotos");
+  if(bm) bm.onclick = async ()=>{ bm.disabled = true; await migrarFotosLocales(t=>{ const m=document.getElementById("migMsg"); if(m) m.textContent=t; }); calcularAlmacenamiento(); };
+}
+/* Sube a Storage las fotos guardadas como texto (base64) dentro de los registros y las reemplaza por su enlace.
+   No borra nada: si una subida falla, esa foto se queda como estaba. */
+async function migrarFotosLocales(aviso){
+  if(!sbUser){ aviso("Inicia sesión y conéctate a internet."); return; }
+  const claves = []; for(let i=0;i<localStorage.length;i++){ const k = localStorage.key(i); if(k && k.indexOf("agrigis_")===0 && (localStorage.getItem(k)||"").indexOf("data:image")>=0) claves.push(k); }
+  let ok = 0, fallo = 0;
+  const subir = async (dataUrl, carpeta)=>{
+    const blob = await (await fetch(dataUrl)).blob();
+    const path = `${slug(getCurrentPredio()||"sin-predio")}/${carpeta}/mig_${Date.now()}_${Math.random().toString(36).slice(2,7)}.jpg`;
+    const { error } = await sb.storage.from("fotos").upload(path, blob, {contentType: blob.type||"image/jpeg", upsert:false, cacheControl:"31536000"});
+    if(error) throw error;
+    return sb.storage.from("fotos").getPublicUrl(path).data.publicUrl;
+  };
+  const recorrer = async (v, carpeta)=>{
+    if(typeof v === "string" && v.indexOf("data:image")===0 && v.length>1000){
+      try{ const u = await subir(v, carpeta); ok++; aviso(`Subiendo… ${ok} lista(s)`); return u; }catch(e){ fallo++; return v; }
+    }
+    if(Array.isArray(v)){ for(let i=0;i<v.length;i++) v[i] = await recorrer(v[i], carpeta); return v; }
+    if(v && typeof v === "object"){ for(const k of Object.keys(v)) v[k] = await recorrer(v[k], carpeta); return v; }
+    return v;
+  };
+  for(const k of claves){
+    let datos; try{ datos = JSON.parse(localStorage.getItem(k)); }catch(e){ continue; }
+    const carpeta = (k.match(/mod_([a-z0-9_]+)$/)||[,"fotos"])[1];
+    const antes = ok;
+    datos = await recorrer(datos, carpeta);
+    if(ok>antes) localStorage.setItem(k, JSON.stringify(datos));
+  }
+  aviso(fallo ? `Listo: ${ok} subida(s), ${fallo} no se pudieron (revisa tu internet y vuelve a intentar).` : `Listo: ${ok} foto(s) pasadas a la nube.`);
 }
 
 /* ================= Inicio ================= */
