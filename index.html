@@ -324,6 +324,12 @@ header{position:sticky; justify-content:space-between;}
 .ins-links a, .ins-links button{font-size:12.5px; font-weight:600; padding:6px 10px; border-radius:8px; border:1px solid var(--gray-200,#ddd); text-decoration:none; background:#fff; color:var(--green-800,#1d4a2c); min-height:0;}
 .ins-links a.lk-fb{background:#1877f2; color:#fff; border-color:#1877f2;}
 .ins-links a.lk-wa{background:#25d366; color:#fff; border-color:#25d366;}
+.ins-top{align-items:center;}
+.ins-logo{width:46px; height:46px; border-radius:12px; object-fit:contain; background:#fff; border:1px solid var(--gray-200,#e3e6e3); flex:none;}
+.ins-logo-ini{display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; border:none;}
+.ins-logo.chico{width:24px; height:24px; border-radius:7px; font-size:9px;}
+.pub-quien{display:inline-flex; align-items:center; gap:6px;}
+.enl-form{margin-top:10px; padding:12px; border-radius:10px; background:#f2f6ff; border:1px solid #d9e3fb; display:flex; flex-direction:column; gap:6px;}
 .ins-ppa{margin-top:10px; padding:10px; border-radius:10px; background:var(--gray-50,#f6f7f6);}
 .pub-top{display:flex; justify-content:space-between; gap:8px; font-size:12px; color:var(--gray-500);}
 .pub-top b{color:var(--green-800,#1d4a2c);}
@@ -1409,6 +1415,40 @@ async function pubSubirFoto(file, carpeta){
   return sb.storage.from("fotos").getPublicUrl(path).data.publicUrl;
 }
 function enlaceInst(pubs, id){ return pubs.find(p=>p.tipo==="enlace_inst" && p.ref===id) || null; }
+function logoHTML(url, sigla, cls){
+  if(urlSegura(url)) return `<img class="ins-logo ${cls||""}" src="${escHtml(url)}" alt="Logo ${escHtml(sigla)}" loading="lazy">`;
+  const ini = String(sigla||"?").replace(/[^A-Za-zÁÉÍÓÚÑ ]/g," ").trim().split(/\s+/).map(w=>w[0]).join("").slice(0,3).toUpperCase();
+  let h=0; for(const c of String(sigla)) h=(h*31+c.charCodeAt(0))%360;
+  return `<span class="ins-logo ins-logo-ini ${cls||""}" style="background:hsl(${h},45%,88%);color:hsl(${h},55%,28%)">${escHtml(ini||"?")}</span>`;
+}
+/* Formulario para que el dueño ponga Facebook, web y logo de una institución o municipalidad */
+function abrirEditorEnlace(contenedor, ref, titulo, actual, alGuardar){
+  if(contenedor.querySelector(".enl-form")){ contenedor.querySelector(".enl-form").remove(); return; }
+  const f = document.createElement("div"); f.className = "enl-form";
+  f.innerHTML = `<b style="font-size:13px;">Enlaces y logo de ${escHtml(titulo)}</b>
+    <div class="field"><label>Facebook oficial (copia el enlace de la página)</label><input type="url" class="ef-fb" placeholder="https://www.facebook.com/..." value="${escHtml(actual.facebook||"")}"></div>
+    <div class="field"><label>Web oficial (opcional)</label><input type="url" class="ef-web" placeholder="https://..." value="${escHtml(actual.enlace||"")}"></div>
+    <div class="field"><label>Logo (foto o imagen)</label>
+      <div style="display:flex;align-items:center;gap:10px;">${logoHTML(actual.foto_url, titulo)}<input type="file" class="ef-logo" accept="image/*"></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="primary ef-ok">Guardar</button><button class="ef-x">Cancelar</button>
+      <a class="ef-buscar" href="${fbBuscar(titulo)}" target="_blank" rel="noopener" style="font-size:12.5px;align-self:center;">Buscar su Facebook ↗</a></div>
+    <div class="ef-msg" style="font-size:12px;margin-top:4px;"></div>`;
+  contenedor.appendChild(f);
+  f.querySelector(".ef-x").onclick = ()=>f.remove();
+  f.querySelector(".ef-ok").onclick = async ()=>{
+    const msg = f.querySelector(".ef-msg");
+    const fb = f.querySelector(".ef-fb").value.trim(), web = f.querySelector(".ef-web").value.trim();
+    if(fb && !/^https?:\/\/(www\.|m\.|web\.)?(facebook\.com|fb\.com|fb\.me)\//i.test(fb)){ msg.textContent = "El enlace de Facebook debe empezar con https://www.facebook.com/…"; return; }
+    if(web && !/^https?:\/\//i.test(web)){ msg.textContent = "La web debe empezar con https://"; return; }
+    msg.textContent = "Guardando…";
+    try{
+      const file = f.querySelector(".ef-logo").files[0];
+      const logo = file ? await pubSubirFoto(file, "logos") : (actual.foto_url||null);
+      await pubGuardar({tipo:"enlace_inst", ref, titulo, facebook:fb||null, enlace:web||null, foto_url:logo});
+      alGuardar();
+    }catch(e){ msg.textContent = "No se pudo guardar: " + (e.message||e); }
+  };
+}
 function fbBuscar(q){ return "https://www.facebook.com/search/pages/?q=" + encodeURIComponent(q); }
 function urlSegura(u){ return /^https?:\/\//i.test(u||"") ? u : ""; }
 function waLink(tel){ const d = String(tel||"").replace(/\D/g,""); if(!d) return ""; return "https://wa.me/" + (d.length===9 ? "51"+d : d); }
@@ -1461,6 +1501,7 @@ async function renderInstituciones(main){
     <div id="insBody"><div class="card" style="font-size:12.5px;">Cargando…</div></div>`;
   main.querySelectorAll(".ins-tabs button").forEach(b=>b.onclick=()=>{ window.__insTab = b.dataset.tab; renderInstituciones(main); });
   const pubs = await pubCargar();
+  window.__pubLogos = {}; pubs.filter(p=>p.tipo==="enlace_inst").slice().reverse().forEach(p=>{ if(p.foto_url) window.__pubLogos[p.ref] = p.foto_url; });
   const body = document.getElementById("insBody"); if(!body) return;
   const avisoTabla = (__pubError && admin) ? `<div class="card" style="font-size:12px;background:#fff8e1;">Las publicaciones compartidas aún no están activas en la base de datos (falta crear la tabla <code>agrigis_publicaciones</code>). Detalle: ${escHtml(__pubError)}</div>` : "";
   if(tab==="novedades") return insNovedades(body, pubs, admin, avisoTabla);
@@ -1487,7 +1528,7 @@ function insDirectorio(body, pubs, admin, main){
       const fb = urlSegura(en.facebook);
       return `
     <div class="card ins-card" data-inst="${i.id}">
-      <div class="ins-top"><div><b>${escHtml(i.sig)}</b><div class="ins-nom">${escHtml(i.nombre)} · <span>${escHtml(i.tipo)}</span></div></div></div>
+      <div class="ins-top">${logoHTML(en.foto_url, i.sig)}<div style="flex:1;min-width:0;"><b>${escHtml(i.sig)}</b><div class="ins-nom">${escHtml(i.nombre)} · <span>${escHtml(i.tipo)}</span></div></div></div>
       <p><b>Qué hace:</b> ${escHtml(i.hace)}</p>
       <p><b>Te puede servir para:</b> ${escHtml(i.paraTi)}</p>
       <div class="ins-links">
@@ -1495,7 +1536,7 @@ function insDirectorio(body, pubs, admin, main){
         ${web ? `<a href="${escHtml(web)}" target="_blank" rel="noopener">Web oficial ↗</a>` : ""}
         <a href="${i.url}" target="_blank" rel="noopener">gob.pe ↗</a>
         ${(i.extra||[]).map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${escHtml(t)} ↗</a>`).join("")}
-        ${admin ? `<button class="lk-edit" data-inst="${i.id}">✎ Enlaces</button>` : ""}
+        ${admin ? `<button class="lk-edit" data-inst="${i.id}">✎ Facebook, web y logo</button>` : ""}
       </div>
       ${i.id==="ppa" ? `<div class="ins-ppa">${ppaHTML()}</div>` : ""}
       <div class="ins-exp">${resumen(i.id)} <button class="ins-add" data-inst="${i.id}">+ Anotar experiencia</button></div>
@@ -1503,12 +1544,9 @@ function insDirectorio(body, pubs, admin, main){
     </div>`; }).join("")}
     <p style="font-size:11px;color:var(--gray-500);">Información de páginas oficiales y prensa agraria, diciembre 2026. Si gob.pe no abre en tu celular, usa Facebook o la web oficial.</p>`;
   configPpa();
-  body.querySelectorAll(".lk-edit").forEach(b=>b.onclick=async ()=>{
+  body.querySelectorAll(".lk-edit").forEach(b=>b.onclick=()=>{
     const i = INSTITUCIONES.find(x=>x.id===b.dataset.inst), en = enlaceInst(pubs, i.id) || {};
-    const fb = prompt(`Facebook oficial de ${i.sig} (enlace completo, vacío si no tiene):`, en.facebook||""); if(fb===null) return;
-    const web = prompt(`Web oficial de ${i.sig} (enlace completo, vacío si no tiene):`, en.enlace||i.web||""); if(web===null) return;
-    try{ await pubGuardar({tipo:"enlace_inst", ref:i.id, titulo:i.sig, facebook:fb.trim()||null, enlace:web.trim()||null}); renderInstituciones(main); }
-    catch(e){ alert("No se pudo guardar: " + (e.message||e)); }
+    abrirEditorEnlace(b.closest(".ins-card"), i.id, i.sig, {facebook:en.facebook, enlace:en.enlace||i.web, foto_url:en.foto_url}, ()=>{ __pubCache=null; renderInstituciones(main); });
   });
   body.querySelectorAll(".ins-add").forEach(b=>b.onclick=()=>{
     const card = b.closest(".ins-card"); if(card.querySelector(".ins-form")) return;
@@ -1529,7 +1567,7 @@ function insDirectorio(body, pubs, admin, main){
 function tarjetaPub(p, admin){
   const inst = INSTITUCIONES.find(i=>i.id===p.ref);
   return `<div class="card pub-card">
-    <div class="pub-top"><b>${escHtml(inst ? inst.sig : (p.ref||"AGRIGIS"))}</b><span>${fechaCorta(p.created_at)}${p.distrito?" · "+escHtml(p.distrito):""}</span></div>
+    <div class="pub-top"><span class="pub-quien">${logoHTML((window.__pubLogos||{})[p.ref], inst ? inst.sig : (p.ref||"AGRIGIS"), "chico")}<b>${escHtml(inst ? inst.sig : (p.ref||"AGRIGIS"))}</b></span><span>${fechaCorta(p.created_at)}${p.distrito?" · "+escHtml(p.distrito):""}</span></div>
     <div class="pub-tit">${escHtml(p.titulo)}</div>
     ${urlSegura(p.foto_url) ? `<img class="pub-foto" src="${escHtml(p.foto_url)}" loading="lazy" alt="">` : ""}
     ${p.texto ? `<p class="pub-tx">${escHtml(p.texto).replace(/\n/g,"<br>")}</p>` : ""}
@@ -1574,7 +1612,8 @@ function conectarOcultar(root, alTerminar){
 function insNovedades(body, pubs, admin, aviso){
   const main = document.getElementById("mainArea");
   const anuncios = pubs.filter(p=>p.tipo==="anuncio");
-  const conFb = INSTITUCIONES.map(i=>({i, fb:urlSegura((enlaceInst(pubs,i.id)||{}).facebook)})).filter(x=>x.fb);
+  const munis = [...new Set(pubs.filter(p=>p.tipo==="enlace_inst" && /^muni:/.test(p.ref||"")).map(p=>p.ref))].map(r=>({id:r, sig:"Muni. "+r.slice(5)}));
+  const conFb = INSTITUCIONES.concat(munis).map(i=>({i, fb:urlSegura((enlaceInst(pubs,i.id)||{}).facebook)})).filter(x=>x.fb);
   const sel = window.__fbSel && conFb.find(x=>x.i.id===window.__fbSel) ? window.__fbSel : (conFb[0]||{i:{}}).i.id;
   const fbSel = conFb.find(x=>x.i.id===sel);
   const ancho = Math.min(500, Math.max(280, (body.clientWidth||360) - 24));
@@ -1598,13 +1637,19 @@ function insMunicipios(body, pubs, admin, aviso){
   const proyectos = pubs.filter(p=>p.tipo==="proyecto_muni" && p.distrito===d);
   const anuncios = pubs.filter(p=>p.tipo==="anuncio" && p.distrito===d);
   const q = "Municipalidad Distrital de " + d;
+  const refM = "muni:" + d, enM = enlaceInst(pubs, refM) || {};
+  const fbM = urlSegura(enM.facebook), webM = urlSegura(enM.enlace);
   body.innerHTML = aviso + `
-    <div class="card">
+    <div class="card" id="muniCard">
       <div class="field"><label>Tu distrito</label>${selectDistritos("selDistrito", d, false)}</div>
+      <div class="ins-top" style="margin-top:10px;">${logoHTML(enM.foto_url, q)}<div style="flex:1;min-width:0;"><b>${escHtml(q)}</b><div class="ins-nom">Gobierno local</div></div></div>
       <div class="ins-links" style="margin-top:8px;">
-        <a class="lk-fb" href="${fbBuscar(q)}" target="_blank" rel="noopener">Municipalidad en Facebook ↗</a>
-        <a href="https://www.gob.pe/busquedas?term=${encodeURIComponent(q)}" target="_blank" rel="noopener">Municipalidad en gob.pe ↗</a>
+        ${fbM ? `<a class="lk-fb" href="${escHtml(fbM)}" target="_blank" rel="noopener">Facebook ↗</a>` : `<a class="lk-fb" href="${fbBuscar(q)}" target="_blank" rel="noopener">Buscar en Facebook ↗</a>`}
+        ${webM ? `<a href="${escHtml(webM)}" target="_blank" rel="noopener">Web oficial ↗</a>` : ""}
+        <a href="https://www.gob.pe/busquedas?term=${encodeURIComponent(q)}" target="_blank" rel="noopener">gob.pe ↗</a>
+        ${admin ? `<button class="lk-edit" id="btnEditMuni">✎ Facebook, web y logo</button>` : ""}
       </div>
+      ${fbM ? `<div class="fb-wrap"><iframe title="Facebook ${escHtml(q)}" src="https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(fbM)}&tabs=timeline&width=${Math.min(500, Math.max(280,(body.clientWidth||360)-24))}&height=560&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false" width="${Math.min(500, Math.max(280,(body.clientWidth||360)-24))}" height="560" style="border:none;overflow:hidden;max-width:100%;" scrolling="no" frameborder="0" loading="lazy" allow="encrypted-media; web-share"></iframe></div>` : ""}
     </div>
     <div class="card">
       <b>Proyectos e inversiones de ${escHtml(d)}</b>
@@ -1618,6 +1663,8 @@ function insMunicipios(body, pubs, admin, aviso){
     ${admin ? formPublicar("proyecto_muni") : ""}
     ${proyectos.length ? proyectos.map(p=>tarjetaPub(p, admin)).join("") : `<div class="card" style="font-size:12.5px;color:var(--gray-500);">Todavía no hay proyectos agrarios registrados para ${escHtml(d)} en AGRIGIS.</div>`}
     ${anuncios.length ? `<h3 style="margin:14px 4px 6px;font-size:15px;">Anuncios en ${escHtml(d)}</h3>` + anuncios.map(p=>tarjetaPub(p, admin)).join("") : ""}`;
+  const bem = document.getElementById("btnEditMuni");
+  if(bem) bem.onclick = ()=>abrirEditorEnlace(document.getElementById("muniCard"), refM, q, enM, ()=>{ __pubCache=null; renderInstituciones(main); });
   document.getElementById("selDistrito").onchange = e=>{ localStorage.setItem(pKey("distrito"), e.target.value); insMunicipios(body, pubs, admin, aviso); };
   conectarFormPublicar(body, "proyecto_muni", ()=>({distrito:d, ref:"Municipalidad"}), ()=>renderInstituciones(main));
   conectarOcultar(body, ()=>renderInstituciones(main));
