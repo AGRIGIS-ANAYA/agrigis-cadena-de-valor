@@ -263,6 +263,19 @@ main:has(.adm-wrap){padding:0; max-width:none;}
 .dm-mi{display:inline-flex; color:#6b776f;}
 .btn-instalar{background:#eaf5ee !important; border:none !important; color:#13321c !important; font-weight:700;}
 /* tarjeta de usuario abajo */
+@media (max-width: 700px){
+  #drawerApp{width:48vw; min-width:178px; max-width:260px;}
+  #drawerApp .dm-row{gap:8px; padding:8px 6px; font-size:13px;}
+  #drawerApp .dm-ic{width:28px; height:28px; border-radius:8px;}
+  #drawerApp .dm-ic svg{width:16px; height:16px;}
+  #drawerApp .dm-tx{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  #drawerApp .dm-chev, #drawerApp .tag-admin{display:none !important;}
+  #drawerApp .dm-sub{margin-left:14px; padding-left:8px;}
+  #drawerApp .dm-sub .nav-item{font-size:12.5px; padding:7px 6px;}
+  #drawerApp .dh-brand{font-size:14px;}
+  #drawerApp .drawer-foot{padding:6px;}
+  #drawerApp .drawer-foot *{font-size:11.5px;}
+}
 .drawer-foot{flex-shrink:0; position:relative; border-top:1px solid #e6ebe5; padding:8px 10px; padding-bottom:max(8px, env(safe-area-inset-bottom)); background:#fbfcfa;}
 .dm-user{width:100%; display:flex; align-items:center; gap:10px; border:none; background:transparent; padding:8px; border-radius:12px; text-align:left;}
 .dm-user:hover{background:#eef3ee;}
@@ -4010,7 +4023,7 @@ function loadWeather(lat, lng){
   const inicio = (x,y,target)=>{
     if(!enApp()) return;
     if(abierto()){ if(target.closest && (target.closest("#drawerApp") || target===ov)){ modo="cerrar"; } else return; }
-    else { if(excluido(target)) return; if(x > window.innerWidth*0.45) return; modo="abrir"; }
+    else { if(excluido(target)) return; if(x > 28) return; modo="abrir"; }   // solo desde el borde izquierdo de la pantalla
     x0=x; y0=y; dx=0; activo=false; t0=Date.now();
   };
   const mover = (x,y,ev)=>{
