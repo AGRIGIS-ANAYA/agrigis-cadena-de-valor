@@ -248,6 +248,8 @@ main:has(.adm-wrap){padding:0; max-width:none;}
 .c-agriquest{background:#ddf2f0; color:#137a70;}
 .c-admin{background:#fbf0cf; color:#8a6410;}
 .c-config{background:#eceeef; color:#4b5560;}
+.c-inst{background:#e6ecfa; color:#33489a;}
+.c-tienda{background:#fde8e4; color:#b5452f;}
 .dm-row.active .dm-ic{box-shadow:0 0 0 2px #fff, 0 0 0 3.5px currentColor;}
 .dm-chev{color:#9aa49d; display:inline-flex; transition:transform .2s;}
 .dm-row.open .dm-chev{transform:rotate(90deg); color:#2f7447;}
@@ -301,6 +303,27 @@ header{position:sticky; justify-content:space-between;}
 .pf-item button{position:absolute; top:4px; padding:2px 7px; font-size:12px; border-radius:8px; background:rgba(0,0,0,.6); color:#fff; border:0; min-height:0;}
 .pf-item .pf-del{right:4px;} .pf-item .pf-izq{left:4px;}
 .pf-item .pf-n{position:absolute; left:6px; bottom:4px; color:#fff; font-size:11px; text-shadow:0 1px 2px #000;}
+.vg-lista{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;} .vg-lista span{font-size:12px; padding:4px 9px; border-radius:14px; background:var(--gray-100,#eef0ee);}
+.ins-tabs{display:flex; gap:6px; margin:0 0 10px; overflow-x:auto;}
+.ins-tabs button{flex:1; border-radius:20px; padding:8px 12px; font-weight:600; white-space:nowrap;}
+.ins-tabs button.on{background:var(--green-700,#1f5c3f); color:#fff; border-color:transparent;}
+.ins-links{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;}
+.ins-links a, .ins-links button{font-size:12.5px; font-weight:600; padding:6px 10px; border-radius:8px; border:1px solid var(--gray-200,#ddd); text-decoration:none; background:#fff; color:var(--green-800,#1d4a2c); min-height:0;}
+.ins-links a.lk-fb{background:#1877f2; color:#fff; border-color:#1877f2;}
+.ins-links a.lk-wa{background:#25d366; color:#fff; border-color:#25d366;}
+.ins-ppa{margin-top:10px; padding:10px; border-radius:10px; background:var(--gray-50,#f6f7f6);}
+.pub-top{display:flex; justify-content:space-between; gap:8px; font-size:12px; color:var(--gray-500);}
+.pub-top b{color:var(--green-800,#1d4a2c);}
+.pub-tit{font-weight:700; font-size:15px; margin:6px 0;}
+.pub-foto{width:100%; max-height:420px; object-fit:cover; border-radius:10px; margin:4px 0;}
+.pub-tx{font-size:13px; margin:6px 0; color:var(--gray-700);}
+.pub-form summary{cursor:pointer;}
+.fb-wrap{display:flex; justify-content:center; margin-top:8px; overflow:hidden;}
+.td-card{display:flex; gap:12px; align-items:flex-start;}
+.td-foto{width:84px; height:84px; border-radius:12px; object-fit:cover; flex:none;}
+.td-sin{display:flex; align-items:center; justify-content:center; font-size:34px; background:var(--gray-100,#eee);}
+.td-info{flex:1; min-width:0;}
+.dm-dest.active{background:var(--green-50,#e8f3ea);}
 .ins-card p{font-size:12.5px; margin:6px 0; color:var(--gray-700);}
 .ins-top{display:flex; justify-content:space-between; gap:10px; align-items:flex-start;}
 .ins-nom{font-size:12px; color:var(--gray-500);} .ins-nom span{font-style:italic;}
@@ -317,6 +340,14 @@ header{position:sticky; justify-content:space-between;}
 .hero h2{text-shadow:0 2px 14px rgba(0,0,0,.55);}
 .hero p{text-shadow:0 1px 8px rgba(0,0,0,.6);}
 .hero-kicker{background:rgba(10,28,18,.35);}
+.hero-marca{position:absolute; top:max(18px, 3vh); left:0; right:0; z-index:3; text-align:center; color:#fff; font-weight:800; font-size:clamp(30px, 7vw, 54px); letter-spacing:.18em; text-shadow:0 2px 14px rgba(0,0,0,.55); pointer-events:none;}
+.hero::before{content:""; position:absolute; inset:0 0 auto 0; height:150px; z-index:1; background:linear-gradient(rgba(0,0,0,.45), transparent); pointer-events:none;}
+.land-brand{display:none;}
+#btnHome{display:none !important;}
+/* Micrófono estilo WhatsApp */
+.voice-btn{display:flex; align-items:center; justify-content:center; width:56px; height:56px; background:#00a884 !important; box-shadow:0 4px 12px rgba(0,0,0,.28); padding:0;}
+.voice-btn svg{width:26px; height:26px; fill:#fff;}
+.voice-btn.listening{background:#e53935 !important;}
 @media (max-width:900px){ .hero-shade{background:linear-gradient(180deg,rgba(10,28,18,0) 0%,rgba(10,28,18,0) 60%,rgba(10,28,18,.5) 72%,rgba(10,28,18,.92) 100%) !important;} }
 /* ===== Asistente de voz v2 ===== */
 .voice-panel .voz-ej{font-size:12px; color:#6b776f; margin-top:6px;}
@@ -394,7 +425,7 @@ body.publico #voiceBtn, body.publico .voice-btn, body.publico #voiceHelpBtn{disp
     <button id="btnMenuApp" aria-label="Abrir menú" title="Menú">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
-    <button id="btnHome" class="brand" title="Ir a la portada"><span>AGRIGIS</span></button>
+    <button id="btnHome" class="brand" title="Ir a la portada" hidden><span>AGRIGIS</span></button>
   </div>
   <div class="hdr-right">
     <span id="syncStatus"></span>
@@ -409,6 +440,8 @@ body.publico #voiceBtn, body.publico .voice-btn, body.publico #voiceHelpBtn{disp
     <div class="dm-sep"></div>
     <div id="areaBar"></div>
     <nav id="navList" class="dm-sub" hidden></nav>
+    <button class="dm-row dm-dest" id="btnMenuInst" data-dest="instituciones"><span class="dm-ic c-inst"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M4 10h16"/><path d="M12 3l9 5H3z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg></span><span class="dm-tx">Instituciones</span><span class="dm-chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
+    <button class="dm-row dm-dest" id="btnMenuTiendas" data-dest="tiendas"><span class="dm-ic c-tienda"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v9h14v-9"/><path d="M10 21v-5h4v5"/></svg></span><span class="dm-tx">Tiendas agro</span><span class="dm-chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
     <div id="adminMenu" style="display:none;">
       <button class="dm-row" data-grupo="admin"><span class="dm-ic c-admin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="dm-tx">Administración</span><span class="tag-admin">Dueño</span><span class="dm-chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
       <nav class="dm-sub admin-nav" data-sub="admin" hidden>
@@ -446,7 +479,7 @@ body.publico #voiceBtn, body.publico .voice-btn, body.publico #voiceHelpBtn{disp
 </div>
 
 <div id="modalArea"></div>
-<button class="voice-btn" id="voiceBtn" title="Asistente de voz">&#127908;</button>
+<button class="voice-btn" id="voiceBtn" title="Asistente de voz" aria-label="Registrar por voz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15zm6.2-3.6a.9.9 0 0 0-1.8 0 4.4 4.4 0 0 1-8.8 0 .9.9 0 0 0-1.8 0 6.2 6.2 0 0 0 5.3 6.1V20H8.9a.9.9 0 0 0 0 1.8h6.2a.9.9 0 0 0 0-1.8h-2.2v-2.5a6.2 6.2 0 0 0 5.3-6.1z"/></svg></button>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1118,7 +1151,7 @@ function renderAreaBar(){
   const abiertoArea = window.menuAbierto==="area";
   const nav = document.getElementById("navList");
   if(nav && bar.contains(nav)) bar.after(nav);   // sacarlo antes de redibujar para no perderlo
-  bar.innerHTML = AREA_ORDER.map(a=>`<button class="dm-row area-btn ${a===currentArea && currentModuleId!=="portada" && currentModuleId.indexOf("admin:")!==0 ?"active":""} ${a===currentArea && abiertoArea?"open":""}" data-a="${a}"><span class="dm-ic c-${a}">${AREAS[a].icon||""}</span><span class="dm-tx">${NOMBRE_AREA[a]||AREAS[a].label}</span><span class="dm-chev">${CHEV}</span></button>`).join("");
+  bar.innerHTML = AREA_ORDER.map(a=>`<button class="dm-row area-btn ${a===currentArea && currentModuleId!=="portada" && currentModuleId.indexOf("admin:")!==0 && !["instituciones","tiendas"].includes(currentModuleId) ?"active":""} ${a===currentArea && abiertoArea?"open":""}" data-a="${a}"><span class="dm-ic c-${a}">${AREAS[a].icon||""}</span><span class="dm-tx">${NOMBRE_AREA[a]||AREAS[a].label}</span><span class="dm-chev">${CHEV}</span></button>`).join("");
   // Las secciones del área se despliegan justo debajo de su ícono
   const activo = bar.querySelector(`[data-a="${currentArea}"]`);
   if(activo) activo.after(nav);
@@ -1142,6 +1175,7 @@ function sincronizarMenu(){
   document.querySelectorAll('#areaBar .dm-row').forEach(b=>b.classList.toggle("open", m==="area" && b.dataset.a===currentArea));
   document.querySelectorAll('#drawerApp [data-grupo]').forEach(b=>b.classList.toggle("open", b.dataset.grupo===m));
   document.querySelectorAll('#drawerApp [data-sub]').forEach(x=>x.hidden = (x.dataset.sub!==m));
+  document.querySelectorAll('#drawerApp .dm-dest').forEach(b=>b.classList.toggle("active", b.dataset.dest===currentModuleId));
 }
 
 function renderNav(){
@@ -1150,7 +1184,6 @@ function renderNav(){
   if(area.isMapTool){
     nav.innerHTML = `<button class="nav-item active" data-id="inicio"><span>Mapa y clima</span></button>
       <div class="group-label">Herramientas</div>
-      <button class="nav-item ${currentModuleId==="instituciones"?"active":""}" data-id="instituciones"><span>Instituciones del VRAEM</span></button>
       <button class="nav-item ${currentModuleId==="config"?"active":""}" data-id="config"><span>Configuración</span></button>`;
     nav.querySelectorAll(".nav-item").forEach(btn=>{
       btn.onclick = ()=>{ currentModuleId = btn.dataset.id; renderAll(); };
@@ -1176,7 +1209,6 @@ function renderNav(){
   tools.push(["historial_reg","Historial de registros"]);
   if(currentArea==="agritec") tools.push(["fotos_agritec","Mis fotos"]);
   if(area.hasHistorial) tools.push(["historial_campo","Historial de campo (por años)"]);
-  tools.push(["instituciones","Instituciones del VRAEM"]);
   tools.push(["config","Configuración"]);
   tools.forEach(([id,label])=>{
     html += `<button class="nav-item ${id===currentModuleId?"active":""}" data-id="${id}"><span>${label}</span></button>`;
@@ -1196,7 +1228,9 @@ function renderAll(){
   if(currentModuleId==="admin:usuarios"){ renderUsuarios(main); return; }
   if(currentModuleId.indexOf("admin:")===0){ renderAdminIntegrado(main, currentModuleId.slice(6)); return; }
   if(currentModuleId==="portada"){ renderPortada(main); return; }
-  if(currentArea==="agriquest" && currentModuleId!=="config" && currentModuleId!=="instituciones"){ renderAgriQuest(main); return; }
+  if(currentModuleId==="instituciones"){ renderInstituciones(main); sincronizarMenu(); return; }
+  if(currentModuleId==="tiendas"){ renderTiendas(main); sincronizarMenu(); return; }
+  if(currentArea==="agriquest" && currentModuleId!=="config"){ renderAgriQuest(main); return; }
   if(currentModuleId==="inicio") renderInicio(main);
   else if(currentModuleId==="agromapa") renderAgromapa(main);
   else if(currentModuleId==="documentos") renderDocumentos(main);
@@ -1204,7 +1238,6 @@ function renderAll(){
   else if(currentModuleId==="fotos_agritec") renderFotosAgritec(main);
   else if(currentModuleId==="historial_campo") renderHistorialCampo(main);
   else if(currentModuleId==="config") renderConfig(main);
-  else if(currentModuleId==="instituciones") renderInstituciones(main);
   else renderModuleView(main, currentModuleId);
 }
 
@@ -1220,26 +1253,6 @@ function renderConfig(main){
         <div class="field"><label>DNI</label><input type="text" id="cfgDni" value="${prof.dni||""}"></div>
       </div>
       <button class="primary" id="btnSaveProfile" style="margin-top:10px;">Guardar perfil</button>
-    </div>
-    <div class="card" id="cfgPpa">
-      <b>Padrón de Productores Agrarios (PPA – MIDAGRI)</b>
-      <p style="font-size:12.5px; color:var(--gray-700);">Estar en el padrón permite acceder a bonos, créditos, semilla y guano de isla, capacitación y otros apoyos del MIDAGRI.</p>
-      <div class="field-grid" style="margin-top:8px;">
-        <div class="field"><label>¿Está registrado en el PPA?</label>
-          <select id="ppaEstado"><option value="">— Elegir —</option><option value="si">Sí, está registrado</option><option value="no">No está registrado</option><option value="nose">No sabe / por verificar</option></select></div>
-        <div class="field"><label>Código o N° de constancia</label><input type="text" id="ppaCodigo" placeholder="Opcional"></div>
-        <div class="field"><label>Fecha de registro</label><input type="date" id="ppaFecha"></div>
-        <div class="field"><label>Lugar donde se registró</label><input type="text" id="ppaLugar" placeholder="Ej. Agencia Agraria Pichari"></div>
-      </div>
-      <div id="ppaConst" style="font-size:12.5px;margin:8px 0;"></div>
-      <input type="file" id="ppaFile" accept="image/*,application/pdf" hidden>
-      <button class="primary" id="btnPpaGuardar">Guardar datos del PPA</button>
-      <button id="btnPpaSubir">Subir constancia (foto o PDF)</button>
-      <div style="font-size:12px;margin-top:8px;">
-        <a href="https://www.gob.pe/29665-consultar-si-estas-registrado-en-el-padron-de-productores-agrarios-ppa" target="_blank" rel="noopener">Consultar si estoy registrado ↗</a> ·
-        <a href="https://www.gob.pe/107872-padron-de-productores-agrarios" target="_blank" rel="noopener">Cómo registrarme ↗</a>
-      </div>
-      <div id="ppaMsg" style="font-size:12px;margin-top:6px;"></div>
     </div>
     <div class="card" id="cfgPortada">
       <b>Fotos de portada</b>
@@ -1278,7 +1291,6 @@ function renderConfig(main){
     </div>`;
   document.getElementById("btnVoiceGuideCfg").onclick = showVoiceGuide;
   configPortada();
-  configPpa();
   document.getElementById("btnStCalc").onclick = calcularAlmacenamiento;
   calcularAlmacenamiento();
   document.getElementById("btnSyncNow").onclick = async ()=>{
@@ -1302,87 +1314,191 @@ function renderConfig(main){
    Solo información verificable (qué hace cada entidad y enlaces oficiales).
    La app NO califica: cada agricultor anota su propia experiencia. */
 const INSTITUCIONES = [
-  {id:"ppa", sig:"MIDAGRI – PPA", nombre:"Padrón de Productores Agrarios", tipo:"Ministerio de Desarrollo Agrario y Riego",
+  {id:"ppa", web:"", fbq:"MIDAGRI Perú", sig:"MIDAGRI – PPA", nombre:"Padrón de Productores Agrarios", tipo:"Ministerio de Desarrollo Agrario y Riego",
    hace:"Registro nacional y gratuito de productores agrarios.", paraTi:"Requisito para acceder a bonos agrarios, créditos, semilla certificada, guano de isla, capacitación y kits de vacunación.",
    url:"https://www.gob.pe/107872-padron-de-productores-agrarios", extra:[["Consultar si estoy registrado","https://www.gob.pe/29665-consultar-si-estas-registrado-en-el-padron-de-productores-agrarios-ppa"]]},
-  {id:"provraem", sig:"PROVRAEM", nombre:"Proyecto Especial de Desarrollo del VRAEM", tipo:"Proyecto adscrito al MIDAGRI",
+  {id:"provraem", web:"", fbq:"PROVRAEM", sig:"PROVRAEM", nombre:"Proyecto Especial de Desarrollo del VRAEM", tipo:"Proyecto adscrito al MIDAGRI",
    hace:"Ejecuta proyectos productivos en el VRAEM (Ayacucho, Cusco y Junín), entre ellos Cacao Fino de Aroma y Cafés Especiales; también ha trabajado palillo y abonos (guano de isla).",
    paraTi:"Asistencia técnica e insumos para productores de cacao y café que entran en sus proyectos. Su vigencia fue ampliada hasta el 31-12-2027.",
    url:"https://www.gob.pe/institucion/provraem"},
-  {id:"agencia", sig:"Agencia Agraria Kimbiri–Pichari", nombre:"Gerencia Regional de Agricultura Cusco (GERAGRI)", tipo:"Gobierno Regional del Cusco",
+  {id:"agencia", web:"", fbq:"Agencia Agraria Pichari Kimbiri", sig:"Agencia Agraria Kimbiri–Pichari", nombre:"Gerencia Regional de Agricultura Cusco (GERAGRI)", tipo:"Gobierno Regional del Cusco",
    hace:"Oficina agraria local del Gobierno Regional: atención a productores, saneamiento y titulación de predios rurales (proyecto Predios VRAEM), empadronamiento y apoyo a ferias.",
    paraTi:"Trámites del predio (linderamiento, título), registro en el padrón, información de campañas. No solo para emergencias.",
    url:"https://www.gob.pe/institucion/regioncusco-geragri"},
-  {id:"senasa", sig:"SENASA", nombre:"Servicio Nacional de Sanidad Agraria", tipo:"Organismo adscrito al MIDAGRI",
+  {id:"senasa", web:"https://www.senasa.gob.pe", fbq:"SENASA Perú", sig:"SENASA", nombre:"Servicio Nacional de Sanidad Agraria", tipo:"Organismo adscrito al MIDAGRI",
    hace:"Autoridad de sanidad vegetal y animal: vigilancia de plagas y enfermedades, registro de plaguicidas, control de la producción orgánica y certificados para exportar.",
    paraTi:"Reportar plagas o enfermedades fuera de lo común, consultar si un producto está registrado, trámites de certificación orgánica y fitosanitaria.",
    url:"https://www.gob.pe/institucion/senasa"},
-  {id:"agrorural", sig:"AGRO RURAL", nombre:"Programa de Desarrollo Productivo Agrario Rural", tipo:"Programa del MIDAGRI",
+  {id:"agrorural", web:"", fbq:"AGRO RURAL Perú", sig:"AGRO RURAL", nombre:"Programa de Desarrollo Productivo Agrario Rural", tipo:"Programa del MIDAGRI",
    hace:"Apoyo a la agricultura familiar; distribuye guano de isla. Ha tenido oficina en Pichari y oficina/almacén en Kimbiri.",
    paraTi:"Acceso a guano de isla y programas para agricultura familiar.",
    url:"https://www.gob.pe/institucion/agrorural"},
-  {id:"agroideas", sig:"AGROIDEAS", nombre:"Programa de Compensaciones para la Competitividad", tipo:"Programa del MIDAGRI",
+  {id:"agroideas", web:"", fbq:"AGROIDEAS", sig:"AGROIDEAS", nombre:"Programa de Compensaciones para la Competitividad", tipo:"Programa del MIDAGRI",
    hace:"Cofinancia planes de negocio y tecnología para organizaciones de productores (asociaciones, cooperativas). Tiene Unidad Regional en Pichari – VRAEM.",
    paraTi:"Si estás en una asociación o cooperativa: cofinanciamiento de equipos, maquinaria o gestión.",
    url:"https://www.gob.pe/institucion/agroideas"},
-  {id:"inia", sig:"INIA", nombre:"Instituto Nacional de Innovación Agraria", tipo:"Organismo adscrito al MIDAGRI",
+  {id:"inia", web:"https://www.inia.gob.pe", fbq:"INIA Perú", sig:"INIA", nombre:"Instituto Nacional de Innovación Agraria", tipo:"Organismo adscrito al MIDAGRI",
    hace:"Investigación agraria, semillas y clones mejorados, transferencia de tecnología. Tiene la Estación Experimental Agraria Pichari (creada en 2014); en 2026 el MIDAGRI anunció un Complejo de Investigación Agraria en Kimbiri.",
    paraTi:"Material genético, análisis y capacitaciones técnicas en cacao y café.",
    url:"https://www.gob.pe/institucion/inia"},
-  {id:"devida", sig:"DEVIDA", nombre:"Comisión Nacional para el Desarrollo y Vida sin Drogas", tipo:"Adscrita a la PCM",
+  {id:"devida", web:"", fbq:"DEVIDA Perú", sig:"DEVIDA", nombre:"Comisión Nacional para el Desarrollo y Vida sin Drogas", tipo:"Adscrita a la PCM",
    hace:"Desarrollo alternativo: asistencia técnica en cacao, café y otros cultivos lícitos, asociatividad y acceso a ferias y concursos.",
    paraTi:"Asistencia técnica y apoyo a organizaciones de productores en su ámbito de intervención.",
    url:"https://www.gob.pe/institucion/devida"},
-  {id:"sernanp", sig:"SERNANP – Otishi", nombre:"Parque Nacional Otishi y Reserva Comunal Asháninka", tipo:"Ministerio del Ambiente",
+  {id:"sernanp", web:"https://www.sernanp.gob.pe", fbq:"Parque Nacional Otishi", sig:"SERNANP – Otishi", nombre:"Parque Nacional Otishi y Reserva Comunal Asháninka", tipo:"Ministerio del Ambiente",
    hace:"Administra las áreas naturales protegidas. El Parque Nacional Otishi (305 973 ha) está entre las reservas comunales Asháninka y Machiguenga.",
    paraTi:"Si tu predio está en la zona de amortiguamiento, hay reglas de uso del suelo y bosque; también hay programas con comunidades nativas.",
    url:"https://www.gob.pe/institucion/sernanp"},
-  {id:"senamhi", sig:"SENAMHI", nombre:"Servicio Nacional de Meteorología e Hidrología", tipo:"Ministerio del Ambiente",
+  {id:"senamhi", web:"https://www.senamhi.gob.pe", fbq:"SENAMHI Perú", sig:"SENAMHI", nombre:"Servicio Nacional de Meteorología e Hidrología", tipo:"Ministerio del Ambiente",
    hace:"Datos oficiales de clima, lluvia y avisos meteorológicos. La estación Pichari está en AgriQuest.",
    paraTi:"Planificar siembra, cosecha, secado y aplicaciones según el clima.",
    url:"https://www.gob.pe/institucion/senamhi"},
-  {id:"agrobanco", sig:"AGROBANCO", nombre:"Banco Agropecuario", tipo:"Empresa del Estado (FONAFE)",
+  {id:"agrobanco", web:"https://www.agrobanco.com.pe", fbq:"Agrobanco", sig:"AGROBANCO", nombre:"Banco Agropecuario", tipo:"Empresa del Estado (FONAFE)",
    hace:"Créditos para productores agrarios y sus organizaciones.",
    paraTi:"Financiamiento de campaña, mantenimiento o equipos.",
    url:"https://www.gob.pe/institucion/agrobanco"},
-  {id:"agromercado", sig:"AGROMERCADO", nombre:"Ex Sierra y Selva Exportadora", tipo:"Organismo adscrito al MIDAGRI",
+  {id:"agromercado", web:"", fbq:"Agromercado MIDAGRI", sig:"AGROMERCADO", nombre:"Ex Sierra y Selva Exportadora", tipo:"Organismo adscrito al MIDAGRI",
    hace:"Promueve el acceso a mercados nacionales e internacionales de pequeños y medianos productores organizados.",
    paraTi:"Contacto con compradores, ferias y planes de negocio.",
-   url:"https://www.gob.pe/institucion/agromercado"},
-  {id:"muni", sig:"Municipalidades", nombre:"Municipalidades de Kimbiri y Pichari", tipo:"Gobiernos locales",
-   hace:"Obras y proyectos productivos del distrito; gestionan proyectos con fondos del Estado.",
-   paraTi:"Proyectos productivos distritales, caminos, apoyo a asociaciones.",
-   url:"https://www.gob.pe/munikimbiri", extra:[["Municipalidad de Pichari","https://www.gob.pe/munipichari"]]}
+   url:"https://www.gob.pe/institucion/agromercado"}
 ];
 function getExpInst(){ try{ return JSON.parse(localStorage.getItem(pKey("inst_experiencias"))||"[]")||[]; }catch(e){ return []; } }
 function setExpInst(a){ localStorage.setItem(pKey("inst_experiencias"), JSON.stringify(a)); }
-function renderInstituciones(main){
+
+/* ---- Publicaciones compartidas (tabla agrigis_publicaciones): anuncios, tiendas, enlaces, proyectos ---- */
+let __pubCache = null, __pubError = null;
+async function pubCargar(forzar){
+  if(__pubCache && !forzar) return __pubCache;
+  __pubError = null;
+  try{
+    const { data, error } = await sb.from("agrigis_publicaciones").select("*").eq("activo", true).order("created_at", {ascending:false}).limit(500);
+    if(error) throw error;
+    __pubCache = data || [];
+    try{ localStorage.setItem("cache_pub_agrigis", JSON.stringify(__pubCache)); }catch(e){}
+  }catch(e){
+    __pubError = (e && e.message) || "sin conexión";
+    try{ __pubCache = JSON.parse(localStorage.getItem("cache_pub_agrigis")||"[]"); }catch(_){ __pubCache = []; }
+  }
+  return __pubCache;
+}
+async function pubGuardar(obj){
+  const { error } = await sb.from("agrigis_publicaciones").insert(obj);
+  if(error) throw error; __pubCache = null;
+}
+async function pubOcultar(id){
+  const { error } = await sb.from("agrigis_publicaciones").update({activo:false}).eq("id", id);
+  if(error) throw error; __pubCache = null;
+}
+async function pubSubirFoto(file, carpeta){
+  const blob = await reducirImagen(file, 1600, 0.82);
+  const path = `publicaciones/${carpeta}/${Date.now()}.jpg`;
+  const { error } = await sb.storage.from("fotos").upload(path, blob, {contentType:"image/jpeg", cacheControl:"31536000"});
+  if(error) throw error;
+  return sb.storage.from("fotos").getPublicUrl(path).data.publicUrl;
+}
+function enlaceInst(pubs, id){ return pubs.find(p=>p.tipo==="enlace_inst" && p.ref===id) || null; }
+function fbBuscar(q){ return "https://www.facebook.com/search/pages/?q=" + encodeURIComponent(q); }
+function urlSegura(u){ return /^https?:\/\//i.test(u||"") ? u : ""; }
+function waLink(tel){ const d = String(tel||"").replace(/\D/g,""); if(!d) return ""; return "https://wa.me/" + (d.length===9 ? "51"+d : d); }
+function fechaCorta(iso){ try{ return new Date(iso).toLocaleDateString("es-PE",{day:"numeric",month:"short",year:"numeric"}); }catch(e){ return ""; } }
+
+/* Distritos del VRAEM (Cusco, Ayacucho, Junín, Huancavelica) */
+const DISTRITOS_VRAEM = {
+  "Cusco – La Convención": ["Kimbiri","Pichari","Villa Kintiarina","Villa Virgen","Cielo Punco","Manitea","Unión Asháninka","Vilcabamba"],
+  "Ayacucho – La Mar y Huanta": ["Ayna","Santa Rosa","Samugari","Anco","Anchihuay","Río Magdalena","Oronccoy","Sivia","Llochegua","Canayre","Pucacolpa","Uchuraccay"],
+  "Junín – Satipo y Huancayo": ["Pangoa","Río Tambo","Vizcatán del Ene","Mazamari","Santo Domingo de Acobamba"],
+  "Huancavelica – Tayacaja": ["Huachocolpa","Tintay Puncu","Roble"]
+};
+function miDistrito(){ return localStorage.getItem(pKey("distrito")) || "Kimbiri"; }
+function selectDistritos(id, valor, conTodos){
+  return `<select id="${id}">${conTodos?`<option value="">Todos los distritos</option>`:""}${Object.entries(DISTRITOS_VRAEM).map(([g,ds])=>`<optgroup label="${g}">${ds.map(d=>`<option ${d===valor?"selected":""}>${d}</option>`).join("")}</optgroup>`).join("")}</select>`;
+}
+function ppaHTML(){ return `<div id="cfgPpa">
+      <b>Padrón de Productores Agrarios (PPA – MIDAGRI)</b>
+      <p style="font-size:12.5px; color:var(--gray-700);">Estar en el padrón permite acceder a bonos, créditos, semilla y guano de isla, capacitación y otros apoyos del MIDAGRI.</p>
+      <div class="field-grid" style="margin-top:8px;">
+        <div class="field"><label>¿Está registrado en el PPA?</label>
+          <select id="ppaEstado"><option value="">— Elegir —</option><option value="si">Sí, está registrado</option><option value="no">No está registrado</option><option value="nose">No sabe / por verificar</option></select></div>
+        <div class="field"><label>Código o N° de constancia</label><input type="text" id="ppaCodigo" placeholder="Opcional"></div>
+        <div class="field"><label>Fecha de registro</label><input type="date" id="ppaFecha"></div>
+        <div class="field"><label>Lugar donde se registró</label><input type="text" id="ppaLugar" placeholder="Ej. Agencia Agraria Pichari"></div>
+      </div>
+      <div id="ppaConst" style="font-size:12.5px;margin:8px 0;"></div>
+      <input type="file" id="ppaFile" accept="image/*,application/pdf" hidden>
+      <button class="primary" id="btnPpaGuardar">Guardar datos del PPA</button>
+      <button id="btnPpaSubir">Subir constancia (foto o PDF)</button>
+      <div style="font-size:12px;margin-top:8px;">
+        <a href="https://www.gob.pe/29665-consultar-si-estas-registrado-en-el-padron-de-productores-agrarios-ppa" target="_blank" rel="noopener">Consultar si estoy registrado ↗</a> ·
+        <a href="https://www.gob.pe/107872-padron-de-productores-agrarios" target="_blank" rel="noopener">Cómo registrarme ↗</a>
+      </div>
+      <div id="ppaMsg" style="font-size:12px;margin-top:6px;"></div>
+    </div>
+`; }
+
+/* ================= Instituciones: Novedades · Directorio · Municipalidades ================= */
+async function renderInstituciones(main){
+  const tab = window.__insTab || "directorio";
+  const admin = !!window.esAdmin;
+  main.innerHTML = `
+    <div class="module-head"><div><h2>Instituciones del VRAEM</h2><p>Qué hace cada una, sus anuncios y los proyectos de tu distrito.</p></div></div>
+    <div class="ins-tabs" role="tablist">
+      <button data-tab="novedades" class="${tab==="novedades"?"on":""}">Novedades</button>
+      <button data-tab="directorio" class="${tab==="directorio"?"on":""}">Directorio</button>
+      <button data-tab="municipios" class="${tab==="municipios"?"on":""}">Mi distrito</button>
+    </div>
+    <div id="insBody"><div class="card" style="font-size:12.5px;">Cargando…</div></div>`;
+  main.querySelectorAll(".ins-tabs button").forEach(b=>b.onclick=()=>{ window.__insTab = b.dataset.tab; renderInstituciones(main); });
+  const pubs = await pubCargar();
+  const body = document.getElementById("insBody"); if(!body) return;
+  const avisoTabla = (__pubError && admin) ? `<div class="card" style="font-size:12px;background:#fff8e1;">Las publicaciones compartidas aún no están activas en la base de datos (falta crear la tabla <code>agrigis_publicaciones</code>). Detalle: ${escHtml(__pubError)}</div>` : "";
+  if(tab==="novedades") return insNovedades(body, pubs, admin, avisoTabla);
+  if(tab==="municipios") return insMunicipios(body, pubs, admin, avisoTabla);
+  return insDirectorio(body, pubs, admin, main);
+}
+
+function insDirectorio(body, pubs, admin, main){
   const exps = getExpInst();
   const resumen = id=>{
     const e = exps.filter(x=>x.inst===id); if(!e.length) return `<span class="ins-sin">Sin experiencias anotadas</span>`;
     const si = e.filter(x=>x.resultado==="si").length, pa = e.filter(x=>x.resultado==="parcial").length, no = e.filter(x=>x.resultado==="no").length;
     return `<span class="ins-res">Tus experiencias: <b class="r-si">${si} me ayudó</b> · <b class="r-pa">${pa} en parte</b> · <b class="r-no">${no} no me ayudó</b></span>`;
   };
-  main.innerHTML = `
-    <div class="module-head"><div><h2>Instituciones del VRAEM</h2><p>Qué hace cada una, para qué te sirve y enlaces oficiales.</p></div></div>
+  body.innerHTML = `
     <div class="card" style="font-size:12.5px;">
-      AGRIGIS no califica a las instituciones. Aquí tienes lo que hacen según fuentes oficiales y, debajo de cada una, puedes anotar <b>tu propia experiencia</b> (si te atendieron, si recibiste el apoyo). Con el tiempo verás con datos cuáles te ayudan de verdad.
-      <div style="margin-top:8px;">Para revisar cuánto gasta cada entidad y en qué: 
-        <a href="https://apps5.mineco.gob.pe/transparencia/Navegador/default.aspx" target="_blank" rel="noopener">Consulta Amigable del MEF ↗</a> ·
-        <a href="https://infobras.contraloria.gob.pe/" target="_blank" rel="noopener">INFOBRAS (obras públicas) ↗</a></div>
+      AGRIGIS no califica a las instituciones: aquí ves lo que hacen según fuentes oficiales y anotas <b>tu propia experiencia</b>. Para revisar cuánto gasta cada entidad: 
+      <a href="https://apps5.mineco.gob.pe/transparencia/Navegador/default.aspx" target="_blank" rel="noopener">Consulta Amigable MEF ↗</a> ·
+      <a href="https://infobras.contraloria.gob.pe/" target="_blank" rel="noopener">INFOBRAS ↗</a>
     </div>
-    ${INSTITUCIONES.map(i=>`
+    ${INSTITUCIONES.map(i=>{
+      const en = enlaceInst(pubs, i.id) || {};
+      const web = urlSegura(en.enlace) || i.web;
+      const fb = urlSegura(en.facebook);
+      return `
     <div class="card ins-card" data-inst="${i.id}">
-      <div class="ins-top"><div><b>${escHtml(i.sig)}</b><div class="ins-nom">${escHtml(i.nombre)} · <span>${escHtml(i.tipo)}</span></div></div>
-        <a class="ins-link" href="${i.url}" target="_blank" rel="noopener">Abrir ↗</a></div>
+      <div class="ins-top"><div><b>${escHtml(i.sig)}</b><div class="ins-nom">${escHtml(i.nombre)} · <span>${escHtml(i.tipo)}</span></div></div></div>
       <p><b>Qué hace:</b> ${escHtml(i.hace)}</p>
       <p><b>Te puede servir para:</b> ${escHtml(i.paraTi)}</p>
-      ${(i.extra||[]).map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener" style="font-size:12px;">${escHtml(t)} ↗</a>`).join(" · ")}
+      <div class="ins-links">
+        ${fb ? `<a class="lk-fb" href="${escHtml(fb)}" target="_blank" rel="noopener">Facebook ↗</a>` : `<a class="lk-fb" href="${fbBuscar(i.fbq||i.sig)}" target="_blank" rel="noopener">Buscar en Facebook ↗</a>`}
+        ${web ? `<a href="${escHtml(web)}" target="_blank" rel="noopener">Web oficial ↗</a>` : ""}
+        <a href="${i.url}" target="_blank" rel="noopener">gob.pe ↗</a>
+        ${(i.extra||[]).map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${escHtml(t)} ↗</a>`).join("")}
+        ${admin ? `<button class="lk-edit" data-inst="${i.id}">✎ Enlaces</button>` : ""}
+      </div>
+      ${i.id==="ppa" ? `<div class="ins-ppa">${ppaHTML()}</div>` : ""}
       <div class="ins-exp">${resumen(i.id)} <button class="ins-add" data-inst="${i.id}">+ Anotar experiencia</button></div>
       <div class="ins-hist">${exps.filter(x=>x.inst===i.id).slice(-3).reverse().map(x=>`<div>• ${escHtml(x.fecha)} — ${x.resultado==="si"?"Me ayudó":x.resultado==="parcial"?"En parte":"No me ayudó"}${x.nota?": "+escHtml(x.nota):""}</div>`).join("")}</div>
-    </div>`).join("")}
-    <p style="font-size:11px;color:var(--gray-500);">Información recopilada de páginas oficiales (gob.pe) y prensa agraria, diciembre 2026. Los programas cambian: confirma requisitos en la misma institución.</p>`;
-  main.querySelectorAll(".ins-add").forEach(b=>b.onclick=()=>{
+    </div>`; }).join("")}
+    <p style="font-size:11px;color:var(--gray-500);">Información de páginas oficiales y prensa agraria, diciembre 2026. Si gob.pe no abre en tu celular, usa Facebook o la web oficial.</p>`;
+  configPpa();
+  body.querySelectorAll(".lk-edit").forEach(b=>b.onclick=async ()=>{
+    const i = INSTITUCIONES.find(x=>x.id===b.dataset.inst), en = enlaceInst(pubs, i.id) || {};
+    const fb = prompt(`Facebook oficial de ${i.sig} (enlace completo, vacío si no tiene):`, en.facebook||""); if(fb===null) return;
+    const web = prompt(`Web oficial de ${i.sig} (enlace completo, vacío si no tiene):`, en.enlace||i.web||""); if(web===null) return;
+    try{ await pubGuardar({tipo:"enlace_inst", ref:i.id, titulo:i.sig, facebook:fb.trim()||null, enlace:web.trim()||null}); renderInstituciones(main); }
+    catch(e){ alert("No se pudo guardar: " + (e.message||e)); }
+  });
+  body.querySelectorAll(".ins-add").forEach(b=>b.onclick=()=>{
     const card = b.closest(".ins-card"); if(card.querySelector(".ins-form")) return;
     const f = document.createElement("div"); f.className = "ins-form";
     f.innerHTML = `<div class="field-grid"><div class="field"><label>Fecha</label><input type="date" value="${todayISO()}" class="if-fecha"></div>
@@ -1396,6 +1512,134 @@ function renderInstituciones(main){
       setExpInst(a); renderInstituciones(main);
     };
   });
+}
+
+function tarjetaPub(p, admin){
+  const inst = INSTITUCIONES.find(i=>i.id===p.ref);
+  return `<div class="card pub-card">
+    <div class="pub-top"><b>${escHtml(inst ? inst.sig : (p.ref||"AGRIGIS"))}</b><span>${fechaCorta(p.created_at)}${p.distrito?" · "+escHtml(p.distrito):""}</span></div>
+    <div class="pub-tit">${escHtml(p.titulo)}</div>
+    ${urlSegura(p.foto_url) ? `<img class="pub-foto" src="${escHtml(p.foto_url)}" loading="lazy" alt="">` : ""}
+    ${p.texto ? `<p class="pub-tx">${escHtml(p.texto).replace(/\n/g,"<br>")}</p>` : ""}
+    <div class="ins-links">${urlSegura(p.enlace) ? `<a href="${escHtml(p.enlace)}" target="_blank" rel="noopener">Ver más ↗</a>` : ""}${admin ? `<button class="pub-del" data-id="${p.id}">Ocultar</button>` : ""}</div>
+  </div>`;
+}
+function formPublicar(tipo, extraHTML){
+  return `<details class="card pub-form"><summary><b>+ ${tipo==="anuncio"?"Publicar anuncio":tipo==="tienda"?"Agregar tienda":"Agregar proyecto"}</b> <span class="tag-admin">Dueño</span></summary>
+    <div class="field-grid" style="margin-top:8px;">
+      ${extraHTML||""}
+      <div class="field"><label>${tipo==="tienda"?"Nombre de la tienda":"Título"}</label><input type="text" class="pf-tit"></div>
+      ${tipo==="tienda" ? `<div class="field"><label>Teléfono / WhatsApp</label><input type="tel" class="pf-tel" placeholder="9XXXXXXXX"></div><div class="field"><label>Facebook (enlace)</label><input type="url" class="pf-fb" placeholder="https://facebook.com/..."></div>` : ""}
+      <div class="field"><label>${tipo==="tienda"?"Web o ubicación en Google Maps":"Enlace (opcional)"}</label><input type="url" class="pf-enl" placeholder="https://..."></div>
+    </div>
+    <div class="field"><label>${tipo==="tienda"?"Qué vende (insumos, herramientas, veterinaria…)":"Texto"}</label><textarea class="pf-tx" rows="3"></textarea></div>
+    <div class="field"><label>Foto (opcional)</label><input type="file" class="pf-foto" accept="image/*"></div>
+    <button class="primary pf-ok">Publicar</button> <span class="pf-msg" style="font-size:12px;"></span>
+  </details>`;
+}
+function conectarFormPublicar(root, tipo, recoger, alTerminar){
+  const f = root.querySelector(".pub-form"); if(!f) return;
+  f.querySelector(".pf-ok").onclick = async ()=>{
+    const msg = f.querySelector(".pf-msg"), tit = f.querySelector(".pf-tit").value.trim();
+    if(!tit){ msg.textContent = "Escribe un título o nombre."; return; }
+    msg.textContent = "Publicando…";
+    try{
+      const file = f.querySelector(".pf-foto").files[0];
+      const foto = file ? await pubSubirFoto(file, tipo) : null;
+      const obj = Object.assign({tipo, titulo:tit, texto:f.querySelector(".pf-tx").value.trim()||null, enlace:(f.querySelector(".pf-enl").value.trim()||null), foto_url:foto},
+        tipo==="tienda" ? {telefono:f.querySelector(".pf-tel").value.trim()||null, facebook:f.querySelector(".pf-fb").value.trim()||null} : {}, recoger(f));
+      await pubGuardar(obj); alTerminar();
+    }catch(e){ msg.textContent = "No se pudo publicar: " + (e.message||e); }
+  };
+}
+function conectarOcultar(root, alTerminar){
+  root.querySelectorAll(".pub-del").forEach(b=>b.onclick=async ()=>{
+    if(!confirm("¿Ocultar esta publicación? Dejará de verse para todos (no se borra).")) return;
+    try{ await pubOcultar(+b.dataset.id); alTerminar(); }catch(e){ alert("No se pudo: " + (e.message||e)); }
+  });
+}
+
+function insNovedades(body, pubs, admin, aviso){
+  const main = document.getElementById("mainArea");
+  const anuncios = pubs.filter(p=>p.tipo==="anuncio");
+  const conFb = INSTITUCIONES.map(i=>({i, fb:urlSegura((enlaceInst(pubs,i.id)||{}).facebook)})).filter(x=>x.fb);
+  const sel = window.__fbSel && conFb.find(x=>x.i.id===window.__fbSel) ? window.__fbSel : (conFb[0]||{i:{}}).i.id;
+  const fbSel = conFb.find(x=>x.i.id===sel);
+  const ancho = Math.min(500, Math.max(280, (body.clientWidth||360) - 24));
+  body.innerHTML = aviso + (admin ? formPublicar("anuncio", `<div class="field"><label>Institución</label><select class="pf-inst"><option value="AGRIGIS">AGRIGIS</option>${INSTITUCIONES.map(i=>`<option value="${i.id}">${escHtml(i.sig)}</option>`).join("")}<option value="Municipalidad">Municipalidad</option></select></div><div class="field"><label>Distrito (opcional)</label>${selectDistritos("pfDist","",true)}</div>`) : "") + `
+    ${anuncios.length ? anuncios.map(p=>tarjetaPub(p, admin)).join("") : `<div class="card" style="font-size:12.5px;color:var(--gray-500);">Aún no hay anuncios publicados.${admin?" Usa “Publicar anuncio” para el primero.":""}</div>`}
+    <div class="card">
+      <b>Publicaciones en Facebook</b>
+      ${conFb.length ? `<div class="field" style="margin-top:6px;"><select id="fbSel">${conFb.map(x=>`<option value="${x.i.id}" ${x.i.id===sel?"selected":""}>${escHtml(x.i.sig)}</option>`).join("")}</select></div>
+        <div class="fb-wrap"><iframe title="Facebook ${escHtml(fbSel.i.sig)}" src="https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(fbSel.fb)}&tabs=timeline&width=${ancho}&height=620&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false" width="${ancho}" height="620" style="border:none;overflow:hidden;max-width:100%;" scrolling="no" frameborder="0" allowfullscreen loading="lazy" allow="clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>
+        <p style="font-size:11px;color:var(--gray-500);">Si no aparece, abre la página directamente: <a href="${escHtml(fbSel.fb)}" target="_blank" rel="noopener">Facebook de ${escHtml(fbSel.i.sig)} ↗</a></p>`
+      : `<p style="font-size:12.5px;color:var(--gray-500);">Cuando se registre el Facebook oficial de cada institución (botón “✎ Enlaces” en el Directorio), sus publicaciones aparecerán aquí.</p>`}
+    </div>`;
+  const fs = document.getElementById("fbSel"); if(fs) fs.onchange = ()=>{ window.__fbSel = fs.value; insNovedades(body, pubs, admin, aviso); };
+  conectarFormPublicar(body, "anuncio", f=>({ref:f.querySelector(".pf-inst").value, distrito:(f.querySelector("#pfDist")||{}).value||null}), ()=>renderInstituciones(main));
+  conectarOcultar(body, ()=>renderInstituciones(main));
+}
+
+function insMunicipios(body, pubs, admin, aviso){
+  const main = document.getElementById("mainArea");
+  const d = miDistrito();
+  const proyectos = pubs.filter(p=>p.tipo==="proyecto_muni" && p.distrito===d);
+  const anuncios = pubs.filter(p=>p.tipo==="anuncio" && p.distrito===d);
+  const q = "Municipalidad Distrital de " + d;
+  body.innerHTML = aviso + `
+    <div class="card">
+      <div class="field"><label>Tu distrito</label>${selectDistritos("selDistrito", d, false)}</div>
+      <div class="ins-links" style="margin-top:8px;">
+        <a class="lk-fb" href="${fbBuscar(q)}" target="_blank" rel="noopener">Municipalidad en Facebook ↗</a>
+        <a href="https://www.gob.pe/busquedas?term=${encodeURIComponent(q)}" target="_blank" rel="noopener">Municipalidad en gob.pe ↗</a>
+      </div>
+    </div>
+    <div class="card">
+      <b>Proyectos e inversiones de ${escHtml(d)}</b>
+      <p style="font-size:12.5px;color:var(--gray-700);">Datos oficiales del Estado. Busca por el nombre del distrito:</p>
+      <div class="ins-links">
+        <a href="https://ofi5.mef.gob.pe/invierte/consultapublica/consultainversiones" target="_blank" rel="noopener">Proyectos de inversión (Invierte.pe) ↗</a>
+        <a href="https://infobras.contraloria.gob.pe/" target="_blank" rel="noopener">Obras y su avance (INFOBRAS) ↗</a>
+        <a href="https://apps5.mineco.gob.pe/transparencia/Navegador/default.aspx" target="_blank" rel="noopener">Gasto de la municipalidad (MEF) ↗</a>
+      </div>
+    </div>
+    ${admin ? formPublicar("proyecto_muni") : ""}
+    ${proyectos.length ? proyectos.map(p=>tarjetaPub(p, admin)).join("") : `<div class="card" style="font-size:12.5px;color:var(--gray-500);">Todavía no hay proyectos agrarios registrados para ${escHtml(d)} en AGRIGIS.</div>`}
+    ${anuncios.length ? `<h3 style="margin:14px 4px 6px;font-size:15px;">Anuncios en ${escHtml(d)}</h3>` + anuncios.map(p=>tarjetaPub(p, admin)).join("") : ""}`;
+  document.getElementById("selDistrito").onchange = e=>{ localStorage.setItem(pKey("distrito"), e.target.value); insMunicipios(body, pubs, admin, aviso); };
+  conectarFormPublicar(body, "proyecto_muni", ()=>({distrito:d, ref:"Municipalidad"}), ()=>renderInstituciones(main));
+  conectarOcultar(body, ()=>renderInstituciones(main));
+}
+
+/* ================= Tiendas agro ================= */
+async function renderTiendas(main){
+  const admin = !!window.esAdmin;
+  main.innerHTML = `<div class="module-head"><div><h2>Tiendas agro</h2><p>Insumos, herramientas y veterinarias del VRAEM.</p></div></div><div id="tdBody"><div class="card" style="font-size:12.5px;">Cargando…</div></div>`;
+  const pubs = await pubCargar();
+  const body = document.getElementById("tdBody"); if(!body) return;
+  const filtro = window.__tdDist ?? miDistrito();
+  const tiendas = pubs.filter(p=>p.tipo==="tienda" && (!filtro || p.distrito===filtro));
+  body.innerHTML = ((__pubError && admin) ? `<div class="card" style="font-size:12px;background:#fff8e1;">Falta crear la tabla <code>agrigis_publicaciones</code> en la base de datos.</div>` : "") + `
+    <div class="card">
+      <div class="field"><label>Distrito</label>${selectDistritos("tdDist", filtro, true)}</div>
+      <button id="btnTdMapa" style="margin-top:8px;">🗺️ Buscar tiendas cerca de mí en Google Maps</button>
+    </div>
+    ${admin ? formPublicar("tienda", `<div class="field"><label>Distrito</label>${selectDistritos("pfDist", filtro||miDistrito(), false)}</div>`) : ""}
+    ${tiendas.length ? tiendas.map(t=>`<div class="card td-card">
+        ${urlSegura(t.foto_url) ? `<img class="td-foto" src="${escHtml(t.foto_url)}" loading="lazy" alt="">` : `<div class="td-foto td-sin">🏪</div>`}
+        <div class="td-info"><b>${escHtml(t.titulo)}</b><div class="ins-nom">${escHtml(t.distrito||"")}</div>
+          ${t.texto ? `<p class="pub-tx">${escHtml(t.texto)}</p>` : ""}
+          <div class="ins-links">
+            ${waLink(t.telefono) ? `<a class="lk-wa" href="${waLink(t.telefono)}" target="_blank" rel="noopener">WhatsApp</a><a href="tel:${escHtml(String(t.telefono).replace(/\s/g,""))}">Llamar</a>` : ""}
+            ${urlSegura(t.facebook) ? `<a class="lk-fb" href="${escHtml(t.facebook)}" target="_blank" rel="noopener">Facebook ↗</a>` : ""}
+            ${urlSegura(t.enlace) ? `<a href="${escHtml(t.enlace)}" target="_blank" rel="noopener">Web / mapa ↗</a>` : ""}
+            ${admin ? `<button class="pub-del" data-id="${t.id}">Ocultar</button>` : ""}
+          </div></div></div>`).join("")
+      : `<div class="card" style="font-size:12.5px;color:var(--gray-500);">Aún no hay tiendas registradas${filtro?" en "+escHtml(filtro):""}. Mientras tanto usa el botón de Google Maps.</div>`}`;
+  document.getElementById("tdDist").onchange = e=>{ window.__tdDist = e.target.value; renderTiendas(main); };
+  document.getElementById("btnTdMapa").onclick = abrirTiendasCercanas;
+  conectarFormPublicar(body, "tienda", f=>({distrito:(f.querySelector("#pfDist")||{}).value||null}), ()=>renderTiendas(main));
+  conectarOcultar(body, ()=>renderTiendas(main));
 }
 
 /* ---- Configuración: Padrón de Productores Agrarios (PPA) ---- */
@@ -1745,6 +1989,7 @@ function portadaHTML(){
   <section class="hero" aria-label="Portada AGRIGIS">
     ${portadaImgsHTML()}
     <div class="hero-shade"></div>
+    <div class="hero-marca">AGRIGIS</div>
     <div class="hero-txt">
       <span class="hero-kicker">AGRIGIS Consultores &amp; Constructores S.A.C.</span>
       <h2>Registra tus actividades y conoce la trazabilidad de tu cultivo</h2>
@@ -2157,7 +2402,7 @@ function openModal(moduleId, recordId, prefill){
     } else { finishSave(); }
   };
 }
-function closeModal(){ document.getElementById("modalArea").innerHTML=""; editingRecordId=null; const vb=document.querySelector(".voice-btn"); if(vb) vb.style.display="block"; const hb=document.getElementById("voiceHelpBtn"); if(hb) hb.style.display="block"; const wb=document.getElementById("waBtn"); if(wb) wb.style.display="flex"; }
+function closeModal(){ document.getElementById("modalArea").innerHTML=""; editingRecordId=null; const vb=document.querySelector(".voice-btn"); if(vb) vb.style.display=""; const hb=document.getElementById("voiceHelpBtn"); if(hb) hb.style.display="block"; const wb=document.getElementById("waBtn"); if(wb) wb.style.display="flex"; }
 
 /* ================= Configurar campos ================= */
 function openFieldConfig(moduleId){
@@ -2620,10 +2865,10 @@ function buildModuleKeywords(){
     "campo::agua": ["agua de riego","riego","calidad de agua"],
     "campo::residuos": ["envase","residuo","basura"],
     "campo::asistencia": ["asistencia","capacitacion","visita","charla de capacitacion"],
-    "campo::seguridad": ["seguridad y salud","charla de seguridad","salud ocupacional"],
-    "primario::pp_recepcion": ["recepcion de materia","recibi baba","recibi mazorca"],
+    "campo::seguridad": ["seguridad y salud","charla de seguridad","salud ocupacional","sobre seguridad","equipo de proteccion"],
+    "primario::pp_recepcion": ["recepcion de materia","recibi baba","recibi mazorca","recibi cacao","recibimos cacao","recibi granos","acopie","acopiamos"],
     "primario::pp_fermentacion": ["ferment"],
-    "primario::pp_secado": ["secad","secando","seque"],
+    "primario::pp_secado": ["secad","secando","seque","secamos","seco el","tendal","secador"],
     "primario::pp_seleccion": ["seleccion","clasific"],
     "primario::pp_almacenamiento": ["almacen"],
     "primario::pp_limpieza": ["limpieza de planta","poes","saneamiento"],
@@ -2633,24 +2878,83 @@ function buildModuleKeywords(){
     "transformacion::tr_molienda": ["molienda","descascarill","molí","moli"],
     "transformacion::tr_conchado": ["conchad","refinad"],
     "transformacion::tr_temperado": ["temperad","moldead"],
-    "transformacion::tr_envasado": ["envasad","etiquet"],
+    "transformacion::tr_envasado": ["envasad","etiquet","envase las","envasamos","empaque","empacamos"],
     "transformacion::tr_calidad": ["control de calidad"],
     "transformacion::tr_trazabilidad": ["trazabilidad","comercializacion"],
     "agritec::at_visita": ["visita tecnica","visita al agricultor","asistencia tecnica"]
   };
 }
+/* ---- Reconocimiento automático (v3): indexa TODO el texto de la app ----
+   Nombres de áreas, fichas, grupos, etiquetas de campos y opciones. Así,
+   cualquier palabra que aparezca en las fichas lleva al registro correcto. */
+const VOZ_STOP = new Set("de del la las el los y o a en con por para que se mi mis su sus un una unos unas al lo le les hoy ayer hice hizo he ha fue es son esta este esto eso ese sector lote cultivo fecha registro ficha nuevo nueva hacer hacia ya muy mas".split(" "));
+function vozStem(w){ w = normTxt(w).replace(/[^a-z0-9ñ]/g,""); return w.length<=4 ? w : w.slice(0,4); }
+function vozTokens(t){ return normTxt(t).replace(/[^a-z0-9ñ ]/g," ").split(/\s+/).filter(w=>w.length>2 && !VOZ_STOP.has(w)); }
+let __vozIndice = null;
+function vozIndice(){
+  if(__vozIndice) return __vozIndice;
+  const docs = [];
+  AREA_ORDER.forEach(aid=>{
+    const area = AREAS[aid]; if(!area || !area.modules) return;
+    const saved = currentArea; currentArea = aid;
+    area.modules.forEach(m=>{
+      let fields = []; try{ fields = getFields(m.id)||[]; }catch(e){ fields = m.fields||[]; }
+      const pesos = {};
+      const add = (txt, w)=> vozTokens(txt).forEach(tk=>{ const st = vozStem(tk); pesos[st] = Math.max(pesos[st]||0, w); });
+      add(m.name, 4); add(m.group||"", 1.5); add(area.label||"", 1);
+      fields.forEach(f=>{ add(f.l||"", 1); (f.o||[]).forEach(o=>add(o, 0.8)); });
+      docs.push({areaId:aid, moduleId:m.id, name:m.name, pesos});
+    });
+    currentArea = saved;
+  });
+  // las palabras que aparecen en muchas fichas pesan menos (ej. "fecha", "responsable")
+  const df = {}; docs.forEach(d=>Object.keys(d.pesos).forEach(st=>df[st]=(df[st]||0)+1));
+  docs.forEach(d=>Object.keys(d.pesos).forEach(st=>{ d.pesos[st] = d.pesos[st] / Math.sqrt(df[st]); }));
+  __vozIndice = docs; return docs;
+}
 function detectAreaAndModule(transcript){
   const t = normTxt(transcript);
   const kw = buildModuleKeywords();
-  let best=null, bestScore=0;
-  Object.keys(kw).forEach(key=>{
-    let score=0;
-    kw[key].forEach(w=>{ if(w.length>3 && t.includes(w)) score += w.trim().split(/\s+/).length; });
-    if(score>bestScore){ bestScore=score; best=key; }
+  const puntos = {};
+  // 1) palabras clave escritas a mano (verbos conjugados: desmalecé, podé, coseché…)
+  Object.keys(kw).forEach(key=>{ kw[key].forEach(w=>{ if(w.length>3 && t.includes(w)) puntos[key] = (puntos[key]||0) + 3*w.trim().split(/\s+/).length; }); });
+  // 2) índice automático con todo el texto de las fichas
+  const sts = vozTokens(t).map(vozStem);
+  vozIndice().forEach(d=>{
+    let sc = 0; sts.forEach(st=>{ if(d.pesos[st]) sc += d.pesos[st]; });
+    if(sc>0){ const key = d.areaId+"::"+d.moduleId; puntos[key] = (puntos[key]||0) + sc; }
   });
-  if(!best) return null;
+  let best=null, bestScore=0;
+  Object.keys(puntos).forEach(k=>{ if(puntos[k]>bestScore){ bestScore=puntos[k]; best=k; } });
+  if(!best || bestScore<1.2) return null;
   const [areaId, moduleId] = best.split("::");
-  return {areaId, moduleId};
+  return {areaId, moduleId, score:bestScore};
+}
+/* "abre agromapa", "ir a instituciones", "muéstrame la cosecha" → solo navegar */
+const VOZ_DESTINOS = [
+  ["portada", /\b(portada|pantalla principal|inicio de la app)\b/],
+  ["instituciones", /\binstitucion|\bppa\b|padron|provraem|senasa|devida|agencia agraria|municipalidad/],
+  ["tiendas", /\btienda|agroveterinaria|comercio/],
+  ["novedades", /\bnovedad|anuncio|noticia/],
+  ["agriquest", /\bagriquest|\bclima\b|senamhi|\bgps\b|brujula|mapa y clima/],
+  ["agromapa", /\bagromapa|mapa de (la|mi) (finca|chacra)/],
+  ["config", /\bconfiguracion|ajustes|almacenamiento|fotos de portada/],
+  ["documentos", /\bdocumentos?\b/],
+  ["historial_reg", /\bhistorial/]
+];
+function vozNavegacion(t){
+  if(!/\b(abr\w*|ir al?|ve al?|vamos a|anda a|muestra\w*|ensena\w*|quiero ver|ver (la|el|los|las|mis)?|entra\w*|lleva\w*|abri\w*)\b/.test(t)) return null;
+  for(const [dest, re] of VOZ_DESTINOS){ if(re.test(t)) return {dest}; }
+  const m = detectAreaAndModule(t); return m ? {dest:"modulo", ...m} : null;
+}
+function vozIrA(nav){
+  window.menuAbierto = null;
+  if(nav.dest==="portada"){ currentModuleId="portada"; renderAll(); return "Portada"; }
+  if(nav.dest==="instituciones" || nav.dest==="tiendas" || nav.dest==="novedades"){ currentModuleId = nav.dest==="novedades" ? "instituciones" : nav.dest; if(nav.dest==="novedades") window.__insTab="novedades"; renderAll(); return nav.dest==="tiendas" ? "Tiendas agro" : "Instituciones"; }
+  if(nav.dest==="agriquest"){ currentArea="agriquest"; currentModuleId="inicio"; renderAll(); return "AgriQuest"; }
+  if(nav.dest==="modulo"){ currentArea=nav.areaId; currentModuleId=nav.moduleId; window.menuAbierto="area"; renderAll(); return AREAS[nav.areaId].modules.find(x=>x.id===nav.moduleId).name; }
+  if(currentArea==="agriquest") currentArea="campo";
+  currentModuleId = nav.dest; window.menuAbierto = "area"; renderAll(); return nav.dest;
 }
 /* =====================================================================
    ASISTENTE DE VOZ v2 (2026-12-14)
@@ -2745,7 +3049,9 @@ function extractFields(areaId, moduleId, transcript){
     else if(f.k==="sector"){ const s=vozSector(t); if(s) rec.sector=s; }
     else if(f.k==="cultivo"){ const c=vozCultivo(t, f.o); if(c) rec.cultivo=c; }
     else if(f.k==="lote"){ const m2=t.match(/lote\s+([a-z0-9\-]+)/); if(m2) rec.lote=m2[1].toUpperCase(); }
-    else if(f.t==="select" && f.o){ const found=f.o.find(o=>t.includes(normTxt(o))); if(found) rec[f.k]=found; }
+    else if(f.t==="select" && f.o){ const found = vozOpcion(t, f.o, true); if(found) rec[f.k]=found; }
+    else if(f.t==="number"){ const v = vozValorEtiqueta(t, f, true); if(v) rec[f.k]=v; }
+    else if((f.t==="text"||f.t==="textarea") && !["obs","responsable"].includes(f.k)){ const v = vozValorEtiqueta(t, f, false); if(v) rec[f.k]=v; }
   });
   const kr = vozCampoResp(fields); const quien = vozResponsable(t);
   if(kr){ if(quien) rec[kr]=quien; } else if(quien){ rec.__quien = quien; rec.realizado_por = quien; }
@@ -2753,6 +3059,35 @@ function extractFields(areaId, moduleId, transcript){
   if(fields.some(f=>f.k==="obs")) rec.obs = (rec.__quien ? "Realizado por: "+rec.__quien+". " : "") + "Registrado por voz: \"" + transcript.trim() + "\"";
   currentArea = savedArea;
   return rec;
+}
+/* Busca una opción de lista dicha en la frase (tolera acentos y finales distintos) */
+function vozOpcion(t, opciones, estricto){
+  const tn = " "+normTxt(t)+" ";
+  let best="", bs=0;
+  (opciones||[]).forEach(o=>{
+    const on = normTxt(o).replace(/\s*\(.*?\)/g,"").replace(/ \/.*$/,"").trim(); if(!on) return;
+    if(tn.includes(" "+on+" ") || tn.includes(" "+on)){ if(on.length>bs){ bs=on.length*2; best=o; } return; }
+    if(estricto) return;
+    const tk = vozTokens(on).map(vozStem), ts = new Set(vozTokens(t).map(vozStem));
+    const hit = tk.filter(x=>ts.has(x)).length;
+    if(hit && hit/tk.length>=0.5 && hit>bs){ bs=hit; best=o; }
+  });
+  return best;
+}
+/* "temperatura 45", "variedad ccn 51": toma el valor que sigue a la etiqueta del campo */
+function vozValorEtiqueta(t, f, numero){
+  const crudo = normTxt((f.l||"").replace(/\(.*?\)/g,"")).replace(/[^a-z0-9ñ ]/g," ").trim().split(/\s+/)[0]||"";
+  const palabras = vozTokens((f.l||"").replace(/\(.*?\)/g,""));
+  if(numero && crudo && crudo.length<=3){ const m = t.match(new RegExp("\\b"+crudo+"\\s+(?:de\\s+|es\\s+)?(\\d+(?:[.,]\\d+)?)")); return m ? m[1].replace(",",".") : ""; }
+  if(!palabras.length) return "";
+  const st = vozStem(palabras[0]); if(st.length<4) return "";
+  if(numero){
+    const m = t.match(new RegExp("\\b"+st+"\\w*(?:\\s+\\w+){0,3}?\\s+(?:de\\s+|es\\s+|a\\s+|en\\s+)?(\\d+(?:[.,]\\d+)?)"));
+    return m ? m[1].replace(",",".") : "";
+  }
+  if(palabras.length<1 || ["fecha","observ","respo"].some(x=>st.startsWith(x))) return "";
+  const m = t.match(new RegExp("\\b"+st+"\\w*\\s+(?:es\\s+|de\\s+|fue\\s+)?([a-z0-9ñ][a-z0-9ñ ]{1,30}?)(?=\\s+(?:y|en|con|sector|hoy|ayer|el|la|lo)\\b|$)"));
+  return m ? m[1].trim().toUpperCase() : "";
 }
 function camposClave(areaId, moduleId){
   const savedArea = currentArea; currentArea = areaId;
@@ -2800,97 +3135,140 @@ function vozDecir(texto){
 function vozEscuchar(){
   return new Promise(res=>{
     if(!recognition){ res(""); return; }
-    let r=""; recognition.maxAlternatives = 3;
+    let r=""; recognition.maxAlternatives = 3; recognition.interimResults = false; recognition.continuous = false;
     recognition.onresult = ev=>{ r = ev.results[0][0].transcript; };
     recognition.onerror = ()=>{}; recognition.onend = ()=>res(r);
-    try{ recognition.start(); }catch(e){ res(""); }
+    try{ recognition.start(); }catch(e){ try{ recognition.abort(); }catch(_){}; setTimeout(()=>{ try{ recognition.start(); }catch(e2){ res(""); } }, 300); }
   });
+}
+/* Escucha con reintentos: si no oye nada, lo pide otra vez (no corta el diálogo) */
+async function vozEscucharSeguro(btn, html, pregunta){
+  for(let i=0;i<3;i++){
+    if(window.__vozCancelar) return "";
+    btn.classList.add("listening"); const r = await vozEscuchar(); btn.classList.remove("listening");
+    if(r && r.trim()) return r;
+    if(i<2){ vozPanel(html.replace("%%", "No te escuché. ")); await vozDecir("No te escuché. " + pregunta); }
+  }
+  return "";
 }
 function vozPanel(html){
   let p = document.getElementById("voicePanel");
   if(!p){ p=document.createElement("div"); p.className="voice-panel"; p.id="voicePanel"; document.body.appendChild(p); }
   p.innerHTML = `<p class="tag">Asistente de voz</p>${html}<button class="voz-cancel" onclick="window.__vozCancelar=true; try{recognition.abort()}catch(e){}; hideVoicePanel();">Cancelar</button>`;
 }
-const VOZ_PREGUNTA = { fecha:"¿Qué día lo hiciste? Puedes decir hoy, ayer o la fecha.", cultivo:"¿En qué cultivo?", sector:"¿En qué sector?", lote:"¿Qué número de lote?" };
+const VOZ_PREGUNTA = { fecha:"¿Qué día lo hiciste? Puedes decir hoy, ayer o la fecha.", cultivo:"¿En qué cultivo?", sector:"¿En qué sector?", lote:"¿Qué número de lote?", obs:"¿Alguna observación?" };
+const VOZ_LISTO = /\b(listo|guarda|guardar|guardalo|ya esta|eso es todo|eso seria todo|termina|terminar|terminamos|nada mas|suficiente|chayllam|tukunim)\b/;
+const VOZ_SALTA = /\b(paso|pasa|siguiente|no hay|ninguno|ninguna|no tiene|omite|omitir|salta|saltar|no se hizo|mana kanchu)\b/;
+const VOZ_CANCELA = /\b(cancela|cancelar|anula|anular)\b/;
+function vozEtiqueta(f){ return (f.l||f.k).replace(/\s*\(.*?\)/g,"").trim(); }
+/* Interpreta la respuesta según el tipo de campo */
+function vozInterpretar(f, r, fields){
+  if(f.k==="fecha" || f.t==="date") return vozFecha(r) || "";
+  if(f.k==="cultivo") return vozCultivo(r, f.o) || r.toUpperCase();
+  if(f.k==="sector") return vozSector("sector "+r.replace(/^sector\s*/,"")) || r.toUpperCase();
+  if(f.k==="__quien" || f.k===vozCampoResp(fields)) return vozResponsable(r) || r.replace(/\b\w/g,c=>c.toUpperCase());
+  if(f.t==="number"){ const m = r.match(/\d+(?:[.,]\d+)?/); if(!m) return ""; let v = parseFloat(m[0].replace(",",".")); if(/quintal|\bqq\b/.test(r) && /kg/.test(f.k)) v*=46; return String(v); }
+  if(f.t==="select" && f.o && f.o.length) return vozOpcion(r, f.o, false) || r.toUpperCase();
+  return r.charAt(0).toUpperCase()+r.slice(1);
+}
 async function startVoiceFlow(){
   if(!recognition){ alert("Tu navegador no permite el registro por voz. Usa Chrome."); return; }
   window.__vozCancelar = false;
-  const btn = document.getElementById("voiceBtn"); btn.classList.add("listening");
-  vozPanel(`<p><b>Te escucho…</b> Cuéntame qué hiciste.</p><p class="voz-ej">Ej.: "Hoy desmalecé en el sector 08, cacao" · "Kunan qorachani sector 3"</p>`);
-  const frase = await vozEscuchar(); btn.classList.remove("listening");
+  const btn = document.getElementById("voiceBtn");
+  const inicio = `<p><b>%%Te escucho…</b> Dime qué hiciste o a dónde quieres ir.</p><p class="voz-ej">Ej.: "Hoy desmalecé en el sector 08, cacao" · "Inicié la fermentación del lote 3" · "Abre instituciones"</p>`;
+  vozPanel(inicio.replace("%%",""));
+  const frase = await vozEscucharSeguro(btn, inicio, "Dime qué hiciste.");
   if(window.__vozCancelar) return;
   if(!frase){ vozPanel("<p>No logré escucharte. Toca el micrófono e inténtalo otra vez.</p>"); setTimeout(hideVoicePanel,3500); return; }
-  const found = detectAreaAndModule(vozNormalizar(frase));
+  const t0 = vozNormalizar(frase);
+  // ¿solo quiere ir a una pantalla?
+  const nav = vozNavegacion(t0);
+  if(nav){ const nom = vozIrA(nav); vozPanel(`<p>Escuché: <i>"${escHtml(frase)}"</i></p><p>Abriendo <b>${escHtml(nom)}</b>.</p>`); await vozDecir("Abriendo " + nom); setTimeout(hideVoicePanel,2500); return; }
+  const found = detectAreaAndModule(t0);
   if(!found){
-    vozPanel(`<p>Escuché: <i>"${frase}"</i></p><p>No reconocí la actividad. Prueba diciendo, por ejemplo: <b>desmalecé</b>, <b>podé</b>, <b>coseché</b>, <b>aboné</b> o <b>fumigué</b>.</p>`);
-    await vozDecir("No reconocí la actividad. Intenta otra vez, por ejemplo: hoy desmalecé en el sector ocho."); setTimeout(hideVoicePanel,6000); return;
+    vozPanel(`<p>Escuché: <i>"${escHtml(frase)}"</i></p><p>No encontré a qué ficha corresponde. Menciona la actividad (desmalecé, coseché, fermentación, tostado, visita técnica…) o di "abre" y el nombre de la pantalla.</p>`);
+    await vozDecir("No encontré a qué ficha corresponde. Menciona la actividad, por ejemplo: hoy desmalecé en el sector ocho."); setTimeout(hideVoicePanel,7000); return;
   }
   const {areaId, moduleId} = found;
   const rec = extractFields(areaId, moduleId, frase);
-  // ir a la pantalla de esa ficha y abrir el registro ya llenado
   currentArea = areaId; currentModuleId = moduleId; window.menuAbierto = "area"; renderAll();
   openModal(moduleId, null, rec);
   const modName = AREAS[areaId].modules.find(x=>x.id===moduleId).name;
   const fields = getFields(moduleId);
-  const etiqueta = k => (fields.find(f=>f.k===k)||{}).l || k;
-  for(const k of camposClave(areaId, moduleId)){
-    if(window.__vozCancelar) return;
-    if(rec[k]) continue;
-    const esQuien = (k===vozCampoResp(fields) || k==="__quien");
-    const pregunta = esQuien ? "¿Quién lo hizo? Puedes decir: yo, o el nombre." : (VOZ_PREGUNTA[k] || `¿${etiqueta(k)}?`);
+  const claves = camposClave(areaId, moduleId);
+  // orden: primero lo esencial, luego TODOS los demás campos del formulario
+  const cola = claves.map(k=> k==="__quien" ? {k:"__quien", l:"Quién lo hizo", t:"text"} : fields.find(f=>f.k===k)).filter(Boolean)
+    .concat(fields.filter(f=>!claves.includes(f.k) && !["foto","gps","realizado_por"].includes(f.k) && !["photo","pt",""].includes(f.t||"text") && f.k!=="obs"))
+    .concat(fields.filter(f=>f.k==="obs"));
+  await vozDecir(`${modName}. ` + (Object.keys(rec).length>1 ? "Ya anoté lo que dijiste. " : ""));
+  let avisoDado = false, terminado = false;
+  for(const f of cola){
+    if(window.__vozCancelar || terminado) break;
+    const esencial = claves.includes(f.k);
+    if(rec[f.k] && !(f.k==="obs" && /^Registrado por voz/.test(rec.obs||""))) continue;
+    if(f.k==="obs" && rec.obs) { /* observación automática: igual pregunta por una real */ }
+    if(!esencial && !avisoDado){
+      avisoDado = true;
+      vozPanel(`<p><b>${escHtml(modName)}</b></p><p>Ahora los demás datos. Di <b>"paso"</b> para saltar uno o <b>"listo"</b> para guardar.</p>`);
+      await vozDecir("Ahora te pregunto los demás datos. Di paso para saltar uno, o listo para guardar.");
+    }
+    const esQuien = (f.k===vozCampoResp(fields) || f.k==="__quien");
+    let pregunta = esQuien ? "¿Quién lo hizo? Puedes decir: yo, o el nombre." : (VOZ_PREGUNTA[f.k] || `¿${vozEtiqueta(f)}?`);
+    if(f.t==="select" && f.o && f.o.length && f.o.length<=5 && !["cultivo","sector"].includes(f.k)) pregunta += " Opciones: " + f.o.join(", ") + ".";
     let valor = "";
     for(let intento=0; intento<2 && !valor; intento++){
-      vozPanel(`<p><b>${modName}</b></p><p>${intento? "No te entendí. ":""}${pregunta}</p><p class="voz-ej">Si no sabes, di "no sé" (mana yachanichu).</p>`);
+      const html = `<p><b>${escHtml(modName)}</b> · ${cola.indexOf(f)+1} de ${cola.length}</p><p>%%${intento? "No te entendí. ":""}${escHtml(pregunta)}</p><p class="voz-ej">"no sé" · "paso" · "listo" para guardar</p>`;
+      vozPanel(html.replace("%%",""));
       await vozDecir((intento? "No te entendí. ":"") + pregunta);
       if(window.__vozCancelar) return;
-      btn.classList.add("listening"); const r = vozNormalizar(await vozEscuchar()); btn.classList.remove("listening");
-      if(!r){ continue; }
-      if(VOZ_NOSE.test(r)) break;
-      if(k==="fecha") valor = vozFecha(r) || "";
-      else if(k==="cultivo") valor = vozCultivo(r, (fields.find(f=>f.k==="cultivo")||{}).o) || r.toUpperCase();
-      else if(k==="sector") valor = vozSector("sector "+r.replace(/^sector\s*/,"")) || r.toUpperCase();
-      else if(esQuien) valor = vozResponsable(r) || r.replace(/\b\w/g,c=>c.toUpperCase());
-      else valor = r.toUpperCase();
+      const crudo = await vozEscucharSeguro(btn, html, pregunta);
+      const r = vozNormalizar(crudo);
+      if(!r) break;
+      if(VOZ_CANCELA.test(r)){ window.__vozCancelar = true; vozPanel("<p>Cancelado. El formulario queda abierto sin guardar.</p>"); await vozDecir("Cancelado."); setTimeout(hideVoicePanel,3000); return; }
+      if(VOZ_LISTO.test(r) && r.split(" ").length<=4){ terminado = true; break; }
+      if(VOZ_NOSE.test(r) || VOZ_SALTA.test(r)) break;
+      valor = vozInterpretar(f, r, fields);
     }
-    if(!valor){ valor = vozDefecto(moduleId, k); await vozDecir("No hay problema, lo completo yo."); }
-    if(k==="__quien"){
+    if(!valor && esencial){ valor = vozDefecto(moduleId, f.k); await vozDecir("No hay problema, lo completo yo."); }
+    if(!valor) continue;
+    if(f.k==="__quien"){
       rec.__quien = valor; rec.realizado_por = valor;
-      if(fields.some(f=>f.k==="obs")){ rec.obs = "Realizado por: "+valor+". " + (rec.obs||""); vozPonerEnFormulario("obs", rec.obs); }
-    }
-    else { rec[k] = valor; vozPonerEnFormulario(k, valor); }
+      if(fields.some(x=>x.k==="obs")){ rec.obs = "Realizado por: "+valor+". " + (rec.obs||""); vozPonerEnFormulario("obs", rec.obs); }
+    } else if(f.k==="obs"){ rec.obs = valor + (rec.obs ? " · " + rec.obs : ""); vozPonerEnFormulario("obs", rec.obs); }
+    else { rec[f.k] = valor; vozPonerEnFormulario(f.k, valor); }
   }
   if(window.__vozCancelar) return;
-  // campos que quedaron vacíos (solo se informan; se registra igual)
-  const vacios = fields.filter(f=>!["obs","foto","gps"].includes(f.k) && f.t!=="photo" && !rec[f.k]).map(f=>f.l.replace(/\s*\(.*?\)/g,"").toLowerCase());
+  const vacios = fields.filter(f=>!["obs","foto","gps"].includes(f.k) && f.t!=="photo" && !rec[f.k]).map(f=>vozEtiqueta(f).toLowerCase());
   const lista = vacios.length>4 ? vacios.slice(0,4).join(", ")+` y ${vacios.length-4} más` : vacios.join(", ");
   const resumen = `${modName}: ${rec.fecha||""}${rec.cultivo?", "+rec.cultivo:""}${rec.sector?", sector "+rec.sector:""}.`;
-  vozPanel(`<p><b>✓ Registro guardado</b></p><p>${resumen}</p>${vacios.length?`<p class="voz-ej">Quedaron vacíos: ${lista}. Puedes completarlos después tocando el registro.</p>`:""}`);
+  vozPanel(`<p><b>✓ Registro guardado</b></p><p>${escHtml(resumen)}</p>${vacios.length?`<p class="voz-ej">Quedaron vacíos: ${escHtml(lista)}. Puedes completarlos después tocando el registro.</p>`:""}`);
   window.__vozExtra = rec.realizado_por ? {realizado_por: rec.realizado_por} : null;
   const btnSave = document.getElementById("btnSave"); if(btnSave) btnSave.click();
   window.__vozExtra = null;
-  await vozDecir("Listo, registro guardado." + (vacios.length? " Quedaron vacíos: " + lista + ". Puedes completarlos después." : ""));
+  await vozDecir("Listo, registro guardado." + (vacios.length? " Quedaron vacíos: " + lista + "." : ""));
   setTimeout(hideVoicePanel, 7000);
 }
 document.getElementById("voiceBtn").onclick = startVoiceFlow;
 
 /* ================= Guía de comandos de voz ================= */
 function showVoiceGuide(){
-  const ejemplos = [
-    ["Desmalezado", '"Hoy desmalecé en el sector 08, cacao"'],
-    ["Cosecha", '"Ayer coseché 120 kilos en el sector 3"'],
-    ["Poda", '"El lunes podé en el sector MA 1, lo hizo Rosa"'],
-    ["Plagas", '"Fumigué contra la monilia en el sector 2"'],
-    ["Fertilización", '"Hoy aboné el sector 1 con compost"'],
-    ["En quechua", '"Kunan qorachani sector 5" (hoy desmalecé)'],
-    ["Acopio — Fermentación", '"Hoy inicié fermentación del lote L-01"'],
-    ["Transformación — Tostado", '"Hoy tosté el lote L-01"']
-  ];
+  const grupos = AREA_ORDER.filter(a=>AREAS[a] && AREAS[a].modules && AREAS[a].modules.length).map(a=>{
+    const nom = {campo:"Finca", primario:"Acopio", transformacion:"Transformación", agritec:"AgriTec"}[a] || AREAS[a].label;
+    return `<details class="card"><summary><b>${escHtml(nom)}</b> · ${AREAS[a].modules.length} fichas</summary><div class="vg-lista">${AREAS[a].modules.map(m=>`<span>${escHtml(m.name)}</span>`).join("")}</div></details>`;
+  }).join("");
   document.getElementById("modalArea").innerHTML = `
     <div class="modal-overlay" id="overlay"><div class="modal wide">
-      <h3>Guía del asistente de voz</h3>
-      <p class="modal-sub">Di qué hiciste, cuándo, dónde y quién. Si falta algo, el asistente te pregunta; si no sabes, di "no sé" y lo completa solo. Siempre guarda el registro. Entiende palabras en quechua (kunan, qayna, qora, palla…). El asistente identifica el módulo por palabras clave (nombre de la ficha, "hoy/ayer", el código del sector si ya lo creaste en Agromapa). Si falta un dato clave (fecha o sector), te lo pregunta de vuelta por voz.</p>
-      <div class="card">${ejemplos.map(e=>`<div class="cfg-row"><span><b>${e[0]}</b><br>${e[1]}</span></div>`).join("")}</div>
-      <p style="font-size:12px; color:var(--gray-700);">Consejo: menciona siempre el nombre de la ficha o una palabra parecida (ej. "desmalezado", "fertilizante", "plaga", "cosecha", "fermentación", "tostado", "visita técnica") para que identifique el módulo correcto.</p>
+      <h3>Cómo hablarle a AGRIGIS</h3>
+      <p class="modal-sub">Toca el micrófono y cuenta lo que hiciste con tus palabras. La app reconoce <b>cualquier ficha</b> por su nombre o por lo que se hace en ella, abre el registro y lo llena.</p>
+      <div class="card" style="font-size:13px; line-height:1.6;">
+        <b>1. Di qué hiciste:</b> la actividad, cuándo, dónde y quién. <br>
+        <b>2. Responde lo que falte:</b> la app pregunta campo por campo. <br>
+        <b>3. Palabras útiles:</b> "<b>no sé</b>" (lo completa solo) · "<b>paso</b>" (salta) · "<b>listo</b>" (guarda ya) · "<b>cancelar</b>". <br>
+        <b>4. Para ir a una pantalla:</b> "abre instituciones", "ir al agromapa", "muéstrame la cosecha". <br>
+        <b>Quechua:</b> kunan (hoy), qayna (ayer), qorachani (desmalecé), pallarqani (coseché), mana yachanichu (no sé).
+      </div>
+      <p style="font-size:12.5px;margin:10px 0 4px;">Fichas que reconoce (di su nombre o la actividad):</p>
+      ${grupos}
       <div class="modal-footer"><button id="btnCerrarGuia">Cerrar</button></div>
     </div></div>`;
   document.getElementById("btnCerrarGuia").onclick = closeModal;
@@ -3052,7 +3430,6 @@ function renderAgriQuest(main){
       <button id="btnAqAddPointGps" style="display:none;">📍 Agregar esquina aquí (GPS)</button>
       <button id="btnAqWaypoint">Guardar punto de interés</button>
       <button id="btnAqBrujula" aria-pressed="false">🧭 Brújula</button>
-      <button id="btnAqTiendas">🏪 Tiendas agro cercanas</button>
     </div>
     <div class="aq-mapwrap"><div id="aqMap"></div>
       <div id="aqBrujula" hidden><div class="bj-rosa"><span class="bj-n">N</span><div class="bj-aguja"></div></div><div class="bj-txt" id="aqBrujulaTxt">—</div></div>
@@ -3336,7 +3713,7 @@ function abrirTiendasCercanas(){
     const url = (lat!=null) ? `https://www.google.com/maps/search/${q}/@${lat.toFixed(5)},${lng.toFixed(5)},14z` : `https://www.google.com/maps/search/${q}+Kimbiri+Pichari`;
     window.open(url, "_blank", "noopener");
   };
-  if(aqUserMarker){ const ll = aqUserMarker.getLatLng(); abrir(ll.lat, ll.lng); return; }
+  if(typeof aqUserMarker!=="undefined" && aqUserMarker && aqMap && document.getElementById("aqMap")){ const ll = aqUserMarker.getLatLng(); abrir(ll.lat, ll.lng); return; }
   if(navigator.geolocation){
     navigator.geolocation.getCurrentPosition(p=>abrir(p.coords.latitude, p.coords.longitude), ()=>abrir(null,null), {timeout:6000, maximumAge:300000});
   } else abrir(null,null);
@@ -3490,6 +3867,7 @@ function loadWeather(lat, lng){
   const irPortada = ()=>{ currentArea="campo"; currentModuleId="portada"; if(typeof renderAll==="function") renderAll(); cerrar(); window.scrollTo({top:0}); };
   document.getElementById("btnHome").addEventListener("click", irPortada);
   document.getElementById("btnPortada").addEventListener("click", irPortada);
+  d.querySelectorAll(".dm-dest").forEach(b=>b.addEventListener("click", ()=>{ window.menuAbierto = null; currentModuleId = b.dataset.dest; renderAll(); }));
   /* Instalar como app (PWA) — botón siempre visible si aún no está instalada */
   let promptInstalar = null;
   const bi = document.getElementById("btnInstall");
@@ -3543,7 +3921,7 @@ function loadWeather(lat, lng){
   d.addEventListener("click", e=>{ if(!um.hidden && !e.target.closest(".drawer-foot")) um.hidden = true; });
   // Elegir una opción final cierra el menú; tocar un ícono solo despliega/recoge
   d.addEventListener("click", e=>{
-    if(e.target.closest(".dm-sub button") || e.target.closest(".nav-item") || e.target.closest("#btnPortada") || e.target.closest(".dm-umenu button")){
+    if(e.target.closest(".dm-sub button") || e.target.closest(".nav-item") || e.target.closest("#btnPortada") || e.target.closest(".dm-dest") || e.target.closest(".dm-umenu button")){
       um.hidden = true; setTimeout(cerrar, 0); window.scrollTo({top:0});
     }
   });
