@@ -3169,6 +3169,52 @@ function vozInterpretar(f, r, fields){
   if(f.t==="select" && f.o && f.o.length) return vozOpcion(r, f.o, false) || r.toUpperCase();
   return r.charAt(0).toUpperCase()+r.slice(1);
 }
+/* ---- IA (Edge Function agrigis-voz). Si no hay internet o falla, se usa el reconocimiento local ---- */
+let __vozCatalogo = null, __vozIAEstado = "";   // "", "ok", "sin_clave", "error"
+function vozCatalogo(){
+  if(__vozCatalogo) return __vozCatalogo;
+  const cat = [];
+  AREA_ORDER.forEach(aid=>{
+    const area = AREAS[aid]; if(!area || !area.modules || !area.modules.length) return;
+    const saved = currentArea; currentArea = aid;
+    area.modules.forEach(m=>{
+      let fs = []; try{ fs = getFields(m.id)||[]; }catch(e){ fs = m.fields||[]; }
+      cat.push({area:aid, modulo:m.id, nombre:m.name, campos: fs.filter(f=>!["photo","pt"].includes(f.t) && !["foto","gps"].includes(f.k)).map(f=> f.o && f.o.length ? [f.k, f.l, f.t, f.o] : [f.k, f.l, f.t])});
+    });
+    currentArea = saved;
+  });
+  __vozCatalogo = cat; return cat;
+}
+async function vozIA(modo, texto, campo){
+  if(!navigator.onLine || !sbUser || __vozIAEstado==="sin_clave") return null;
+  const cuerpo = { modo, texto, hoy: todayISO(), usuario: (getPredioProfile(getCurrentPredio()).nombre || currentUserName || ""),
+    sectores: getSectores().map(x=>x.codigo) };
+  if(modo==="frase") cuerpo.catalogo = vozCatalogo(); else cuerpo.campo = campo;
+  try{
+    const llamada = sb.functions.invoke("agrigis-voz", { body: cuerpo });
+    const r = await Promise.race([llamada, new Promise(res=>setTimeout(()=>res({timeout:true}), modo==="frase"?9000:6000))]);
+    if(!r || r.timeout){ __vozIAEstado = "error"; return null; }
+    if(r.error){
+      let det = ""; try{ det = await r.error.context.json(); }catch(e){}
+      __vozIAEstado = (det && det.error==="falta_GEMINI_API_KEY") ? "sin_clave" : "error"; return null;
+    }
+    if(!r.data || !r.data.ok){ __vozIAEstado = (r.data && r.data.error==="falta_GEMINI_API_KEY") ? "sin_clave" : "error"; return null; }
+    __vozIAEstado = "ok"; return r.data.resultado || null;
+  }catch(e){ __vozIAEstado = "error"; return null; }
+}
+/* Valida lo que devolvió la IA contra la ficha real (solo claves y opciones existentes) */
+function vozLimpiarCamposIA(fields, campos){
+  const out = {};
+  Object.entries(campos||{}).forEach(([k,v])=>{
+    const f = fields.find(x=>x.k===k); if(!f || v==null || v==="") return;
+    v = String(v).trim();
+    if(f.t==="date" && !/^\d{4}-\d{2}-\d{2}$/.test(v)) return;
+    if(f.t==="number"){ const n = parseFloat(v.replace(",",".")); if(isNaN(n)) return; v = String(n); }
+    if(f.t==="select" && f.o && f.o.length && f.k!=="sector"){ const op = f.o.find(o=>normTxt(o)===normTxt(v)) || vozOpcion(v, f.o, false); v = op || v.toUpperCase(); }
+    out[k] = v;
+  });
+  return out;
+}
 async function startVoiceFlow(){
   if(!recognition){ alert("Tu navegador no permite el registro por voz. Usa Chrome."); return; }
   window.__vozCancelar = false;
@@ -3179,16 +3225,27 @@ async function startVoiceFlow(){
   if(window.__vozCancelar) return;
   if(!frase){ vozPanel("<p>No logré escucharte. Toca el micrófono e inténtalo otra vez.</p>"); setTimeout(hideVoicePanel,3500); return; }
   const t0 = vozNormalizar(frase);
-  // ¿solo quiere ir a una pantalla?
-  const nav = vozNavegacion(t0);
+  vozPanel(`<p>Escuché: <i>"${escHtml(frase)}"</i></p><p>🤖 Entendiendo…</p>`);
+  const ia = await vozIA("frase", frase);
+  if(window.__vozCancelar) return;
+  let nav = null, found = null, camposIA = {};
+  if(ia && ia.accion==="navegar" && ia.destino){
+    if(ia.destino==="modulo"){ if(AREAS[ia.area] && (AREAS[ia.area].modules||[]).some(m=>m.id===ia.modulo)) nav = {dest:"modulo", areaId:ia.area, moduleId:ia.modulo}; }
+    else if(["portada","instituciones","novedades","tiendas","agriquest","agromapa","config","documentos","historial_reg"].includes(ia.destino)) nav = {dest:ia.destino};
+  } else if(ia && ia.accion==="registrar" && AREAS[ia.area] && (AREAS[ia.area].modules||[]).some(m=>m.id===ia.modulo)){
+    found = {areaId:ia.area, moduleId:ia.modulo};
+    const sv = currentArea; currentArea = ia.area; camposIA = vozLimpiarCamposIA(getFields(ia.modulo), ia.campos); currentArea = sv;
+  }
+  // respaldo local (sin internet o si la IA no respondió)
+  if(!nav && !found && !(ia && ia.accion==="desconocido")) nav = vozNavegacion(t0);
   if(nav){ const nom = vozIrA(nav); vozPanel(`<p>Escuché: <i>"${escHtml(frase)}"</i></p><p>Abriendo <b>${escHtml(nom)}</b>.</p>`); await vozDecir("Abriendo " + nom); setTimeout(hideVoicePanel,2500); return; }
-  const found = detectAreaAndModule(t0);
+  if(!found) found = detectAreaAndModule(t0);
   if(!found){
     vozPanel(`<p>Escuché: <i>"${escHtml(frase)}"</i></p><p>No encontré a qué ficha corresponde. Menciona la actividad (desmalecé, coseché, fermentación, tostado, visita técnica…) o di "abre" y el nombre de la pantalla.</p>`);
     await vozDecir("No encontré a qué ficha corresponde. Menciona la actividad, por ejemplo: hoy desmalecé en el sector ocho."); setTimeout(hideVoicePanel,7000); return;
   }
   const {areaId, moduleId} = found;
-  const rec = extractFields(areaId, moduleId, frase);
+  const rec = Object.assign(extractFields(areaId, moduleId, frase), camposIA);
   currentArea = areaId; currentModuleId = moduleId; window.menuAbierto = "area"; renderAll();
   openModal(moduleId, null, rec);
   const modName = AREAS[areaId].modules.find(x=>x.id===moduleId).name;
@@ -3226,6 +3283,17 @@ async function startVoiceFlow(){
       if(VOZ_LISTO.test(r) && r.split(" ").length<=4){ terminado = true; break; }
       if(VOZ_NOSE.test(r) || VOZ_SALTA.test(r)) break;
       valor = vozInterpretar(f, r, fields);
+      const dudoso = !valor || (f.t==="select" && f.o && f.o.length && !f.o.includes(valor) && !["cultivo","sector"].includes(f.k));
+      if(dudoso && __vozIAEstado!=="sin_clave"){
+        const ri = await vozIA("respuesta", crudo, {clave:f.k, etiqueta:vozEtiqueta(f), tipo:f.t||"text", opciones:f.o||null, ficha:modName});
+        if(ri){
+          if(ri.comando==="cancelar"){ window.__vozCancelar = true; vozPanel("<p>Cancelado. El formulario queda abierto sin guardar.</p>"); await vozDecir("Cancelado."); setTimeout(hideVoicePanel,3000); return; }
+          if(ri.comando==="listo"){ terminado = true; valor = ""; break; }
+          if(ri.comando==="saltar" || ri.comando==="nose"){ valor = ""; break; }
+          const lim = vozLimpiarCamposIA(fields.concat([{k:"__quien",t:"text"}]), {[f.k]: ri.valor});
+          if(lim[f.k]) valor = lim[f.k];
+        }
+      }
     }
     if(!valor && esencial){ valor = vozDefecto(moduleId, f.k); await vozDecir("No hay problema, lo completo yo."); }
     if(!valor) continue;
@@ -3257,7 +3325,7 @@ function showVoiceGuide(){
   document.getElementById("modalArea").innerHTML = `
     <div class="modal-overlay" id="overlay"><div class="modal wide">
       <h3>Cómo hablarle a AGRIGIS</h3>
-      <p class="modal-sub">Toca el micrófono y cuenta lo que hiciste con tus palabras. La app reconoce <b>cualquier ficha</b> por su nombre o por lo que se hace en ella, abre el registro y lo llena.</p>
+      <p class="modal-sub">${__vozIAEstado==="ok" ? "🤖 Inteligencia artificial activa." : __vozIAEstado==="sin_clave" ? "⚠️ La inteligencia artificial aún no está configurada (falta la clave en Supabase); se usa el reconocimiento básico." : "Con internet usa inteligencia artificial; sin señal usa el reconocimiento básico."} Toca el micrófono y cuenta lo que hiciste con tus palabras. La app reconoce <b>cualquier ficha</b> por su nombre o por lo que se hace en ella, abre el registro y lo llena.</p>
       <div class="card" style="font-size:13px; line-height:1.6;">
         <b>1. Di qué hiciste:</b> la actividad, cuándo, dónde y quién. <br>
         <b>2. Responde lo que falte:</b> la app pregunta campo por campo. <br>
