@@ -112,6 +112,14 @@
   .area-card:hover{background:var(--green-50);}
   .year-tabs{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;}
   .year-tabs button.active{background:var(--green-700); color:#fff; border-color:var(--green-700);}
+  .aq-mapwrap{position:relative;}
+  #aqBrujula{position:absolute; left:10px; bottom:22px; z-index:500; background:rgba(255,255,255,.92); border-radius:14px; padding:8px 10px 6px; box-shadow:0 2px 8px rgba(0,0,0,.25); text-align:center;}
+  .bj-rosa{position:relative; width:74px; height:74px; border-radius:50%; border:2px solid #2e4a35; background:radial-gradient(#fff,#e9efe9); transition:transform .25s linear;}
+  .bj-n{position:absolute; top:2px; left:50%; transform:translateX(-50%); font:700 12px sans-serif; color:#c62828;}
+  .bj-aguja{position:absolute; left:50%; top:12px; width:0; height:0; margin-left:-6px; border-left:6px solid transparent; border-right:6px solid transparent; border-bottom:25px solid #c62828;}
+  .bj-aguja::after{content:""; position:absolute; left:-6px; top:25px; border-left:6px solid transparent; border-right:6px solid transparent; border-top:25px solid #37474f;}
+  .bj-txt{font:600 12px sans-serif; margin-top:4px; color:#2e4a35;}
+  #btnAqBrujula[aria-pressed="true"]{background:#2e4a35; color:#fff;}
   #aqMap{width:100%; height:480px; border-radius:var(--radius); box-shadow:0 0 0 1px var(--border);}
   .weather-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin-bottom:14px;}
   .weather-card{background:#fff; border-radius:var(--radius); padding:12px; box-shadow:0 0 0 1px var(--border);}
@@ -281,11 +289,39 @@ header{position:sticky; justify-content:space-between;}
 .btn-wa{display:inline-block; margin-top:8px; background:#25D366; color:#fff; font-weight:700; padding:9px 14px; border-radius:10px; text-decoration:none;}
 /* ===== v10: portada más luminosa, rostro sin sombra ===== */
 .hero-img{filter:brightness(1.02) saturate(1.03);}
+.hero-slide{opacity:0; transition:opacity 1.2s ease;}
+.hero-slide.on{opacity:1;}
+.hero-dots{position:absolute; left:50%; bottom:12px; transform:translateX(-50%); display:flex; gap:6px; z-index:3;}
+.hero-dots i{width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,.45); transition:background .3s, transform .3s;}
+.hero-dots i.on{background:#fff; transform:scale(1.25);}
+@media (prefers-reduced-motion: reduce){ .hero-slide{transition:none;} }
+.pf-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:8px; margin:10px 0;}
+.pf-item{position:relative; border-radius:10px; overflow:hidden; aspect-ratio:4/3; background:var(--gray-100,#eee); border:1px solid var(--gray-200,#ddd);}
+.pf-item img{width:100%; height:100%; object-fit:cover; display:block;}
+.pf-item button{position:absolute; top:4px; padding:2px 7px; font-size:12px; border-radius:8px; background:rgba(0,0,0,.6); color:#fff; border:0; min-height:0;}
+.pf-item .pf-del{right:4px;} .pf-item .pf-izq{left:4px;}
+.pf-item .pf-n{position:absolute; left:6px; bottom:4px; color:#fff; font-size:11px; text-shadow:0 1px 2px #000;}
+.ins-card p{font-size:12.5px; margin:6px 0; color:var(--gray-700);}
+.ins-top{display:flex; justify-content:space-between; gap:10px; align-items:flex-start;}
+.ins-nom{font-size:12px; color:var(--gray-500);} .ins-nom span{font-style:italic;}
+.ins-link{white-space:nowrap; font-size:12.5px; font-weight:600;}
+.ins-exp{display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; margin-top:8px; padding-top:8px; border-top:1px dashed var(--gray-200,#ddd); font-size:12px;}
+.ins-sin{color:var(--gray-500);} .r-si{color:#2e7d32;} .r-pa{color:#b26a00;} .r-no{color:#c62828;}
+.ins-hist{font-size:11.5px; color:var(--gray-700); margin-top:4px;}
+.ins-form{margin-top:8px; padding:10px; border-radius:10px; background:var(--gray-50,#f6f7f6);}
+.st-row{margin:10px 0;} .st-row .st-top{display:flex; justify-content:space-between; font-size:12.5px; gap:8px;}
+.st-bar{height:9px; border-radius:6px; background:var(--gray-100,#eee); overflow:hidden; margin-top:4px;}
+.st-bar i{display:block; height:100%; background:#2e7d32; border-radius:6px;}
+.st-bar i.warn{background:#ef8f00;} .st-bar i.danger{background:#c62828;}
 .hero-shade{background:linear-gradient(180deg,rgba(10,28,18,0) 0%,rgba(10,28,18,0) 58%,rgba(10,28,18,.45) 74%,rgba(10,28,18,.88) 100%) !important;}
 .hero h2{text-shadow:0 2px 14px rgba(0,0,0,.55);}
 .hero p{text-shadow:0 1px 8px rgba(0,0,0,.6);}
 .hero-kicker{background:rgba(10,28,18,.35);}
 @media (max-width:900px){ .hero-shade{background:linear-gradient(180deg,rgba(10,28,18,0) 0%,rgba(10,28,18,0) 60%,rgba(10,28,18,.5) 72%,rgba(10,28,18,.92) 100%) !important;} }
+/* ===== Asistente de voz v2 ===== */
+.voice-panel .voz-ej{font-size:12px; color:#6b776f; margin-top:6px;}
+.voz-cancel{margin-top:10px; background:#fff; border:1px solid #d6ddd6; border-radius:8px; padding:6px 12px; font-size:12.5px;}
+.voz-lleno{box-shadow:0 0 0 2px #7cbf8e !important; background:#f3faf5 !important;}
 /* ===== v8: portada pública ===== */
 #drawerApp, #drawerOverlay{-webkit-user-select:none; user-select:none; touch-action:pan-y;}
 body.publico #voiceBtn, body.publico .voice-btn, body.publico #voiceHelpBtn{display:none !important;}
@@ -709,7 +745,7 @@ const ICON_AGRIQUEST = `<svg width="18" height="18" viewBox="0 0 24 24" fill="no
 
 const AREAS = {
   campo:{label:"FINCA", icon:ICON_FINCA, modules:CAMPO_MODULES, groups:CAMPO_GROUPS, alertDays:ALERT_DAYS, hasHistorial:true, hasAgromapa:true, hasDiag:true},
-  primario:{label:"PROCESAMIENTO PRIMARIO", icon:ICON_PRIMARIO, modules:PRIMARIO_MODULES, groups:PRIMARIO_GROUPS, alertDays:{}, hasHistorial:false, hasAgromapa:false, hasDiag:false},
+  primario:{label:"ACOPIO", icon:ICON_PRIMARIO, modules:PRIMARIO_MODULES, groups:PRIMARIO_GROUPS, alertDays:{}, hasHistorial:false, hasAgromapa:false, hasDiag:false},
   transformacion:{label:"TRANSFORMACIÓN", icon:ICON_TRANSFORM, modules:TRANSFORM_MODULES, groups:TRANSFORM_GROUPS, alertDays:{}, hasHistorial:false, hasAgromapa:false, hasDiag:false},
   agritec:{label:"AGRITEC", icon:ICON_AGRITEC, modules:AGRITEC_MODULES, groups:AGRITEC_GROUPS, alertDays:{}, hasHistorial:false, hasAgromapa:false, hasDiag:false, hasGps:true},
   agriquest:{label:"AGRIQUEST", icon:ICON_AGRIQUEST, modules:[], groups:[], alertDays:{}, hasHistorial:false, hasAgromapa:false, hasDiag:false, isMapTool:true}
@@ -1076,7 +1112,7 @@ function renderPredioBar(){
 
 function renderAreaBar(){
   const bar = document.getElementById("areaBar");
-  const NOMBRE_AREA = {campo:"Finca", primario:"Procesamiento primario", transformacion:"Transformación", agritec:"AgriTec", agriquest:"AgriQuest"};
+  const NOMBRE_AREA = {campo:"Finca", primario:"Acopio", transformacion:"Transformación", agritec:"AgriTec", agriquest:"AgriQuest"};
   const CHEV = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
   if(window.menuAbierto===undefined) window.menuAbierto = (currentModuleId==="portada" ? null : "area");
   const abiertoArea = window.menuAbierto==="area";
@@ -1114,6 +1150,7 @@ function renderNav(){
   if(area.isMapTool){
     nav.innerHTML = `<button class="nav-item active" data-id="inicio"><span>Mapa y clima</span></button>
       <div class="group-label">Herramientas</div>
+      <button class="nav-item ${currentModuleId==="instituciones"?"active":""}" data-id="instituciones"><span>Instituciones del VRAEM</span></button>
       <button class="nav-item ${currentModuleId==="config"?"active":""}" data-id="config"><span>Configuración</span></button>`;
     nav.querySelectorAll(".nav-item").forEach(btn=>{
       btn.onclick = ()=>{ currentModuleId = btn.dataset.id; renderAll(); };
@@ -1139,6 +1176,7 @@ function renderNav(){
   tools.push(["historial_reg","Historial de registros"]);
   if(currentArea==="agritec") tools.push(["fotos_agritec","Mis fotos"]);
   if(area.hasHistorial) tools.push(["historial_campo","Historial de campo (por años)"]);
+  tools.push(["instituciones","Instituciones del VRAEM"]);
   tools.push(["config","Configuración"]);
   tools.forEach(([id,label])=>{
     html += `<button class="nav-item ${id===currentModuleId?"active":""}" data-id="${id}"><span>${label}</span></button>`;
@@ -1158,7 +1196,7 @@ function renderAll(){
   if(currentModuleId==="admin:usuarios"){ renderUsuarios(main); return; }
   if(currentModuleId.indexOf("admin:")===0){ renderAdminIntegrado(main, currentModuleId.slice(6)); return; }
   if(currentModuleId==="portada"){ renderPortada(main); return; }
-  if(currentArea==="agriquest" && currentModuleId!=="config"){ renderAgriQuest(main); return; }
+  if(currentArea==="agriquest" && currentModuleId!=="config" && currentModuleId!=="instituciones"){ renderAgriQuest(main); return; }
   if(currentModuleId==="inicio") renderInicio(main);
   else if(currentModuleId==="agromapa") renderAgromapa(main);
   else if(currentModuleId==="documentos") renderDocumentos(main);
@@ -1166,6 +1204,7 @@ function renderAll(){
   else if(currentModuleId==="fotos_agritec") renderFotosAgritec(main);
   else if(currentModuleId==="historial_campo") renderHistorialCampo(main);
   else if(currentModuleId==="config") renderConfig(main);
+  else if(currentModuleId==="instituciones") renderInstituciones(main);
   else renderModuleView(main, currentModuleId);
 }
 
@@ -1181,6 +1220,41 @@ function renderConfig(main){
         <div class="field"><label>DNI</label><input type="text" id="cfgDni" value="${prof.dni||""}"></div>
       </div>
       <button class="primary" id="btnSaveProfile" style="margin-top:10px;">Guardar perfil</button>
+    </div>
+    <div class="card" id="cfgPpa">
+      <b>Padrón de Productores Agrarios (PPA – MIDAGRI)</b>
+      <p style="font-size:12.5px; color:var(--gray-700);">Estar en el padrón permite acceder a bonos, créditos, semilla y guano de isla, capacitación y otros apoyos del MIDAGRI.</p>
+      <div class="field-grid" style="margin-top:8px;">
+        <div class="field"><label>¿Está registrado en el PPA?</label>
+          <select id="ppaEstado"><option value="">— Elegir —</option><option value="si">Sí, está registrado</option><option value="no">No está registrado</option><option value="nose">No sabe / por verificar</option></select></div>
+        <div class="field"><label>Código o N° de constancia</label><input type="text" id="ppaCodigo" placeholder="Opcional"></div>
+        <div class="field"><label>Fecha de registro</label><input type="date" id="ppaFecha"></div>
+        <div class="field"><label>Lugar donde se registró</label><input type="text" id="ppaLugar" placeholder="Ej. Agencia Agraria Pichari"></div>
+      </div>
+      <div id="ppaConst" style="font-size:12.5px;margin:8px 0;"></div>
+      <input type="file" id="ppaFile" accept="image/*,application/pdf" hidden>
+      <button class="primary" id="btnPpaGuardar">Guardar datos del PPA</button>
+      <button id="btnPpaSubir">Subir constancia (foto o PDF)</button>
+      <div style="font-size:12px;margin-top:8px;">
+        <a href="https://www.gob.pe/29665-consultar-si-estas-registrado-en-el-padron-de-productores-agrarios-ppa" target="_blank" rel="noopener">Consultar si estoy registrado ↗</a> ·
+        <a href="https://www.gob.pe/107872-padron-de-productores-agrarios" target="_blank" rel="noopener">Cómo registrarme ↗</a>
+      </div>
+      <div id="ppaMsg" style="font-size:12px;margin-top:6px;"></div>
+    </div>
+    <div class="card" id="cfgPortada">
+      <b>Fotos de portada</b>
+      <p style="font-size:12.5px; color:var(--gray-700);">Pon fotos de tu chacra, tu familia o tu cosecha. Si subes varias, la portada las va cambiando sola cada 7 segundos.</p>
+      <div class="pf-grid" id="pfGrid"></div>
+      <input type="file" id="pfFile" accept="image/*" multiple hidden>
+      <button class="primary" id="btnPfAdd">Agregar fotos</button>
+      <button id="btnPfReset">Volver a la foto original</button>
+      <div id="pfMsg" style="font-size:12px;margin-top:6px;"></div>
+    </div>
+    <div class="card" id="cfgAlmacen">
+      <b>Almacenamiento usado</b>
+      <p style="font-size:12px;color:var(--gray-500);">Cuánto espacio ocupan tus datos y fotos.</p>
+      <div id="stBox"><div style="font-size:12px;">Calculando…</div></div>
+      <button id="btnStCalc" style="margin-top:6px;">Volver a calcular</button>
     </div>
     <div class="card">
       <b>Ayuda</b>
@@ -1203,6 +1277,10 @@ function renderConfig(main){
       <p style="font-size:12.5px; color:var(--gray-700);">AGRIGIS · Cadena de Valor. Los datos se guardan en el navegador de este dispositivo. Usa Respaldo/Importar JSON para trasladar información entre PC y celular.</p>
     </div>`;
   document.getElementById("btnVoiceGuideCfg").onclick = showVoiceGuide;
+  configPortada();
+  configPpa();
+  document.getElementById("btnStCalc").onclick = calcularAlmacenamiento;
+  calcularAlmacenamiento();
   document.getElementById("btnSyncNow").onclick = async ()=>{
     document.getElementById("syncNowMsg").textContent = "Subiendo todos tus registros a la nube, espera...";
     await syncPushAllLocal();
@@ -1218,6 +1296,257 @@ function renderConfig(main){
     renderAll();
     alert("Listo. Revisa el área Campo.");
   };
+}
+
+/* ================= Directorio de instituciones del VRAEM =================
+   Solo información verificable (qué hace cada entidad y enlaces oficiales).
+   La app NO califica: cada agricultor anota su propia experiencia. */
+const INSTITUCIONES = [
+  {id:"ppa", sig:"MIDAGRI – PPA", nombre:"Padrón de Productores Agrarios", tipo:"Ministerio de Desarrollo Agrario y Riego",
+   hace:"Registro nacional y gratuito de productores agrarios.", paraTi:"Requisito para acceder a bonos agrarios, créditos, semilla certificada, guano de isla, capacitación y kits de vacunación.",
+   url:"https://www.gob.pe/107872-padron-de-productores-agrarios", extra:[["Consultar si estoy registrado","https://www.gob.pe/29665-consultar-si-estas-registrado-en-el-padron-de-productores-agrarios-ppa"]]},
+  {id:"provraem", sig:"PROVRAEM", nombre:"Proyecto Especial de Desarrollo del VRAEM", tipo:"Proyecto adscrito al MIDAGRI",
+   hace:"Ejecuta proyectos productivos en el VRAEM (Ayacucho, Cusco y Junín), entre ellos Cacao Fino de Aroma y Cafés Especiales; también ha trabajado palillo y abonos (guano de isla).",
+   paraTi:"Asistencia técnica e insumos para productores de cacao y café que entran en sus proyectos. Su vigencia fue ampliada hasta el 31-12-2027.",
+   url:"https://www.gob.pe/institucion/provraem"},
+  {id:"agencia", sig:"Agencia Agraria Kimbiri–Pichari", nombre:"Gerencia Regional de Agricultura Cusco (GERAGRI)", tipo:"Gobierno Regional del Cusco",
+   hace:"Oficina agraria local del Gobierno Regional: atención a productores, saneamiento y titulación de predios rurales (proyecto Predios VRAEM), empadronamiento y apoyo a ferias.",
+   paraTi:"Trámites del predio (linderamiento, título), registro en el padrón, información de campañas. No solo para emergencias.",
+   url:"https://www.gob.pe/institucion/regioncusco-geragri"},
+  {id:"senasa", sig:"SENASA", nombre:"Servicio Nacional de Sanidad Agraria", tipo:"Organismo adscrito al MIDAGRI",
+   hace:"Autoridad de sanidad vegetal y animal: vigilancia de plagas y enfermedades, registro de plaguicidas, control de la producción orgánica y certificados para exportar.",
+   paraTi:"Reportar plagas o enfermedades fuera de lo común, consultar si un producto está registrado, trámites de certificación orgánica y fitosanitaria.",
+   url:"https://www.gob.pe/institucion/senasa"},
+  {id:"agrorural", sig:"AGRO RURAL", nombre:"Programa de Desarrollo Productivo Agrario Rural", tipo:"Programa del MIDAGRI",
+   hace:"Apoyo a la agricultura familiar; distribuye guano de isla. Ha tenido oficina en Pichari y oficina/almacén en Kimbiri.",
+   paraTi:"Acceso a guano de isla y programas para agricultura familiar.",
+   url:"https://www.gob.pe/institucion/agrorural"},
+  {id:"agroideas", sig:"AGROIDEAS", nombre:"Programa de Compensaciones para la Competitividad", tipo:"Programa del MIDAGRI",
+   hace:"Cofinancia planes de negocio y tecnología para organizaciones de productores (asociaciones, cooperativas). Tiene Unidad Regional en Pichari – VRAEM.",
+   paraTi:"Si estás en una asociación o cooperativa: cofinanciamiento de equipos, maquinaria o gestión.",
+   url:"https://www.gob.pe/institucion/agroideas"},
+  {id:"inia", sig:"INIA", nombre:"Instituto Nacional de Innovación Agraria", tipo:"Organismo adscrito al MIDAGRI",
+   hace:"Investigación agraria, semillas y clones mejorados, transferencia de tecnología. Tiene la Estación Experimental Agraria Pichari (creada en 2014); en 2026 el MIDAGRI anunció un Complejo de Investigación Agraria en Kimbiri.",
+   paraTi:"Material genético, análisis y capacitaciones técnicas en cacao y café.",
+   url:"https://www.gob.pe/institucion/inia"},
+  {id:"devida", sig:"DEVIDA", nombre:"Comisión Nacional para el Desarrollo y Vida sin Drogas", tipo:"Adscrita a la PCM",
+   hace:"Desarrollo alternativo: asistencia técnica en cacao, café y otros cultivos lícitos, asociatividad y acceso a ferias y concursos.",
+   paraTi:"Asistencia técnica y apoyo a organizaciones de productores en su ámbito de intervención.",
+   url:"https://www.gob.pe/institucion/devida"},
+  {id:"sernanp", sig:"SERNANP – Otishi", nombre:"Parque Nacional Otishi y Reserva Comunal Asháninka", tipo:"Ministerio del Ambiente",
+   hace:"Administra las áreas naturales protegidas. El Parque Nacional Otishi (305 973 ha) está entre las reservas comunales Asháninka y Machiguenga.",
+   paraTi:"Si tu predio está en la zona de amortiguamiento, hay reglas de uso del suelo y bosque; también hay programas con comunidades nativas.",
+   url:"https://www.gob.pe/institucion/sernanp"},
+  {id:"senamhi", sig:"SENAMHI", nombre:"Servicio Nacional de Meteorología e Hidrología", tipo:"Ministerio del Ambiente",
+   hace:"Datos oficiales de clima, lluvia y avisos meteorológicos. La estación Pichari está en AgriQuest.",
+   paraTi:"Planificar siembra, cosecha, secado y aplicaciones según el clima.",
+   url:"https://www.gob.pe/institucion/senamhi"},
+  {id:"agrobanco", sig:"AGROBANCO", nombre:"Banco Agropecuario", tipo:"Empresa del Estado (FONAFE)",
+   hace:"Créditos para productores agrarios y sus organizaciones.",
+   paraTi:"Financiamiento de campaña, mantenimiento o equipos.",
+   url:"https://www.gob.pe/institucion/agrobanco"},
+  {id:"agromercado", sig:"AGROMERCADO", nombre:"Ex Sierra y Selva Exportadora", tipo:"Organismo adscrito al MIDAGRI",
+   hace:"Promueve el acceso a mercados nacionales e internacionales de pequeños y medianos productores organizados.",
+   paraTi:"Contacto con compradores, ferias y planes de negocio.",
+   url:"https://www.gob.pe/institucion/agromercado"},
+  {id:"muni", sig:"Municipalidades", nombre:"Municipalidades de Kimbiri y Pichari", tipo:"Gobiernos locales",
+   hace:"Obras y proyectos productivos del distrito; gestionan proyectos con fondos del Estado.",
+   paraTi:"Proyectos productivos distritales, caminos, apoyo a asociaciones.",
+   url:"https://www.gob.pe/munikimbiri", extra:[["Municipalidad de Pichari","https://www.gob.pe/munipichari"]]}
+];
+function getExpInst(){ try{ return JSON.parse(localStorage.getItem(pKey("inst_experiencias"))||"[]")||[]; }catch(e){ return []; } }
+function setExpInst(a){ localStorage.setItem(pKey("inst_experiencias"), JSON.stringify(a)); }
+function renderInstituciones(main){
+  const exps = getExpInst();
+  const resumen = id=>{
+    const e = exps.filter(x=>x.inst===id); if(!e.length) return `<span class="ins-sin">Sin experiencias anotadas</span>`;
+    const si = e.filter(x=>x.resultado==="si").length, pa = e.filter(x=>x.resultado==="parcial").length, no = e.filter(x=>x.resultado==="no").length;
+    return `<span class="ins-res">Tus experiencias: <b class="r-si">${si} me ayudó</b> · <b class="r-pa">${pa} en parte</b> · <b class="r-no">${no} no me ayudó</b></span>`;
+  };
+  main.innerHTML = `
+    <div class="module-head"><div><h2>Instituciones del VRAEM</h2><p>Qué hace cada una, para qué te sirve y enlaces oficiales.</p></div></div>
+    <div class="card" style="font-size:12.5px;">
+      AGRIGIS no califica a las instituciones. Aquí tienes lo que hacen según fuentes oficiales y, debajo de cada una, puedes anotar <b>tu propia experiencia</b> (si te atendieron, si recibiste el apoyo). Con el tiempo verás con datos cuáles te ayudan de verdad.
+      <div style="margin-top:8px;">Para revisar cuánto gasta cada entidad y en qué: 
+        <a href="https://apps5.mineco.gob.pe/transparencia/Navegador/default.aspx" target="_blank" rel="noopener">Consulta Amigable del MEF ↗</a> ·
+        <a href="https://infobras.contraloria.gob.pe/" target="_blank" rel="noopener">INFOBRAS (obras públicas) ↗</a></div>
+    </div>
+    ${INSTITUCIONES.map(i=>`
+    <div class="card ins-card" data-inst="${i.id}">
+      <div class="ins-top"><div><b>${escHtml(i.sig)}</b><div class="ins-nom">${escHtml(i.nombre)} · <span>${escHtml(i.tipo)}</span></div></div>
+        <a class="ins-link" href="${i.url}" target="_blank" rel="noopener">Abrir ↗</a></div>
+      <p><b>Qué hace:</b> ${escHtml(i.hace)}</p>
+      <p><b>Te puede servir para:</b> ${escHtml(i.paraTi)}</p>
+      ${(i.extra||[]).map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener" style="font-size:12px;">${escHtml(t)} ↗</a>`).join(" · ")}
+      <div class="ins-exp">${resumen(i.id)} <button class="ins-add" data-inst="${i.id}">+ Anotar experiencia</button></div>
+      <div class="ins-hist">${exps.filter(x=>x.inst===i.id).slice(-3).reverse().map(x=>`<div>• ${escHtml(x.fecha)} — ${x.resultado==="si"?"Me ayudó":x.resultado==="parcial"?"En parte":"No me ayudó"}${x.nota?": "+escHtml(x.nota):""}</div>`).join("")}</div>
+    </div>`).join("")}
+    <p style="font-size:11px;color:var(--gray-500);">Información recopilada de páginas oficiales (gob.pe) y prensa agraria, diciembre 2026. Los programas cambian: confirma requisitos en la misma institución.</p>`;
+  main.querySelectorAll(".ins-add").forEach(b=>b.onclick=()=>{
+    const card = b.closest(".ins-card"); if(card.querySelector(".ins-form")) return;
+    const f = document.createElement("div"); f.className = "ins-form";
+    f.innerHTML = `<div class="field-grid"><div class="field"><label>Fecha</label><input type="date" value="${todayISO()}" class="if-fecha"></div>
+      <div class="field"><label>¿Te ayudó?</label><select class="if-res"><option value="si">Sí, me ayudó</option><option value="parcial">En parte</option><option value="no">No me ayudó / no me atendieron</option></select></div></div>
+      <div class="field"><label>¿Qué pediste o recibiste? (opcional)</label><input type="text" class="if-nota" placeholder="Ej. pedí asistencia técnica, me dieron guano"></div>
+      <button class="primary if-ok">Guardar</button> <button class="if-x">Cancelar</button>`;
+    card.appendChild(f);
+    f.querySelector(".if-x").onclick = ()=>f.remove();
+    f.querySelector(".if-ok").onclick = ()=>{
+      const a = getExpInst(); a.push({inst:b.dataset.inst, fecha:f.querySelector(".if-fecha").value||todayISO(), resultado:f.querySelector(".if-res").value, nota:f.querySelector(".if-nota").value.trim()});
+      setExpInst(a); renderInstituciones(main);
+    };
+  });
+}
+
+/* ---- Configuración: Padrón de Productores Agrarios (PPA) ---- */
+function getPpa(){ try{ return JSON.parse(localStorage.getItem(pKey("ppa"))||"{}")||{}; }catch(e){ return {}; } }
+function setPpa(o){ localStorage.setItem(pKey("ppa"), JSON.stringify(o)); }
+function configPpa(){
+  const d = getPpa(), $ = id=>document.getElementById(id), msg = $("ppaMsg");
+  $("ppaEstado").value = d.estado||""; $("ppaCodigo").value = d.codigo||""; $("ppaFecha").value = d.fecha||""; $("ppaLugar").value = d.lugar||"";
+  const pintarConst = ()=>{
+    const c = getPpa().constancia;
+    $("ppaConst").innerHTML = c ? `📄 Constancia: <a href="${escHtml(c.url)}" target="_blank" rel="noopener">${escHtml(c.nombre||"ver archivo")}</a> <span style="color:var(--gray-500)">(${escHtml((c.fecha||"").slice(0,10))})</span>` : `<span style="color:var(--gray-500)">Sin constancia subida.</span>`;
+  };
+  pintarConst();
+  $("btnPpaGuardar").onclick = ()=>{
+    setPpa(Object.assign(getPpa(), {estado:$("ppaEstado").value, codigo:$("ppaCodigo").value.trim(), fecha:$("ppaFecha").value, lugar:$("ppaLugar").value.trim(), actualizado:new Date().toISOString()}));
+    msg.textContent = "Datos del PPA guardados.";
+  };
+  $("btnPpaSubir").onclick = ()=>$("ppaFile").click();
+  $("ppaFile").onchange = async ()=>{
+    const f = $("ppaFile").files[0]; $("ppaFile").value = ""; if(!f) return;
+    if(!sbUser){ msg.textContent = "Inicia sesión para subir la constancia."; return; }
+    if(f.size > 10*1048576){ msg.textContent = "El archivo pesa más de 10 MB. Toma una foto en lugar del PDF escaneado."; return; }
+    msg.textContent = "Subiendo constancia…";
+    try{
+      const esImg = /^image\//.test(f.type);
+      const blob = esImg ? await reducirImagen(f, 1800, 0.85) : f;
+      const ext = esImg ? "jpg" : ((f.name.split(".").pop()||"pdf").toLowerCase());
+      const path = `${slug(getCurrentPredio()||"sin-predio")}/ppa/constancia_${Date.now()}.${ext}`;
+      const { error } = await sb.storage.from("fotos").upload(path, blob, {contentType: esImg ? "image/jpeg" : (f.type||"application/pdf"), upsert:true});
+      if(error) throw error;
+      const ant = getPpa().constancia;
+      setPpa(Object.assign(getPpa(), {constancia:{url: sb.storage.from("fotos").getPublicUrl(path).data.publicUrl, path, nombre: f.name, fecha: new Date().toISOString()}}, getPpa().estado ? {} : {estado:"si"}));
+      if(!$("ppaEstado").value) $("ppaEstado").value = "si";
+      if(ant && ant.path){ try{ await sb.storage.from("fotos").remove([ant.path]); }catch(e){} }
+      pintarConst(); msg.textContent = "Constancia guardada.";
+    }catch(e){ msg.textContent = "No se pudo subir la constancia (revisa tu internet)."; }
+  };
+}
+
+/* ---- Configuración: fotos de portada ---- */
+function guardarPortadaFotos(arr){ localStorage.setItem(PORTADA_KEY, JSON.stringify(arr)); refrescarPortadas(); }
+function configPortada(){
+  const grid = document.getElementById("pfGrid"), msg = document.getElementById("pfMsg"), inp = document.getElementById("pfFile");
+  const pintar = ()=>{
+    const fotos = portadaFotos();
+    grid.innerHTML = fotos.length ? fotos.map((f,i)=>`<div class="pf-item"><img src="${escHtml(f.url)}" alt="">
+        ${i>0?`<button class="pf-izq" data-i="${i}" title="Mover antes">◀</button>`:""}
+        <button class="pf-del" data-i="${i}" title="Quitar">✕</button><span class="pf-n">${i+1}</span></div>`).join("")
+      : `<div class="pf-item"><img src="assets/portada_cacao.jpg" alt=""><span class="pf-n">Original</span></div>`;
+    grid.querySelectorAll(".pf-del").forEach(b=>b.onclick=async ()=>{
+      if(!confirm("¿Quitar esta foto de la portada?")) return;
+      const arr = portadaFotos(); const [q] = arr.splice(+b.dataset.i,1); guardarPortadaFotos(arr); pintar();
+      if(q && q.path && sbUser){ try{ await sb.storage.from("fotos").remove([q.path]); }catch(e){} }
+    });
+    grid.querySelectorAll(".pf-izq").forEach(b=>b.onclick=()=>{
+      const arr = portadaFotos(), i = +b.dataset.i; [arr[i-1],arr[i]] = [arr[i],arr[i-1]]; guardarPortadaFotos(arr); pintar();
+    });
+  };
+  pintar();
+  document.getElementById("btnPfAdd").onclick = ()=>inp.click();
+  document.getElementById("btnPfReset").onclick = ()=>{
+    if(!portadaFotos().length) return;
+    if(!confirm("¿Volver a la foto original? Tus fotos dejarán de mostrarse en la portada.")) return;
+    guardarPortadaFotos([]); pintar(); msg.textContent = "Portada original restaurada.";
+  };
+  inp.onchange = async ()=>{
+    const files = [...inp.files].filter(f=>/^image\//.test(f.type)); inp.value = "";
+    if(!files.length) return;
+    if(!sbUser){ msg.textContent = "Inicia sesión para subir fotos."; return; }
+    const arr = portadaFotos(); let ok = 0;
+    for(const [n,f] of files.entries()){
+      if(arr.length>=8){ msg.textContent = "Máximo 8 fotos en la portada."; break; }
+      msg.textContent = `Subiendo foto ${n+1} de ${files.length}…`;
+      try{
+        const blob = await reducirImagen(f, 2000, 0.84);
+        const path = `${slug(getCurrentPredio()||"sin-predio")}/portada/${Date.now()}_${n}.jpg`;
+        const { error } = await sb.storage.from("fotos").upload(path, blob, {contentType:"image/jpeg", upsert:true, cacheControl:"31536000"});
+        if(error) throw error;
+        arr.push({ url: sb.storage.from("fotos").getPublicUrl(path).data.publicUrl, path, fecha: new Date().toISOString() });
+        ok++;
+      }catch(e){ msg.textContent = "No se pudo subir una foto (revisa tu internet)."; }
+    }
+    if(ok){ guardarPortadaFotos(arr); pintar(); msg.textContent = `Listo: ${ok} foto(s) agregada(s) a la portada.`; }
+  };
+}
+/* Reduce una imagen a máx. `max` px de lado y la devuelve como JPEG */
+function reducirImagen(file, max, q){
+  return new Promise((res, rej)=>{
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = ()=>{
+      const k = Math.min(1, max/Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth*k); c.height = Math.round(img.naturalHeight*k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      c.toBlob(b=> b ? res(b) : rej(new Error("jpg")), "image/jpeg", q);
+    };
+    img.onerror = ()=>{ URL.revokeObjectURL(url); rej(new Error("img")); };
+    img.src = url;
+  });
+}
+
+/* ---- Configuración: almacenamiento usado ---- */
+function fmtBytes(b){ if(b==null) return "—"; if(b<1024) return b+" B"; if(b<1048576) return (b/1024).toFixed(1)+" KB"; if(b<1073741824) return (b/1048576).toFixed(1)+" MB"; return (b/1073741824).toFixed(2)+" GB"; }
+function barraUso(titulo, usado, limite, nota){
+  const pct = limite ? Math.min(100, usado/limite*100) : 0;
+  const cls = pct>=85 ? "danger" : (pct>=60 ? "warn" : "");
+  return `<div class="st-row"><div class="st-top"><span>${titulo}</span><b>${fmtBytes(usado)}${limite?` de ${fmtBytes(limite)} (${pct<1&&usado>0?"<1":Math.round(pct)}%)`:""}</b></div>
+    ${limite?`<div class="st-bar"><i class="${cls}" style="width:${Math.max(pct, usado>0?1:0)}%"></i></div>`:""}
+    ${nota?`<div style="font-size:11.5px;color:var(--gray-500);margin-top:3px;">${nota}</div>`:""}</div>`;
+}
+async function listarCarpetaBytes(prefijo, prof, estado){
+  if(prof>4 || estado.llamadas>80){ estado.incompleto = true; return 0; }
+  estado.llamadas++;
+  let total = 0, offset = 0;
+  while(true){
+    const { data, error } = await sb.storage.from("fotos").list(prefijo, {limit:1000, offset});
+    if(error || !data) { estado.incompleto = true; break; }
+    for(const it of data){
+      if(it.id && it.metadata){ total += (+it.metadata.size||0); estado.archivos++; }
+      else if(!it.id){ total += await listarCarpetaBytes(prefijo ? prefijo+"/"+it.name : it.name, prof+1, estado); }
+    }
+    if(data.length<1000) break;
+    offset += 1000; if(offset>=5000){ estado.incompleto = true; break; }
+  }
+  return total;
+}
+async function calcularAlmacenamiento(){
+  const box = document.getElementById("stBox"); if(!box) return;
+  box.innerHTML = `<div style="font-size:12px;">Calculando…</div>`;
+  // 1) Datos guardados en este dispositivo (localStorage, límite típico ~5 MB)
+  let local = 0;
+  for(let i=0;i<localStorage.length;i++){ const k = localStorage.key(i); if(k && k.indexOf("agrigis_")===0) local += (k.length + (localStorage.getItem(k)||"").length)*2; }
+  let html = barraUso("Datos en este celular/PC", local, 5*1048576, "El navegador suele permitir unos 5 MB para datos de la app. Las fotos no se guardan aquí, van a la nube.");
+  // 2) Registros en la nube
+  if(sbUser){
+    try{
+      const { data } = await sb.from("agrigis_kv").select("data_key, value").eq("user_id", sbUser.id);
+      const nube = (data||[]).reduce((a,r)=>a + JSON.stringify(r.value||"").length + r.data_key.length, 0);
+      html += barraUso("Tus registros en la nube", nube, 500*1048576, `${(data||[]).length} grupos de datos. El plan gratuito permite 500 MB de base de datos para toda la plataforma.`);
+    }catch(e){ html += barraUso("Tus registros en la nube", 0, 0, "Sin conexión: no se pudo calcular."); }
+    // 3) Fotos y archivos del predio
+    const est = {llamadas:0, archivos:0, incompleto:false};
+    let fotos = 0;
+    try{ fotos = await listarCarpetaBytes(slug(getCurrentPredio()||"sin-predio"), 0, est); }catch(e){ est.incompleto = true; }
+    html += barraUso("Fotos y archivos del predio", fotos, 1073741824, `${est.archivos} archivo(s)${est.incompleto?" (cálculo parcial: hay muchos archivos o no hubo conexión)":""}. El plan gratuito permite 1 GB de archivos para toda la plataforma.`);
+  } else {
+    html += `<div style="font-size:12px;color:var(--gray-500);">Inicia sesión para ver el uso en la nube.</div>`;
+  }
+  if(navigator.storage && navigator.storage.estimate){
+    try{ const e = await navigator.storage.estimate(); html += barraUso("Copia sin conexión de la app", e.usage||0, 0, `Espacio usado por la app instalada (caché y mapas guardados). Disponible en el equipo: ${fmtBytes(e.quota||0)}.`); }catch(e){}
+  }
+  box.innerHTML = html;
 }
 
 /* ================= Inicio ================= */
@@ -1345,10 +1674,35 @@ function abrirRegistroUsuario(){
 }
 
 /* ================= Portada AGRIGIS (pantalla principal, v4) ================= */
+/* ---- Fotos de portada personalizables (Menú → Configuración) ---- */
+const PORTADA_KEY = "agrigis_portada_fotos";
+function portadaFotos(){
+  try{ const a = JSON.parse(localStorage.getItem(PORTADA_KEY)||"[]"); return Array.isArray(a) ? a.filter(f=>f && f.url) : []; }catch(e){ return []; }
+}
+function portadaImgsHTML(){
+  const fotos = portadaFotos();
+  if(!fotos.length) return `<img class="hero-img hero-slide on" src="assets/portada_cacao.jpg" srcset="assets/portada_cacao.jpg 1280w, assets/portada_cacao_2400.jpg 2400w" sizes="100vw" fetchpriority="high" decoding="async" alt="Productora de cacao del VRAEM con AGRIGIS">`;
+  return fotos.map((f,i)=>`<img class="hero-img hero-slide ${i===0?"on":""}" src="${escHtml(f.url)}" ${i===0?'fetchpriority="high"':'loading="lazy"'} decoding="async" alt="Foto de portada ${i+1}" style="object-position:${escHtml(f.pos||"50% 35%")}">`).join("")
+    + (fotos.length>1 ? `<div class="hero-dots">${fotos.map((f,i)=>`<i class="${i===0?"on":""}"></i>`).join("")}</div>` : "");
+}
+/* Rota las fotos cada 7 s (un solo temporizador para todas las portadas visibles) */
+setInterval(()=>{
+  if(document.hidden) return;
+  document.querySelectorAll(".hero").forEach(h=>{
+    const sl = h.querySelectorAll(".hero-slide"); if(sl.length<2 || !h.offsetParent) return;
+    let i = [...sl].findIndex(x=>x.classList.contains("on")); const n = (i+1)%sl.length;
+    sl.forEach((x,j)=>x.classList.toggle("on", j===n));
+    h.querySelectorAll(".hero-dots i").forEach((x,j)=>x.classList.toggle("on", j===n));
+  });
+}, 7000);
+function escHtml(v){ return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function refrescarPortadas(){
+  const lm = document.getElementById("landingMain"); if(lm) lm.innerHTML = portadaHTML();
+}
 function portadaHTML(){
   return `
   <section class="hero" aria-label="Portada AGRIGIS">
-    <img class="hero-img" src="assets/portada_cacao.jpg" srcset="assets/portada_cacao.jpg 1280w, assets/portada_cacao_2400.jpg 2400w" sizes="100vw" fetchpriority="high" decoding="async" alt="Productora de cacao del VRAEM con AGRIGIS">
+    ${portadaImgsHTML()}
     <div class="hero-shade"></div>
     <div class="hero-txt">
       <span class="hero-kicker">AGRIGIS Consultores &amp; Constructores S.A.C.</span>
@@ -1704,6 +2058,7 @@ function openModal(moduleId, recordId, prefill){
         }
         newRecord[inp.dataset.k] = val;
       });
+      if(window.__vozExtra) Object.assign(newRecord, window.__vozExtra);   // datos dichos por voz sin campo propio
       let recs = getRecords(moduleId);
       if(editingRecordId){ recs = recs.map(r=> r.id===editingRecordId ? newRecord : r); }
       else { recs.push(newRecord); }
@@ -2212,11 +2567,11 @@ function buildModuleKeywords(){
   return {
     "campo::suelo": ["suelo","sustrato","analisis de suelo","muestre"],
     "campo::prep_fert": ["prepare fertilizante","prepare abono","preparacion de fertilizante"],
-    "campo::uso_fert": ["abone","abon","fertilic","fertiliz"],
-    "campo::desmalezado": ["desmalec","desmalez","maleza"],
+    "campo::uso_fert": ["abone","abon","fertilic","fertiliz","eche abono","puse abono","aplique abono","guano"],
+    "campo::desmalezado": ["desmalec","desmalez","maleza","deshierb","desyerb","machete","roce el","roze","rozo","limpie el terreno","limpieza de maleza"],
     "campo::poda": ["pode","pod","sombra"],
-    "campo::plagas": ["plaga","enferm","fumigu","fumig","monilia","control fitosanitario"],
-    "campo::cosecha": ["cosech","desgran","envi","vend"],
+    "campo::plagas": ["plaga","enferm","fumigu","fumig","monilia","control fitosanitario","escoba de bruja","mazorca negra"],
+    "campo::cosecha": ["cosech","desgran","envi","vend","coseche","recogi mazorca","quiebra de mazorca"],
     "campo::trazabilidad": ["trazabilidad"],
     "campo::limpieza_equipos": ["herramienta","equipo","mantenimiento de equipo","mantenimiento de herramienta"],
     "campo::limpieza_infra": ["limpieza de infraestructura","limpie el almacen","limpie la infraestructura"],
@@ -2256,27 +2611,105 @@ function detectAreaAndModule(transcript){
   const [areaId, moduleId] = best.split("::");
   return {areaId, moduleId};
 }
+/* =====================================================================
+   ASISTENTE DE VOZ v2 (2026-12-14)
+   - Entiende frases completas: "hoy desmalecé en el sector 08 cacao".
+   - Español + palabras clave en quechua (actividades y fechas comunes).
+   - Pregunta solo lo esencial que falte: fecha, cultivo, sector, quién lo hizo.
+   - Si el agricultor no sabe ("no sé", "mana yachanichu"), autocompleta.
+   - Guarda el registro de todas formas y avisa qué campos quedaron vacíos.
+===================================================================== */
+const VOZ_QUECHUA = [
+  // [patrón quechua (como lo transcribe el reconocedor), equivalente en español]
+  [/\b(kunan|cunan|kunam|cunam)\b/g, "hoy"],
+  [/\b(qayna punchaw|cayna punchaw|kayna punchaw|qaynunchaw|cainunchaw|qayna|cayna|kayna)\b/g, "ayer"],
+  [/\b(qora\w*|qura\w*|cora[ck]h?\w*|kora\w*|kura[ck]h?\w*)\b/g, "desmalece"],
+  [/\b(palla\w*|paya[nrq]\w*)\b/g, "cosecha"],
+  [/\b(kuchu\w*|cuchu\w*)\b/g, "pode"],
+  [/\b(wanu\w*|guanu\w*|huanu\w*)\b/g, "abone"],
+  [/\b(hampi\w*|jampi\w*|ampich\w*)\b/g, "fumigue"],
+  [/\b(ch'?aki\w*|chaki\w*|chaqui\w*)\b/g, "secado"],
+  [/\b(kakaw|cacaw|kakao)\b/g, "cacao"],
+  [/\b(nuqa|ñuqa|noqa|ñoqa)\b/g, "yo"],
+  [/\b(mana yachanichu|mana yachanchu|manam yachanichu|mana yachani)\b/g, "no se"]
+];
+const VOZ_NUM = {cero:0,uno:1,una:1,un:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,trece:13,catorce:14,quince:15,dieciseis:16,diecisiete:17,dieciocho:18,diecinueve:19,veinte:20,veintiuno:21,veintidos:22,veintitres:23,veinticuatro:24,veinticinco:25,treinta:30};
+const VOZ_NOSE = /\b(no se|no lo se|no recuerdo|no me acuerdo|ni idea|no sabria|cualquiera|tu ponlo|ponlo tu|autocompleta)\b/;
+
+function vozNormalizar(txt){
+  let t = normTxt(txt).replace(/[.,;:¡!¿?]/g," ").replace(/\s+/g," ").trim();
+  VOZ_QUECHUA.forEach(([re,es])=>{ t = t.replace(re, es); });
+  // "cero ocho" → "08"; números en palabras → dígitos
+  t = t.replace(/\bcero (uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve)\b/g, (_,n)=>"0"+VOZ_NUM[n]);
+  t = t.replace(/\b(cero|una?|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieciseis|diecisiete|dieciocho|diecinueve|veinte|veintiuno|veintidos|veintitres|veinticuatro|veinticinco|treinta)\b/g, (m)=> String(VOZ_NUM[m]));
+  return t;
+}
+function vozFecha(t){
+  const hoy = new Date(); const iso = d=>{ const z=new Date(d.getTime()-d.getTimezoneOffset()*60000); return z.toISOString().slice(0,10); };
+  if(/\bhoy\b|\besta manana\b|\besta tarde\b/.test(t)) return iso(hoy);
+  if(/\banteayer\b|\bantes de ayer\b/.test(t)){ const d=new Date(); d.setDate(d.getDate()-2); return iso(d); }
+  if(/\bayer\b/.test(t)){ const d=new Date(); d.setDate(d.getDate()-1); return iso(d); }
+  const dias=["domingo","lunes","martes","miercoles","jueves","viernes","sabado"];
+  const md = t.match(/\b(el )?(domingo|lunes|martes|miercoles|jueves|viernes|sabado)\b/);
+  if(md){ const obj=dias.indexOf(md[2]); const d=new Date(); let k=(d.getDay()-obj+7)%7; d.setDate(d.getDate()-k); return iso(d); }
+  const meses=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  const mm = t.match(/\b(\d{1,2}) de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)\b/);
+  if(mm){ const mes = mm[2]==="setiembre"?8:meses.indexOf(mm[2]); const d=new Date(hoy.getFullYear(), mes, parseInt(mm[1])); if(d>hoy) d.setFullYear(d.getFullYear()-1); return iso(d); }
+  return "";
+}
+function vozSector(t){
+  const sectores = getSectores();
+  // código completo dicho tal cual ("ea 08", "ma-01")
+  for(const s of sectores){ const c = normTxt(s.codigo).replace(/[^a-z0-9]/g,""); if(c && t.replace(/[^a-z0-9]/g," ").split(" ").join("").includes(c) && /\d/.test(c)){ if(new RegExp("\\b"+normTxt(s.codigo).replace(/-/g,"[ -]?")+"\\b").test(t)) return s.codigo; } }
+  const m = t.match(/\bsector(?:es)?\s*(?:numero\s*)?([a-z]{0,3})\s*-?\s*(\d{1,3})\b/) || t.match(/\b(ea|ma|sa|s)\s*-?\s*(\d{1,3})\b/);
+  if(!m) return "";
+  const pref = (m[1]||"").toUpperCase(), n = parseInt(m[2],10);
+  const cand = sectores.filter(s=>{ const d=(s.codigo.match(/(\d+)\s*$/)||[])[1]; return d && parseInt(d,10)===n; });
+  if(cand.length){ const conPref = pref ? cand.find(s=>s.codigo.toUpperCase().startsWith(pref)) : null; return (conPref||cand[0]).codigo; }
+  return (pref ? pref+"-" : "SECTOR ") + String(n).padStart(2,"0");
+}
+function vozCultivo(t, opciones){
+  const lista = (opciones && opciones.length) ? opciones : (typeof CULTIVOS!=="undefined" ? CULTIVOS : []);
+  const sin = {"maracuya":"MARACUYÁ","citricos":"CÍTRICOS","citrico":"CÍTRICOS","naranja":"CÍTRICOS","mandarina":"CÍTRICOS","limon":"CÍTRICOS","camu":"CAMU CAMU"};
+  for(const o of lista){ if(t.includes(normTxt(o).replace(/ \/.*$/,""))) return o; }
+  for(const k in sin){ if(t.includes(k) && lista.includes(sin[k])) return sin[k]; }
+  return "";
+}
+function vozResponsable(t){
+  const nombre = (getPredioProfile(getCurrentPredio()).nombre || currentUserName || "").trim();
+  if(/\b(yo mismo|yo misma|lo hice yo|yo solo|yo sola|^yo$|\byo\b)/.test(t)) return nombre || "YO";
+  const m = t.match(/\b(?:lo hizo|la hizo|hizo|con|responsable|trabajador|peon|mi hijo|mi esposa|mi hermano|mi papa|mi mama)\s+([a-zñ]+(?:\s+[a-zñ]+)?)/);
+  if(m){ const n=m[1].replace(/\b(en|el|la|del|sector|hoy|ayer)\b.*$/,"").trim(); if(n) return n.replace(/\b\w/g,c=>c.toUpperCase()); }
+  return "";
+}
+function vozCampoResp(fields){
+  const k = ["responsable","tecnico","entidad_resp","operario","encargado"].find(k=>fields.some(f=>f.k===k));
+  if(k) return k;
+  const f = fields.find(f=>/respons|tecnico|operari|encargad|cosechador/.test(f.k) && f.t!=="select");
+  return f ? f.k : "";
+}
+function vozCantidad(t, fields){
+  const m = t.match(/\b(\d+(?:[.,]\d+)?)\s*(kilos?|kg|kilogramos?|quintales?|qq|sacos?|latas?|litros?)\b/); if(!m) return null;
+  const f = fields.find(f=>/kg|cantidad|peso|volumen/.test(f.k) && f.t!=="select"); if(!f) return null;
+  let v = parseFloat(m[1].replace(",",".")); if(/quintal|qq/.test(m[2]) && /kg/.test(f.k)) v = v*46;
+  return {k:f.k, v:String(v)};
+}
 function extractFields(areaId, moduleId, transcript){
-  const t = normTxt(transcript);
+  const t = vozNormalizar(transcript);
   const savedArea = currentArea; currentArea = areaId;
   const fields = getFields(moduleId);
-  let rec = {};
+  const rec = {};
   fields.forEach(f=>{
-    if(f.k==="fecha"){
-      if(t.includes("hoy")) rec.fecha = todayISO();
-      else if(t.includes("ayer")){ const d=new Date(); d.setDate(d.getDate()-1); rec.fecha=d.toISOString().slice(0,10); }
-    } else if(f.t==="select" && f.o){
-      const found = f.o.find(o=> t.includes(normTxt(o)));
-      if(found) rec[f.k]=found;
-    } else if(f.k==="sector"){
-      const sectores = getSectores();
-      const found = sectores.find(s=> t.includes(normTxt(s.codigo)));
-      if(found) rec.sector = found.codigo;
-      else{ const m2 = t.match(/\b([a-z]{1,3}-?\d{1,3})\b/i); if(m2) rec.sector = m2[1].toUpperCase(); }
-    } else if(f.k==="lote"){
-      const m2 = t.match(/lote\s+([a-z0-9\-]+)/i); if(m2) rec.lote = m2[1].toUpperCase();
-    }
+    if(f.k==="fecha"){ const d=vozFecha(t); if(d) rec.fecha=d; }
+    else if(f.k==="sector"){ const s=vozSector(t); if(s) rec.sector=s; }
+    else if(f.k==="cultivo"){ const c=vozCultivo(t, f.o); if(c) rec.cultivo=c; }
+    else if(f.k==="lote"){ const m2=t.match(/lote\s+([a-z0-9\-]+)/); if(m2) rec.lote=m2[1].toUpperCase(); }
+    else if(f.t==="select" && f.o){ const found=f.o.find(o=>t.includes(normTxt(o))); if(found) rec[f.k]=found; }
   });
+  const kr = vozCampoResp(fields); const quien = vozResponsable(t);
+  if(kr){ if(quien) rec[kr]=quien; } else if(quien){ rec.__quien = quien; rec.realizado_por = quien; }
+  const q = vozCantidad(t, fields); if(q) rec[q.k]=q.v;
+  if(fields.some(f=>f.k==="obs")) rec.obs = (rec.__quien ? "Realizado por: "+rec.__quien+". " : "") + "Registrado por voz: \"" + transcript.trim() + "\"";
   currentArea = savedArea;
   return rec;
 }
@@ -2284,78 +2717,137 @@ function camposClave(areaId, moduleId){
   const savedArea = currentArea; currentArea = areaId;
   const fields = getFields(moduleId);
   const claves = ["fecha"];
-  if(fields.some(f=>f.k==="sector")) claves.push("sector");
-  else if(fields.some(f=>f.k==="lote")) claves.push("lote");
+  if(fields.some(f=>f.k==="cultivo")) claves.push("cultivo");
+  if(fields.some(f=>f.k==="sector")) claves.push("sector"); else if(fields.some(f=>f.k==="lote")) claves.push("lote");
+  const kr = vozCampoResp(fields);
+  if(kr) claves.push(kr); else claves.push("__quien");   // "quién lo hizo": en observaciones o como dato adicional
   currentArea = savedArea;
   return claves;
 }
-function startVoiceFlow(){
-  if(!recognition){ alert("Tu navegador no soporta reconocimiento de voz. Usa Chrome."); return; }
-  const btn = document.getElementById("voiceBtn");
-  btn.classList.add("listening");
-  showVoicePanel("Escuchando… cuenta qué actividad hiciste (de cualquiera de las áreas).");
-  recognition.onresult = (event)=>{
-    const transcript = event.results[0][0].transcript;
-    btn.classList.remove("listening");
-    const found = detectAreaAndModule(transcript);
-    if(!found){
-      const msg = `No identifiqué el módulo en lo que dijiste. Elige el módulo manualmente en el menú y usa nuevo registro.`;
-      showVoicePanel(`No identifiqué el módulo en: "${transcript}". Elige manualmente.`);
-      speak(msg);
-      setTimeout(hideVoicePanel,6000);
-      return;
-    }
-    const rec = extractFields(found.areaId, found.moduleId, transcript);
-    resolveMissing(found.areaId, found.moduleId, rec, camposClave(found.areaId, found.moduleId), 0);
-  };
-  recognition.onerror = ()=>{ btn.classList.remove("listening"); showVoicePanel("No logré escucharte, intenta de nuevo."); setTimeout(hideVoicePanel,3000); };
-  recognition.onend = ()=>{ btn.classList.remove("listening"); };
-  recognition.start();
+/* Valores por defecto cuando el agricultor no sabe */
+function vozDefecto(moduleId, k){
+  const recs = getRecords(moduleId).slice().reverse();
+  const masUsado = campo=>{ const c={}; recs.forEach(r=>{ if(r[campo]) c[r[campo]]=(c[r[campo]]||0)+1; }); return Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||""; };
+  if(k==="fecha"){ const d=new Date(); return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10); }
+  if(k==="cultivo") return masUsado("cultivo") || "CACAO";
+  if(k==="sector"){ const ult = recs.find(r=>r.sector); return ult ? ult.sector : ((getSectores()[0]||{}).codigo || "GENERAL"); }
+  if(k==="lote") return "L-" + new Date().toISOString().slice(2,10).replace(/-/g,"");
+  return (getPredioProfile(getCurrentPredio()).nombre || currentUserName || "Productor");
 }
-function resolveMissing(areaId, moduleId, rec, claves, roundCount){
-  const faltante = claves.find(k=> !rec[k]);
-  const savedArea = currentArea; currentArea = areaId;
-  const modName = AREAS[areaId].modules.find(x=>x.id===moduleId).name;
-  if(!faltante || roundCount>=3){
-    hideVoicePanel();
-    currentArea = areaId; currentModuleId = moduleId; renderAll();
-    openModal(moduleId, null, rec);
-    return;
+/* Pone un valor en el formulario abierto (select, sector con "otro", texto) */
+function vozPonerEnFormulario(k, v){
+  const el = document.querySelector(`#modalArea [data-k="${k}"]`); if(!el) return;
+  if(el.tagName==="SELECT"){
+    const op = [...el.options].find(o=>normTxt(o.value)===normTxt(v));
+    if(op){ el.value = op.value; }
+    else if([...el.options].some(o=>o.value==="__otro__")){ el.value="__otro__"; const l=document.querySelector(`#modalArea [data-k="${k}_libre"]`); if(l){ l.style.display="block"; l.value=v; } }
+    else { const o=document.createElement("option"); o.value=v; o.textContent=v; el.appendChild(o); el.value=v; }
+  } else el.value = v;
+  el.classList.add("voz-lleno"); el.dispatchEvent(new Event("change"));
+}
+/* Hablar y, al terminar, escuchar (para no escucharse a sí mismo) */
+function vozDecir(texto){
+  return new Promise(res=>{
+    if(!window.speechSynthesis){ res(); return; }
+    try{ window.speechSynthesis.cancel(); }catch(e){}
+    const u = new SpeechSynthesisUtterance(texto); u.lang="es-PE"; u.rate=1;
+    let listo=false; const fin=()=>{ if(!listo){ listo=true; res(); } };
+    u.onend=fin; u.onerror=fin; setTimeout(fin, 1500 + texto.length*75);
+    window.speechSynthesis.speak(u);
+  });
+}
+function vozEscuchar(){
+  return new Promise(res=>{
+    if(!recognition){ res(""); return; }
+    let r=""; recognition.maxAlternatives = 3;
+    recognition.onresult = ev=>{ r = ev.results[0][0].transcript; };
+    recognition.onerror = ()=>{}; recognition.onend = ()=>res(r);
+    try{ recognition.start(); }catch(e){ res(""); }
+  });
+}
+function vozPanel(html){
+  let p = document.getElementById("voicePanel");
+  if(!p){ p=document.createElement("div"); p.className="voice-panel"; p.id="voicePanel"; document.body.appendChild(p); }
+  p.innerHTML = `<p class="tag">Asistente de voz</p>${html}<button class="voz-cancel" onclick="window.__vozCancelar=true; try{recognition.abort()}catch(e){}; hideVoicePanel();">Cancelar</button>`;
+}
+const VOZ_PREGUNTA = { fecha:"¿Qué día lo hiciste? Puedes decir hoy, ayer o la fecha.", cultivo:"¿En qué cultivo?", sector:"¿En qué sector?", lote:"¿Qué número de lote?" };
+async function startVoiceFlow(){
+  if(!recognition){ alert("Tu navegador no permite el registro por voz. Usa Chrome."); return; }
+  window.__vozCancelar = false;
+  const btn = document.getElementById("voiceBtn"); btn.classList.add("listening");
+  vozPanel(`<p><b>Te escucho…</b> Cuéntame qué hiciste.</p><p class="voz-ej">Ej.: "Hoy desmalecé en el sector 08, cacao" · "Kunan qorachani sector 3"</p>`);
+  const frase = await vozEscuchar(); btn.classList.remove("listening");
+  if(window.__vozCancelar) return;
+  if(!frase){ vozPanel("<p>No logré escucharte. Toca el micrófono e inténtalo otra vez.</p>"); setTimeout(hideVoicePanel,3500); return; }
+  const found = detectAreaAndModule(vozNormalizar(frase));
+  if(!found){
+    vozPanel(`<p>Escuché: <i>"${frase}"</i></p><p>No reconocí la actividad. Prueba diciendo, por ejemplo: <b>desmalecé</b>, <b>podé</b>, <b>coseché</b>, <b>aboné</b> o <b>fumigué</b>.</p>`);
+    await vozDecir("No reconocí la actividad. Intenta otra vez, por ejemplo: hoy desmalecé en el sector ocho."); setTimeout(hideVoicePanel,6000); return;
   }
-  const label = getFields(moduleId).find(f=>f.k===faltante)?.l || faltante;
-  currentArea = savedArea;
-  const pregunta = `Para ${modName}, falta indicar ${label}. ¿Cuál fue?`;
-  showVoicePanel(pregunta); speak(pregunta);
-  recognition.onresult = (event)=>{
-    const answer = event.results[0][0].transcript.toLowerCase();
-    if(faltante==="fecha"){
-      if(answer.includes("hoy")) rec.fecha = todayISO();
-      else if(answer.includes("ayer")){ const d=new Date(); d.setDate(d.getDate()-1); rec.fecha=d.toISOString().slice(0,10); }
-      else rec.fecha = todayISO();
-    } else { rec[faltante] = answer.toUpperCase().trim(); }
-    resolveMissing(areaId, moduleId, rec, claves, roundCount+1);
-  };
-  recognition.onerror = ()=>{ resolveMissing(areaId, moduleId, rec, claves, roundCount+1); };
-  setTimeout(()=>{ try{ recognition.start(); }catch(e){} }, 900);
+  const {areaId, moduleId} = found;
+  const rec = extractFields(areaId, moduleId, frase);
+  // ir a la pantalla de esa ficha y abrir el registro ya llenado
+  currentArea = areaId; currentModuleId = moduleId; window.menuAbierto = "area"; renderAll();
+  openModal(moduleId, null, rec);
+  const modName = AREAS[areaId].modules.find(x=>x.id===moduleId).name;
+  const fields = getFields(moduleId);
+  const etiqueta = k => (fields.find(f=>f.k===k)||{}).l || k;
+  for(const k of camposClave(areaId, moduleId)){
+    if(window.__vozCancelar) return;
+    if(rec[k]) continue;
+    const esQuien = (k===vozCampoResp(fields) || k==="__quien");
+    const pregunta = esQuien ? "¿Quién lo hizo? Puedes decir: yo, o el nombre." : (VOZ_PREGUNTA[k] || `¿${etiqueta(k)}?`);
+    let valor = "";
+    for(let intento=0; intento<2 && !valor; intento++){
+      vozPanel(`<p><b>${modName}</b></p><p>${intento? "No te entendí. ":""}${pregunta}</p><p class="voz-ej">Si no sabes, di "no sé" (mana yachanichu).</p>`);
+      await vozDecir((intento? "No te entendí. ":"") + pregunta);
+      if(window.__vozCancelar) return;
+      btn.classList.add("listening"); const r = vozNormalizar(await vozEscuchar()); btn.classList.remove("listening");
+      if(!r){ continue; }
+      if(VOZ_NOSE.test(r)) break;
+      if(k==="fecha") valor = vozFecha(r) || "";
+      else if(k==="cultivo") valor = vozCultivo(r, (fields.find(f=>f.k==="cultivo")||{}).o) || r.toUpperCase();
+      else if(k==="sector") valor = vozSector("sector "+r.replace(/^sector\s*/,"")) || r.toUpperCase();
+      else if(esQuien) valor = vozResponsable(r) || r.replace(/\b\w/g,c=>c.toUpperCase());
+      else valor = r.toUpperCase();
+    }
+    if(!valor){ valor = vozDefecto(moduleId, k); await vozDecir("No hay problema, lo completo yo."); }
+    if(k==="__quien"){
+      rec.__quien = valor; rec.realizado_por = valor;
+      if(fields.some(f=>f.k==="obs")){ rec.obs = "Realizado por: "+valor+". " + (rec.obs||""); vozPonerEnFormulario("obs", rec.obs); }
+    }
+    else { rec[k] = valor; vozPonerEnFormulario(k, valor); }
+  }
+  if(window.__vozCancelar) return;
+  // campos que quedaron vacíos (solo se informan; se registra igual)
+  const vacios = fields.filter(f=>!["obs","foto","gps"].includes(f.k) && f.t!=="photo" && !rec[f.k]).map(f=>f.l.replace(/\s*\(.*?\)/g,"").toLowerCase());
+  const lista = vacios.length>4 ? vacios.slice(0,4).join(", ")+` y ${vacios.length-4} más` : vacios.join(", ");
+  const resumen = `${modName}: ${rec.fecha||""}${rec.cultivo?", "+rec.cultivo:""}${rec.sector?", sector "+rec.sector:""}.`;
+  vozPanel(`<p><b>✓ Registro guardado</b></p><p>${resumen}</p>${vacios.length?`<p class="voz-ej">Quedaron vacíos: ${lista}. Puedes completarlos después tocando el registro.</p>`:""}`);
+  window.__vozExtra = rec.realizado_por ? {realizado_por: rec.realizado_por} : null;
+  const btnSave = document.getElementById("btnSave"); if(btnSave) btnSave.click();
+  window.__vozExtra = null;
+  await vozDecir("Listo, registro guardado." + (vacios.length? " Quedaron vacíos: " + lista + ". Puedes completarlos después." : ""));
+  setTimeout(hideVoicePanel, 7000);
 }
 document.getElementById("voiceBtn").onclick = startVoiceFlow;
 
 /* ================= Guía de comandos de voz ================= */
 function showVoiceGuide(){
   const ejemplos = [
-    ["FINCA — Análisis de suelo", '"Hoy hice análisis de suelo en el sector EA-02, cacao"'],
-    ["FINCA — Uso de fertilizantes", '"Hoy abone el sector EA-01 con fertilizante orgánico, cacao"'],
-    ["FINCA — Desmalezado", '"Ayer desmalecé el sector EA-03"'],
-    ["FINCA — Plagas y enfermedades", '"Hoy encontré moniliasis en el sector EA-04, cacao"'],
-    ["FINCA — Cosecha", '"Hoy coseché cacao en el sector EA-05"'],
-    ["Procesamiento Primario — Fermentación", '"Hoy inicié fermentación del lote L-01"'],
-    ["Transformación — Tostado", '"Hoy tosté el lote L-01"'],
-    ["AGRITEC — Visita técnica", '"Hoy hice una visita técnica"']
+    ["Desmalezado", '"Hoy desmalecé en el sector 08, cacao"'],
+    ["Cosecha", '"Ayer coseché 120 kilos en el sector 3"'],
+    ["Poda", '"El lunes podé en el sector MA 1, lo hizo Rosa"'],
+    ["Plagas", '"Fumigué contra la monilia en el sector 2"'],
+    ["Fertilización", '"Hoy aboné el sector 1 con compost"'],
+    ["En quechua", '"Kunan qorachani sector 5" (hoy desmalecé)'],
+    ["Acopio — Fermentación", '"Hoy inicié fermentación del lote L-01"'],
+    ["Transformación — Tostado", '"Hoy tosté el lote L-01"']
   ];
   document.getElementById("modalArea").innerHTML = `
     <div class="modal-overlay" id="overlay"><div class="modal wide">
       <h3>Guía del asistente de voz</h3>
-      <p class="modal-sub">Ejemplos de lo que puedes decir. El asistente identifica el módulo por palabras clave (nombre de la ficha, "hoy/ayer", el código del sector si ya lo creaste en Agromapa). Si falta un dato clave (fecha o sector), te lo pregunta de vuelta por voz.</p>
+      <p class="modal-sub">Di qué hiciste, cuándo, dónde y quién. Si falta algo, el asistente te pregunta; si no sabes, di "no sé" y lo completa solo. Siempre guarda el registro. Entiende palabras en quechua (kunan, qayna, qora, palla…). El asistente identifica el módulo por palabras clave (nombre de la ficha, "hoy/ayer", el código del sector si ya lo creaste en Agromapa). Si falta un dato clave (fecha o sector), te lo pregunta de vuelta por voz.</p>
       <div class="card">${ejemplos.map(e=>`<div class="cfg-row"><span><b>${e[0]}</b><br>${e[1]}</span></div>`).join("")}</div>
       <p style="font-size:12px; color:var(--gray-700);">Consejo: menciona siempre el nombre de la ficha o una palabra parecida (ej. "desmalezado", "fertilizante", "plaga", "cosecha", "fermentación", "tostado", "visita técnica") para que identifique el módulo correcto.</p>
       <div class="modal-footer"><button id="btnCerrarGuia">Cerrar</button></div>
@@ -2518,8 +3010,12 @@ function renderAgriQuest(main){
       <button id="btnAqDraw">Dibujar área</button>
       <button id="btnAqAddPointGps" style="display:none;">📍 Agregar esquina aquí (GPS)</button>
       <button id="btnAqWaypoint">Guardar punto de interés</button>
+      <button id="btnAqBrujula" aria-pressed="false">🧭 Brújula</button>
+      <button id="btnAqTiendas">🏪 Tiendas agro cercanas</button>
     </div>
-    <div id="aqMap"></div>
+    <div class="aq-mapwrap"><div id="aqMap"></div>
+      <div id="aqBrujula" hidden><div class="bj-rosa"><span class="bj-n">N</span><div class="bj-aguja"></div></div><div class="bj-txt" id="aqBrujulaTxt">—</div></div>
+    </div>
     <p id="aqDrawHint" style="font-size:11px;color:var(--gray-500);margin-top:4px; display:none;">Modo dibujo activo: toca el mapa para marcar una esquina, o usa "Agregar esquina aquí (GPS)" si estás parado en el lugar exacto. Cuando termines, toca "Dibujar área" de nuevo para cerrar el polígono.</p>
     <div class="card" style="margin-top:12px;">
       <b>Áreas dibujadas</b>
@@ -2528,9 +3024,28 @@ function renderAgriQuest(main){
     <div class="card">
       <b>Puntos de interés</b>
       <div class="aq-list" id="aqWaypointsList"></div>
+    </div>
+    <div class="card">
+      <b>Llevar a QGIS, AlpineQuest o Google Earth</b>
+      <p style="font-size:12.5px;color:var(--gray-700);">Descarga tus áreas y puntos (coordenadas WGS84). En el celular puedes compartir el archivo directo a AlpineQuest o QField.</p>
+      <div class="aq-toolbar">
+        <button data-exp="geojson">GeoJSON (QGIS)</button>
+        <button data-exp="kml">KML (Google Earth / AlpineQuest)</button>
+        <button data-exp="gpx">GPX (AlpineQuest / GPS)</button>
+        <button id="btnAqImport">Importar KML / GPX / GeoJSON</button>
+        <input type="file" id="aqImportFile" accept=".kml,.gpx,.geojson,.json,application/vnd.google-earth.kml+xml,application/gpx+xml,application/geo+json" hidden>
+      </div>
+      <details style="font-size:12px;color:var(--gray-700);"><summary>¿Cómo abrirlo?</summary>
+        <p><b>QGIS:</b> arrastra el .geojson o .kml a la ventana de QGIS (o Capa → Añadir capa → Vectorial). Para editarlo en campo con tu proyecto de QGIS usa la app QField.</p>
+        <p><b>AlpineQuest:</b> comparte el .gpx o .kml y elige AlpineQuest, o cópialo al celular y ábrelo desde AlpineQuest → Datos → Abrir/Importar.</p>
+        <p><b>De vuelta a AGRIGIS:</b> exporta desde QGIS o AlpineQuest en KML, GPX o GeoJSON y usa "Importar".</p>
+      </details>
+      <div id="aqExpMsg" style="font-size:12px;margin-top:6px;"></div>
     </div>`;
 
   setTimeout(()=> initAqMap(), 50);
+  if(bjActiva){ bjActiva = false; window.removeEventListener("deviceorientationabsolute", bjHandler); window.removeEventListener("deviceorientation", bjHandler); }
+  if(localStorage.getItem("ui_brujula_agrigis")==="1" && /Android/i.test(navigator.userAgent)) setTimeout(()=>{ const b=document.getElementById("btnAqBrujula"); if(b) alternarBrujula(b); }, 300);
   renderAqLists();
   loadWeather();
 }
@@ -2644,6 +3159,158 @@ document.addEventListener("click", (e)=>{
       guardarWaypointEnCoords(pos.coords.latitude, pos.coords.longitude);
     }, err=> alert("No se pudo obtener tu ubicación: "+err.message));
   }
+});
+
+/* ---- Exportar / importar para QGIS, AlpineQuest, Google Earth ---- */
+function xmlEsc(v){ return String(v==null?"":v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function anillo(puntos){ const r = puntos.map(p=>[+p[1], +p[0]]); if(r.length && (r[0][0]!==r[r.length-1][0] || r[0][1]!==r[r.length-1][1])) r.push(r[0]); return r; }
+function exportarGeo(fmt){
+  const areas = getAreas().filter(a=>a.puntos && a.puntos.length>=3), wps = getWaypoints();
+  const msg = document.getElementById("aqExpMsg");
+  if(!areas.length && !wps.length){ msg.textContent = "Aún no tienes áreas ni puntos guardados."; return; }
+  const predio = getCurrentPredio()||"predio", base = `AGRIGIS_${slug(predio)}_${todayISO()}`;
+  let txt, mime, ext;
+  if(fmt==="geojson"){
+    const fc = {type:"FeatureCollection", name: base, crs:{type:"name",properties:{name:"urn:ogc:def:crs:OGC:1.3:CRS84"}}, features:[
+      ...areas.map(a=>({type:"Feature", properties:{tipo:"area", nombre:a.nombre, ha:+a.ha, fecha:a.fecha||"", institucion:a.institucion||"", proyecto:a.proyecto||"", predio}, geometry:{type:"Polygon", coordinates:[anillo(a.puntos)]}})),
+      ...wps.map(w=>({type:"Feature", properties:{tipo:"punto", nombre:w.nombre, categoria:w.tipo||"", fecha:w.fecha||"", predio}, geometry:{type:"Point", coordinates:[+w.lng, +w.lat]}}))
+    ]};
+    txt = JSON.stringify(fc, null, 1); mime = "application/geo+json"; ext = "geojson";
+  } else if(fmt==="kml"){
+    txt = `<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${xmlEsc(base)}</name>
+<Style id="area"><LineStyle><color>ff2fb34a</color><width>3</width></LineStyle><PolyStyle><color>552fb34a</color></PolyStyle></Style>
+${areas.map(a=>`<Placemark><name>${xmlEsc(a.nombre)}</name><description>${xmlEsc(a.ha)} ha · ${xmlEsc(a.fecha||"")} · ${xmlEsc(a.proyecto||"")}</description><styleUrl>#area</styleUrl><Polygon><outerBoundaryIs><LinearRing><coordinates>${anillo(a.puntos).map(c=>c[0]+","+c[1]+",0").join(" ")}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`).join("\n")}
+${wps.map(w=>`<Placemark><name>${xmlEsc(w.nombre)}</name><description>${xmlEsc(w.tipo||"")} · ${xmlEsc(w.fecha||"")}</description><Point><coordinates>${+w.lng},${+w.lat},0</coordinates></Point></Placemark>`).join("\n")}
+</Document></kml>`;
+    mime = "application/vnd.google-earth.kml+xml"; ext = "kml";
+  } else {
+    txt = `<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="AGRIGIS" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>${xmlEsc(base)}</name></metadata>
+${wps.map(w=>`<wpt lat="${+w.lat}" lon="${+w.lng}"><name>${xmlEsc(w.nombre)}</name><desc>${xmlEsc(w.tipo||"")}</desc></wpt>`).join("\n")}
+${areas.map(a=>`<trk><name>${xmlEsc(a.nombre)} (${xmlEsc(a.ha)} ha)</name><trkseg>${anillo(a.puntos).map(c=>`<trkpt lat="${c[1]}" lon="${c[0]}"/>`).join("")}</trkseg></trk>`).join("\n")}
+</gpx>`;
+    mime = "application/gpx+xml"; ext = "gpx";
+  }
+  const nombre = `${base}.${ext}`, blob = new Blob([txt], {type:mime});
+  const descargar = ()=>{ const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nombre; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1500); };
+  const esMovil = /Android|iPhone|iPad/i.test(navigator.userAgent);
+  try{
+    const file = new File([blob], nombre, {type: mime});
+    if(esMovil && navigator.canShare && navigator.canShare({files:[file]})){
+      navigator.share({files:[file], title:nombre}).catch(()=>{});
+      msg.textContent = `Elige AlpineQuest, QField o "Guardar" para ${nombre}.`; return;
+    }
+  }catch(e){}
+  descargar();
+  msg.textContent = `Descargado: ${nombre} (${areas.length} área(s), ${wps.length} punto(s)).`;
+}
+function importarGeo(file){
+  const msg = document.getElementById("aqExpMsg");
+  const rd = new FileReader();
+  rd.onload = ()=>{
+    const txt = String(rd.result||""), nuevasA = [], nuevosW = [];
+    const pushArea = (nombre, coordsLngLat)=>{
+      const pts = coordsLngLat.filter(c=>isFinite(c[0])&&isFinite(c[1])).map(c=>[+c[1], +c[0]]);
+      if(pts.length>3 && pts[0][0]===pts[pts.length-1][0] && pts[0][1]===pts[pts.length-1][1]) pts.pop();
+      if(pts.length<3) return;
+      nuevasA.push({nombre: nombre||("Área importada "+(nuevasA.length+1)), ha: calcPolygonHa(pts).toFixed(2), puntos: pts, fecha: todayISO(), institucion:"", proyecto:"Importado",
+        lat:(pts.reduce((s,p)=>s+p[0],0)/pts.length).toFixed(6), lng:(pts.reduce((s,p)=>s+p[1],0)/pts.length).toFixed(6)});
+    };
+    const pushPto = (nombre, lat, lng)=>{ if(isFinite(lat)&&isFinite(lng)) nuevosW.push({nombre: nombre||("Punto importado "+(nuevosW.length+1)), tipo:"Otro", lat:+lat, lng:+lng, fecha: todayISO()}); };
+    try{
+      if(/^\s*[\[{]/.test(txt)){
+        const gj = JSON.parse(txt);
+        const feats = gj.type==="FeatureCollection" ? gj.features : (gj.type==="Feature" ? [gj] : [{type:"Feature",properties:{},geometry:gj}]);
+        feats.forEach(f=>{
+          const g = f && f.geometry, nm = f.properties && (f.properties.nombre||f.properties.name||f.properties.Name);
+          if(!g) return;
+          if(g.type==="Polygon") pushArea(nm, g.coordinates[0]);
+          else if(g.type==="MultiPolygon") g.coordinates.forEach((pc,i)=>pushArea(nm?(i?nm+" "+(i+1):nm):"", pc[0]));
+          else if(g.type==="Point") pushPto(nm, g.coordinates[1], g.coordinates[0]);
+        });
+      } else {
+        const x = new DOMParser().parseFromString(txt, "application/xml");
+        if(x.getElementsByTagName("parsererror").length) throw new Error("xml");
+        const nombreDe = el=>{ const n = el.getElementsByTagName("name")[0]; return n ? n.textContent.trim() : ""; };
+        [...x.getElementsByTagName("Placemark")].forEach(pm=>{
+          const nm = nombreDe(pm);
+          [...pm.getElementsByTagName("Polygon")].forEach(pg=>{ const c = pg.getElementsByTagName("coordinates")[0]; if(c) pushArea(nm, c.textContent.trim().split(/\s+/).map(t=>t.split(",").map(Number))); });
+          [...pm.getElementsByTagName("Point")].forEach(pt=>{ const c = pt.getElementsByTagName("coordinates")[0]; if(c){ const v = c.textContent.trim().split(",").map(Number); pushPto(nm, v[1], v[0]); } });
+        });
+        [...x.getElementsByTagName("wpt")].forEach(w=>pushPto(nombreDe(w), +w.getAttribute("lat"), +w.getAttribute("lon")));
+        [...x.getElementsByTagName("trk"), ...x.getElementsByTagName("rte")].forEach(t=>{
+          const pts = [...t.getElementsByTagName("trkpt"), ...t.getElementsByTagName("rtept")].map(p=>[+p.getAttribute("lon"), +p.getAttribute("lat")]);
+          const cerrado = pts.length>3 && Math.hypot(pts[0][0]-pts[pts.length-1][0], pts[0][1]-pts[pts.length-1][1]) < 0.0002;
+          if(cerrado) pushArea(nombreDe(t).replace(/\s*\([\d.,]+ ha\)$/,""), pts);   // solo recorridos cerrados se toman como áreas
+        });
+      }
+    }catch(e){ msg.textContent = "No se pudo leer el archivo. Usa KML, GPX o GeoJSON en coordenadas geográficas (WGS84)."; return; }
+    if(!nuevasA.length && !nuevosW.length){ msg.textContent = "El archivo no tiene polígonos ni puntos que se puedan usar."; return; }
+    if(!confirm(`Se agregarán ${nuevasA.length} área(s) y ${nuevosW.length} punto(s) a este predio. ¿Continuar?`)) return;
+    if(nuevasA.length) setAreasAQ(getAreas().concat(nuevasA));
+    if(nuevosW.length) setWaypoints(getWaypoints().concat(nuevosW));
+    renderAqLists(); drawSavedAreas(); drawSavedWaypoints();
+    msg.textContent = `Importado: ${nuevasA.length} área(s) y ${nuevosW.length} punto(s).`;
+  };
+  rd.readAsText(file);
+}
+
+/* ---- Brújula opcional (sensor del celular) ---- */
+let bjActiva = false, bjSuavizado = null;
+function bjHandler(ev){
+  let h = null;
+  if(typeof ev.webkitCompassHeading === "number") h = ev.webkitCompassHeading;          // iPhone
+  else if(ev.absolute && typeof ev.alpha === "number") h = 360 - ev.alpha;              // Android (absoluta)
+  if(h==null || isNaN(h)) return;
+  const ang = (window.screen && screen.orientation && screen.orientation.angle) || 0;
+  h = (h + ang + 360) % 360;
+  if(bjSuavizado==null) bjSuavizado = h;
+  let d = ((h - bjSuavizado + 540) % 360) - 180; bjSuavizado = (bjSuavizado + d*0.25 + 360) % 360;
+  const rosa = document.querySelector("#aqBrujula .bj-rosa"), t = document.getElementById("aqBrujulaTxt");
+  if(rosa) rosa.style.transform = `rotate(${-bjSuavizado}deg)`;
+  const pts = ["N","NE","E","SE","S","SO","O","NO"];
+  if(t) t.textContent = `${Math.round(bjSuavizado)}° ${pts[Math.round(bjSuavizado/45)%8]}`;
+}
+async function alternarBrujula(btn){
+  const box = document.getElementById("aqBrujula");
+  if(bjActiva){
+    bjActiva = false; window.removeEventListener("deviceorientationabsolute", bjHandler); window.removeEventListener("deviceorientation", bjHandler);
+    box.hidden = true; btn.setAttribute("aria-pressed","false"); localStorage.setItem("ui_brujula_agrigis","0"); return;
+  }
+  if(typeof DeviceOrientationEvent === "undefined"){ alert("Este equipo no tiene sensor de brújula. Úsala desde el celular."); return; }
+  try{ if(typeof DeviceOrientationEvent.requestPermission === "function"){ const r = await DeviceOrientationEvent.requestPermission(); if(r!=="granted"){ alert("Sin permiso para usar la brújula."); return; } } }catch(e){}
+  bjActiva = true; bjSuavizado = null;
+  if("ondeviceorientationabsolute" in window) window.addEventListener("deviceorientationabsolute", bjHandler);
+  else window.addEventListener("deviceorientation", bjHandler);
+  box.hidden = false; btn.setAttribute("aria-pressed","true"); localStorage.setItem("ui_brujula_agrigis","1");
+  document.getElementById("aqBrujulaTxt").textContent = "Mueve el celular en forma de 8…";
+  setTimeout(()=>{ if(bjActiva && bjSuavizado==null){ const t = document.getElementById("aqBrujulaTxt"); if(t) t.textContent = "Sin sensor de brújula"; } }, 4000);
+}
+
+/* ---- Tiendas agropecuarias cercanas (sugerencia, abre Google Maps) ---- */
+function abrirTiendasCercanas(){
+  const abrir = (lat,lng)=>{
+    const q = encodeURIComponent("tienda agropecuaria agroveterinaria");
+    const url = (lat!=null) ? `https://www.google.com/maps/search/${q}/@${lat.toFixed(5)},${lng.toFixed(5)},14z` : `https://www.google.com/maps/search/${q}+Kimbiri+Pichari`;
+    window.open(url, "_blank", "noopener");
+  };
+  if(aqUserMarker){ const ll = aqUserMarker.getLatLng(); abrir(ll.lat, ll.lng); return; }
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(p=>abrir(p.coords.latitude, p.coords.longitude), ()=>abrir(null,null), {timeout:6000, maximumAge:300000});
+  } else abrir(null,null);
+}
+
+document.addEventListener("click", (e)=>{
+  const t = e.target && e.target.closest ? e.target.closest("[data-exp],#btnAqImport,#btnAqBrujula,#btnAqTiendas") : null;
+  if(!t) return;
+  if(t.dataset.exp) exportarGeo(t.dataset.exp);
+  else if(t.id==="btnAqImport") document.getElementById("aqImportFile").click();
+  else if(t.id==="btnAqBrujula") alternarBrujula(t);
+  else if(t.id==="btnAqTiendas") abrirTiendasCercanas();
+});
+document.addEventListener("change", (e)=>{
+  if(e.target && e.target.id==="aqImportFile" && e.target.files[0]){ importarGeo(e.target.files[0]); e.target.value=""; }
 });
 
 function guardarWaypointEnCoords(lat, lng){
