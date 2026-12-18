@@ -339,6 +339,7 @@ header{position:sticky; justify-content:space-between;}
 .aj-col.on{box-shadow:0 0 0 3px #1d2b22;} .aj-col-x{background:#f1f3f1; font-size:15px;}
 .aj-mods{display:flex; flex-direction:column; gap:6px; font-size:13px;} .aj-mods label{display:flex; align-items:center; gap:8px;} .aj-mods input[type=checkbox]{width:18px; height:18px; flex:none; margin:0;}
 .aj-al{justify-content:space-between;} .aj-al input{width:80px;}
+.qgis-tt{background:rgba(20,30,24,.78); color:#fff; border:0; font-size:11px; font-weight:600; box-shadow:none;} .qgis-tt:before{display:none;}
 .s2-fecha{background:rgba(0,0,0,.65); color:#fff; font-size:11.5px; padding:4px 8px; border-radius:8px;}
 .al-prog small{display:block; font-size:11.5px; color:var(--gray-500); margin-top:6px;}
 .al-req.ok{border-left:4px solid #2e7d32;} .al-top{display:flex; justify-content:space-between; gap:8px; align-items:center;} .al-top select{width:auto;}
@@ -885,7 +886,7 @@ let currentArea = "campo";
 let currentModuleId = "inicio";
 let currentUserName = "";
 
-const VERSION_APP = "v27 · 18-12-2026";
+const VERSION_APP = "v28 · 18-12-2026";
 /* ================= Supabase: conexión y sincronización ================= */
 const SUPABASE_URL = "https://ldsencyeydodpgtmddji.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_OQd40jQcb-4OIryN8IaKHQ_k9GCdejW";
@@ -1870,7 +1871,7 @@ function renderAjustesIcono(main){
   const ocultos = new Set(u.ocultos||[]), alertas = Object.assign({}, (area&&area.alertDays)||{}, u.alertas||{});
   let extra = "";
   if(k==="agriquest") extra = `<div class="card"><b>Mapa</b>
-      <div class="field"><label>Mapa de fondo al abrir</label><select id="ajBase"><option value="s2">Sentinel‑2 (más reciente sin nubes)</option><option value="ndvi">Sentinel‑2 NDVI (salud de la vegetación)</option><option value="esri">Alta resolución (Esri, imagen más antigua)</option><option value="osm">Mapa de calles</option></select></div>
+      <div class="field"><label>Mapa de fondo al abrir</label><select id="ajBase"><option value="esri">Satélite Esri (alta resolución)</option><option value="s2">Sentinel‑2 (más reciente, 10 m)</option><option value="ndvi">Sentinel‑2 NDVI (salud de la vegetación)</option><option value="osm">Mapa de calles</option></select></div>
       <div class="field"><label>Nubes máximas aceptadas en la imagen Sentinel‑2</label><select id="ajNube"><option value="0.05">5 % (más limpia, puede ser más antigua)</option><option value="0.1">10 %</option><option value="0.2">20 % (más reciente, puede tener nubes)</option><option value="0.3">30 %</option></select></div></div>`;
   if(k==="instituciones" || k==="tiendas") extra = `<div class="card"><b>Distrito por defecto</b><div class="field">${selectDistritos("ajDist", miDistrito(), false)}</div></div>`;
   if(k==="aliados") extra = `<div class="card"><b>Área natural protegida</b><div class="field"><label>ANP con la que trabajas</label><select id="ajAnp">${["Parque Nacional Otishi","Reserva Comunal Asháninka","Reserva Comunal Machiguenga","Santuario Nacional Megantoni","Otra"].map(x=>`<option ${x===(getAliado().anp||"Parque Nacional Otishi")?"selected":""}>${x}</option>`).join("")}</select></div></div>`;
@@ -1893,7 +1894,7 @@ function renderAjustesIcono(main){
   const banner = main.querySelector(".ar-banner");
   document.getElementById("ajFoto").onclick = ()=>elegirFotoBanner(k, main, true);
   document.getElementById("ajFotoX").onclick = ()=>{ const b = getBanners(); delete b[k]; localStorage.setItem("agrigis_banners", JSON.stringify(b)); ponerBanner(main, k, true); };
-  if(k==="agriquest"){ document.getElementById("ajBase").value = u.base||"s2"; document.getElementById("ajNube").value = String(u.nube||0.1); }
+  if(k==="agriquest"){ document.getElementById("ajBase").value = u.base||"esri"; document.getElementById("ajNube").value = String(u.nube||0.1); }
   document.getElementById("ajGuardar").onclick = ()=>{
     const o = {nombre: document.getElementById("ajNom").value.trim(), color};
     if(mods.length){
@@ -1934,11 +1935,67 @@ async function fechaSentinel2(lat, lng, nube){
   }catch(e){ return null; }
 }
 const ANP_URL = SUPABASE_URL + "/storage/v1/object/public/fotos/capas/anp_vraem.geojson";
-function capaANP(){
-  const g = L.geoJSON(null, {style:{color:"#7cffb2", weight:2.5, fillColor:"#2e7d32", fillOpacity:0.08},
+function capaANP(pane){
+  const g = L.geoJSON(null, {pane: pane||"overlayPane", style:{color:"#7cffb2", weight:2.5, fillColor:"#2e7d32", fillOpacity:0.08},
     onEachFeature:(f,l)=>{ l.bindPopup(`<b>${escHtml(f.properties.nombre)}</b><br>${escHtml(f.properties.tipo)} · gestión ${escHtml(f.properties.gestion)}<br><small>Límite referencial (OpenStreetMap). El oficial lo entrega SERNANP.</small>`); l.bindTooltip(f.properties.nombre, {className:"dist-tt"}); }});
   fetch(ANP_URL).then(r=>r.ok?r.json():null).then(j=>{ if(j) g.addData(j); }).catch(()=>{});
   return g;
+}
+
+/* ================= Capas enviadas desde QGIS =================
+   El complemento "AGRIGIS Enlace" de QGIS escribe en la carpeta qgis_agrigis/ del repositorio:
+   capas.json (lista y estilo de cada capa), capas/*.geojson (vectores) y teselas/<id>/{z}/{x}/{y}.png
+   (rásters o la vista tal como se ve en QGIS). Al hacer git push, aparecen aquí. */
+const QGIS_DIR = "qgis_agrigis/";
+function estiloQGIS(c, props){
+  let e = Object.assign({color:"#ffcc00", weight:2, opacity:1, fillColor:"#ffcc00", fillOpacity:0.2}, c.estilo||{});
+  if(c.categorias && c.campo && props){ const v = String(props[c.campo]); const k = c.categorias[v]; if(k) e = Object.assign({}, e, k); }
+  if(c.rangos && c.campo && props){ const v = +props[c.campo]; const k = c.rangos.find(r=>v>=r.min && v<=r.max); if(k) e = Object.assign({}, e, k.estilo); }
+  return e;
+}
+function popupQGIS(c, p){
+  const filas = Object.entries(p||{}).filter(([k,v])=>v!==null && v!=="" && !/^(fid|id_0|ogc_fid)$/i.test(k)).slice(0,25)
+    .map(([k,v])=>`<tr><td style="color:#667;padding-right:8px;">${escHtml(k)}</td><td><b>${escHtml(typeof v==="number"?v.toLocaleString("es-PE"):String(v))}</b></td></tr>`).join("");
+  return `<div style="font-size:12px;max-height:240px;overflow:auto;"><b style="font-size:13px;">${escHtml(c.nombre)}</b><table style="margin-top:4px;">${filas}</table><small style="color:#889;">Desde QGIS · ${escHtml(c.fecha||"")}</small></div>`;
+}
+async function cargarCapasQGIS(map, control){
+  let man = null;
+  try{ const r = await fetch(QGIS_DIR + "capas.json?t=" + Date.now()); if(r.ok) man = await r.json(); }catch(e){}
+  if(!man || !Array.isArray(man.capas)) return;
+  if(!map.getPane("qgisRaster")){ map.createPane("qgisRaster").style.zIndex = 250; map.createPane("qgisVector").style.zIndex = 380; }
+  /* se agregan en el mismo orden que en QGIS (la primera de la lista va encima) */
+  for(const c of man.capas.slice().reverse()){
+    let capa = null;
+    if(c.tipo === "teselas"){
+      capa = L.tileLayer(QGIS_DIR + c.ruta + "/{z}/{x}/{y}." + (c.ext||"png"), {pane:"qgisRaster", minZoom: 3, maxZoom: 21, minNativeZoom: c.zmin||8, maxNativeZoom: c.zmax||17, bounds: c.bbox ? L.latLngBounds([c.bbox[1],c.bbox[0]],[c.bbox[3],c.bbox[2]]) : undefined, opacity: c.opacidad!=null?c.opacidad:1, attribution:"QGIS · AGRIGIS"});
+    } else if(c.tipo === "vector"){
+      capa = L.geoJSON(null, {pane:"qgisVector",
+        style: f=>estiloQGIS(c, f.properties),
+        pointToLayer: (f, ll)=>L.circleMarker(ll, Object.assign({radius: (c.estilo&&c.estilo.radio)||6}, estiloQGIS(c, f.properties))),
+        onEachFeature: (f, l)=>{ l.bindPopup(popupQGIS(c, f.properties)); if(c.etiqueta && f.properties && f.properties[c.etiqueta]!=null) l.bindTooltip(String(f.properties[c.etiqueta]), {permanent: !!c.etiquetaFija, direction:"center", className:"qgis-tt"}); }});
+      fetch(QGIS_DIR + c.ruta + "?t=" + (man.fecha||"")).then(r=>r.ok?r.json():null).then(g=>{ if(g) capa.addData(g); }).catch(()=>{});
+    }
+    if(!capa) continue;
+    const muestra = c.tipo==="vector" ? `<i style="display:inline-block;width:11px;height:11px;border:2px solid ${(c.estilo||{}).color||"#fc0"};background:${(c.estilo||{}).fillColor||"transparent"};margin-right:4px;vertical-align:-1px;"></i>` : "🗺 ";
+    control.addOverlay(capa, muestra + escHtml(c.nombre) + ' <small style="color:#889;">(QGIS)</small>');
+    if(c.visible !== false) capa.addTo(map);
+  }
+}
+/* Ventana de datos de un polígono dibujado en la app */
+function popupArea(a, i){
+  const pts = a.puntos||[]; let per = 0;
+  for(let k=0;k<pts.length;k++){ const p = pts[k], q = pts[(k+1)%pts.length]; per += distKm(p[0],p[1],q[0],q[1]); }
+  const fila = (t,v)=> v ? `<tr><td style="color:#667;padding-right:8px;">${t}</td><td><b>${escHtml(String(v))}</b></td></tr>` : "";
+  return `<div style="font-size:12.5px;min-width:190px;"><b style="font-size:14px;">${escHtml(a.nombre||"Área "+(i+1))}</b>
+    <table style="margin:6px 0;">${fila("Superficie", a.ha+" ha")}${fila("Perímetro", (per*1000).toLocaleString("es-PE",{maximumFractionDigits:0})+" m")}${fila("Vértices", pts.length)}${fila("Centro", a.lat&&a.lng ? (+a.lat).toFixed(5)+", "+(+a.lng).toFixed(5) : "")}${fila("Institución", a.institucion)}${fila("Proyecto / cultivo", a.proyecto)}${fila("Registrada", a.fecha)}${fila("Origen", a.origen)}</table>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;"><button onclick="aqMap.closePopup(); iniciarEdicionPoligono(${i})" style="padding:5px 10px;font-size:12px;min-height:0;">✏ Editar forma</button><button onclick="renombrarArea(${i})" style="padding:5px 10px;font-size:12px;min-height:0;">Renombrar</button></div></div>`;
+}
+function renombrarArea(i){
+  const l = getAreas(); if(!l[i]) return;
+  const n = prompt("Nuevo nombre del área:", l[i].nombre||""); if(n===null) return;
+  const p = prompt("Proyecto / cultivo:", l[i].proyecto||""); 
+  l[i].nombre = n.trim() || l[i].nombre; if(p!==null) l[i].proyecto = p.trim();
+  setAreasAQ(l); renderAqLists(); drawSavedAreas();
 }
 
 /* ================= Aliados por la Conservación (SERNANP) =================
@@ -2006,12 +2063,13 @@ async function renderAliados(main){
       <div id="alRes" style="font-size:12.5px;margin-top:6px;">${areas.length?`${areas.length} área(s) · ${areas.reduce((s,x)=>s+(+x.ha||0),0).toFixed(2)} ha en total`:"Aún no hay áreas cargadas."}</div></div>`;
     setTimeout(()=>{
       const m = L.map("alMapa").setView([-12.3,-73.8], 9);
-      const base = capaSentinel2("Natural Color with DRA", 0.1).addTo(m);
+      const base = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, attribution:"Esri"}).addTo(m);
       const anp = capaANP().addTo(m);
       const g = L.featureGroup().addTo(m);
       areas.forEach(x=>L.polygon(x.puntos, {color:"#ffeb3b", weight:2, fillOpacity:0.25}).bindPopup(`${escHtml(x.nombre)} · ${escHtml(x.ha)} ha`).addTo(g));
       if(areas.length) m.fitBounds(g.getBounds().pad(0.3));
-      L.control.layers({"Sentinel‑2": base, "Alta resolución (Esri)": L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom:19})}, {"Áreas naturales protegidas": anp, "Mi área de conservación": g}).addTo(m);
+      const ctl = L.control.layers({"Satélite Esri": base, "Sentinel‑2 reciente": capaSentinel2("Natural Color with DRA", 0.1)}, {"Áreas naturales protegidas": anp, "Mi área de conservación": g}).addTo(m);
+      cargarCapasQGIS(m, ctl);
     }, 50);
     document.getElementById("alGeo").onclick = ()=>document.getElementById("alGeoF").click();
     document.getElementById("alGeoF").onchange = e=>{
@@ -4433,14 +4491,16 @@ function initAqMap(){
   });
   const hibrido = L.layerGroup([satelite, etiquetasHibrido]);
   const s2hib = L.layerGroup([s2, L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {maxZoom:19})]);
-  ({s2:s2, ndvi:s2ndvi, esri:satelite, osm:mapaLimites}[ajAQ.base||"s2"] || s2).addTo(aqMap);
-  const capaDist = L.geoJSON(null, {style:{color:"#ffd54f", weight:2, fillOpacity:0.04, dashArray:"6 4"},
+  ({s2:s2, ndvi:s2ndvi, esri:satelite, osm:mapaLimites}[ajAQ.base||"esri"] || satelite).addTo(aqMap);
+  if(!aqMap.getPane("limites")) aqMap.createPane("limites").style.zIndex = 360;
+  const capaDist = L.geoJSON(null, {pane:"limites", style:{color:"#ffd54f", weight:2, fillOpacity:0.04, dashArray:"6 4"},
     onEachFeature:(f,l)=>{ const p=f.properties; l.bindPopup(`<b>${escHtml(p.nombre)}</b><br>${escHtml(p.provincia)} – ${escHtml(p.region)}<br>Capital: ${escHtml(p.capital||"—")}<br>Población ${escHtml(p.poblacion_anio||"")}: ${p.poblacion?p.poblacion.toLocaleString("es-PE"):"—"}<br>Superficie aprox.: ${p.superficie_km2.toLocaleString("es-PE")} km²${p.altitud_m?"<br>Altitud: "+p.altitud_m+" m":""}<br><small>OpenStreetMap · Wikidata</small>`);
       l.bindTooltip(p.nombre, {permanent:false, direction:"center", className:"dist-tt"}); }});
   cargarDistritosGeo().then(g=>{ if(g) capaDist.addData(g); });
   capaDist.addTo(aqMap);
-  const capaAnp = capaANP();
-  L.control.layers({"Sentinel‑2 reciente": s2, "Sentinel‑2 + nombres": s2hib, "Sentinel‑2 NDVI (salud de cultivos)": s2ndvi, "Alta resolución Esri (más antigua)": satelite, "Esri + nombres": hibrido, "Mapa (calles y límites)": mapaLimites}, {"Distritos del VRAEM": capaDist, "Áreas naturales protegidas (Otishi y reservas)": capaAnp}, {position:'topright'}).addTo(aqMap);
+  const capaAnp = capaANP("limites");
+  const ctlCapas = L.control.layers({"Satélite Esri (alta resolución)": satelite, "Esri + nombres": hibrido, "Sentinel‑2 reciente (10 m)": s2, "Sentinel‑2 + nombres": s2hib, "Sentinel‑2 NDVI (salud de cultivos)": s2ndvi, "Mapa (calles y límites)": mapaLimites}, {"Distritos del VRAEM": capaDist, "Áreas naturales protegidas (Otishi y reservas)": capaAnp}, {position:'topright'}).addTo(aqMap);
+  cargarCapasQGIS(aqMap, ctlCapas);
   /* Fecha de la imagen Sentinel-2 que se está viendo */
   const fechaCtl = L.control({position:"bottomleft"});
   fechaCtl.onAdd = ()=>{ const d = L.DomUtil.create("div","s2-fecha"); d.textContent = "🛰 Sentinel‑2 · buscando fecha…"; return d; };
@@ -4448,6 +4508,7 @@ function initAqMap(){
   let tFecha = null;
   const actualizarFecha = ()=>{ clearTimeout(tFecha); tFecha = setTimeout(async ()=>{ const c = aqMap.getCenter(), r = await fechaSentinel2(c.lat, c.lng, nube); const el = document.querySelector(".s2-fecha"); if(el) el.textContent = r ? `🛰 Sentinel‑2 · imagen del ${r.fecha.split("-").reverse().join("/")} (${r.nube}% nubes)` : "🛰 Sentinel‑2 · sin imagen limpia aquí"; }, 700); };
   aqMap.on("moveend", actualizarFecha); actualizarFecha();
+  if(!/^(s2|ndvi)$/.test(ajAQ.base||"esri")) setTimeout(()=>{ const el = document.querySelector(".s2-fecha"); if(el) el.style.display = "none"; }, 0);
   aqMap.on("baselayerchange", e=>{ const el = document.querySelector(".s2-fecha"); if(el) el.style.display = /Sentinel/.test(e.name) ? "" : "none"; });
 
   aqMarkersLayer = L.layerGroup().addTo(aqMap);
@@ -4713,8 +4774,11 @@ function drawSavedAreas(){
   if(!aqMap) return;
   if(!aqAreasLayer){ aqAreasLayer = L.layerGroup().addTo(aqMap); }
   aqAreasLayer.clearLayers();
-  getAreas().forEach(a=>{
-    L.polygon(a.puntos, {color:"#3a7247"}).addTo(aqAreasLayer).bindPopup(`${a.nombre} — ${a.ha} ha`);
+  getAreas().forEach((a,i)=>{
+    if(!a.puntos || a.puntos.length<3) return;
+    L.polygon(a.puntos, {color:"#ffeb3b", weight:2.5, fillColor:"#3a7247", fillOpacity:0.25})
+      .addTo(aqAreasLayer).bindPopup(popupArea(a, i), {maxWidth:280})
+      .bindTooltip(`${a.nombre||"Área"} · ${a.ha} ha`, {direction:"center", className:"qgis-tt"});
   });
 }
 function drawSavedWaypoints(){

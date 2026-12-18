@@ -2,3 +2,6 @@
 .netlify
 BACKUPS/
 herramientas/
+
+# Datos personales traídos de la app con QGIS (no publicar)
+qgis_agrigis/desde_app/
