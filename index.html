@@ -257,6 +257,7 @@ main:has(.adm-wrap){padding:0; max-width:none;}
 .c-inst{background:#e6ecfa; color:#33489a;}
 .c-tienda{background:#fde8e4; color:#b5452f;}
 .c-bib{background:#e4f4ef; color:#1f7a62;}
+.c-aliados{background:#e3f2e1; color:#2b6b2f;}
 .dm-row.active .dm-ic{box-shadow:0 0 0 2px #fff, 0 0 0 3.5px currentColor;}
 .dm-chev{color:#9aa49d; display:inline-flex; transition:transform .2s;}
 .dm-row.open .dm-chev{transform:rotate(90deg); color:#2f7447;}
@@ -333,6 +334,19 @@ header{position:sticky; justify-content:space-between;}
 .ins-links a.lk-wa{background:#25d366; color:#fff; border-color:#25d366;}
 .ins-top{align-items:center;}
 .pub-vence{font-size:11px; font-weight:700; color:#1f7a62; margin-bottom:4px;}
+.aj-btn{margin-left:auto; border-radius:20px; padding:6px 12px; font-size:12.5px; white-space:nowrap; min-height:0;}
+.aj-colores{display:flex; gap:8px; flex-wrap:wrap;} .aj-col{width:34px; height:34px; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 1px #ccd; padding:0; min-height:0;}
+.aj-col.on{box-shadow:0 0 0 3px #1d2b22;} .aj-col-x{background:#f1f3f1; font-size:15px;}
+.aj-mods{display:flex; flex-direction:column; gap:6px; font-size:13px;} .aj-mods label{display:flex; align-items:center; gap:8px;} .aj-mods input[type=checkbox]{width:18px; height:18px; flex:none; margin:0;}
+.aj-al{justify-content:space-between;} .aj-al input{width:80px;}
+.s2-fecha{background:rgba(0,0,0,.65); color:#fff; font-size:11.5px; padding:4px 8px; border-radius:8px;}
+.al-prog small{display:block; font-size:11.5px; color:var(--gray-500); margin-top:6px;}
+.al-req.ok{border-left:4px solid #2e7d32;} .al-top{display:flex; justify-content:space-between; gap:8px; align-items:center;} .al-top select{width:auto;}
+.al-req small{display:block; font-size:12px; color:var(--gray-700); margin:4px 0;}
+.al-fila{display:flex; gap:6px; margin:6px 0;} .al-fila input[type=date]{width:150px;} .al-fila input[type=text]{flex:1; min-width:0;}
+.al-act p{font-size:12.5px; margin:4px 0;} .al-act img{width:100%; max-height:260px; object-fit:cover; border-radius:10px;}
+.al-mapa{height:340px; border-radius:12px; margin-top:10px; overflow:hidden;}
+.al-alerta{color:#b3382c; font-weight:700; font-size:13px;}
 .preg-card{border:1px solid #cfe7dd; background:linear-gradient(180deg,#f3fbf7,#fff);}
 .preg-fila{display:flex; gap:8px;} .preg-fila input{flex:1; min-width:0;}
 .preg-resp{margin-top:10px; padding:10px 12px; border-radius:10px; background:#fff; border:1px solid var(--gray-200,#e3e6e3); font-size:13.5px;}
@@ -516,6 +530,7 @@ body.publico #voiceBtn, body.publico .voice-btn, body.publico #voiceHelpBtn{disp
     <nav id="navList" class="dm-sub" hidden></nav>
     <button class="dm-row dm-dest" id="btnMenuInst" data-dest="instituciones"><span class="dm-ic c-inst"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M4 10h16"/><path d="M12 3l9 5H3z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg></span><span class="dm-tx">Instituciones</span><span class="dm-chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
     <button class="dm-row dm-dest" id="btnMenuTiendas" data-dest="tiendas"><span class="dm-ic c-tienda"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v9h14v-9"/><path d="M10 21v-5h4v5"/></svg></span><span class="dm-tx">Tiendas agro</span><span class="dm-chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
+    <button class="dm-row dm-dest" id="btnMenuAliados" data-dest="aliados"><span class="dm-ic c-aliados"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 13c0-3 2-5 6-5 0 4-2 6-5 6"/><path d="M9 16c.5-1.5 1.5-2.5 3-3"/></svg></span><span class="dm-tx">Aliados por la Conservación</span><span class="dm-chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
     <div id="adminMenu" style="display:none;">
       <button class="dm-row" data-grupo="admin"><span class="dm-ic c-admin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="dm-tx">Administración</span><span class="tag-admin">Dueño</span><span class="dm-chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
       <nav class="dm-sub admin-nav" data-sub="admin" hidden>
@@ -870,7 +885,7 @@ let currentArea = "campo";
 let currentModuleId = "inicio";
 let currentUserName = "";
 
-const VERSION_APP = "v26 · 18-12-2026";
+const VERSION_APP = "v27 · 18-12-2026";
 /* ================= Supabase: conexión y sincronización ================= */
 const SUPABASE_URL = "https://ldsencyeydodpgtmddji.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_OQd40jQcb-4OIryN8IaKHQ_k9GCdejW";
@@ -1233,11 +1248,12 @@ function renderAreaBar(){
   const abiertoArea = window.menuAbierto==="area";
   const nav = document.getElementById("navList");
   if(nav && bar.contains(nav)) bar.after(nav);   // sacarlo antes de redibujar para no perderlo
-  bar.innerHTML = AREA_ORDER.map(a=>`<button class="dm-row area-btn ${a===currentArea && currentModuleId!=="portada" && currentModuleId.indexOf("admin:")!==0 && !["instituciones","tiendas","biblioteca"].includes(currentModuleId) ?"active":""} ${a===currentArea && abiertoArea?"open":""}" data-a="${a}"><span class="dm-ic c-${a}">${AREAS[a].icon||""}</span><span class="dm-tx">${NOMBRE_AREA[a]||AREAS[a].label}</span><span class="dm-chev">${CHEV}</span></button>`).join("");
+  bar.innerHTML = AREA_ORDER.map(a=>`<button class="dm-row area-btn ${a===currentArea && currentModuleId!=="portada" && String(currentModuleId||"").indexOf("admin:")!==0 && !["instituciones","tiendas","biblioteca","aliados"].includes(currentModuleId) && !(currentModuleId==="ajustes_icono" && !AREAS[window.__ajK]) ?"active":""} ${a===currentArea && abiertoArea?"open":""}" data-a="${a}"><span class="dm-ic c-${a}">${AREAS[a].icon||""}</span><span class="dm-tx">${escHtml(uiNombre(a))}</span><span class="dm-chev">${CHEV}</span></button>`).join("");
   // Las secciones del área se despliegan justo debajo de su ícono
   const activo = bar.querySelector(`[data-a="${currentArea}"]`);
   if(activo) activo.after(nav);
   nav.hidden = !abiertoArea;
+  aplicarUIMenu();
   bar.querySelectorAll("button[data-a]").forEach(btn=>{
     btn.onclick = ()=>{
       const a = btn.dataset.a;
@@ -1266,16 +1282,20 @@ function renderNav(){
   if(area.isMapTool){
     nav.innerHTML = `<button class="nav-item active" data-id="inicio"><span>Mapa y clima</span></button>
       <div class="group-label">Herramientas</div>
-      <button class="nav-item ${currentModuleId==="config"?"active":""}" data-id="config"><span>Configuración</span></button>`;
+      <button class="nav-item ${currentModuleId==="ajustes_icono"?"active":""}" data-id="ajustes_icono"><span>⚙ Ajustes de ${escHtml(uiNombre("agriquest"))}</span></button>
+      <button class="nav-item ${currentModuleId==="config"?"active":""}" data-id="config"><span>Configuración general</span></button>`;
     nav.querySelectorAll(".nav-item").forEach(btn=>{
-      btn.onclick = ()=>{ currentModuleId = btn.dataset.id; renderAll(); };
+      btn.onclick = ()=>{ if(btn.dataset.id==="ajustes_icono") window.__ajK = currentArea; currentModuleId = btn.dataset.id; renderAll(); };
     });
     return;
   }
   let html = `<button class="nav-item ${currentModuleId==="inicio"?"active":""}" data-id="inicio"><span>Inicio</span></button>`;
   area.groups.forEach(g=>{
     html += `<div class="group-label">${g}</div>`;
-    area.modules.filter(m=>m.group===g).forEach(m=>{
+    const ocultos = new Set(uiArea(currentArea).ocultos||[]);
+    const visibles = area.modules.filter(m=>m.group===g && !ocultos.has(m.id));
+    if(!visibles.length){ html = html.slice(0, html.lastIndexOf(`<div class="group-label">`)); return; }
+    visibles.forEach(m=>{
       const count = getRecords(m.id).length;
       html += `<button class="nav-item ${m.id===currentModuleId?"active":""}" data-id="${m.id}">
         <span>${m.name}</span><span class="badge">${count}</span></button>`;
@@ -1292,13 +1312,14 @@ function renderNav(){
   tools.push(["historial_reg","Historial de registros"]);
   if(currentArea==="agritec") tools.push(["fotos_agritec","Mis fotos"]);
   if(area.hasHistorial) tools.push(["historial_campo","Historial de campo (por años)"]);
-  tools.push(["config","Configuración"]);
+  tools.push(["ajustes_icono","⚙ Ajustes de " + uiNombre(currentArea)]);
+  tools.push(["config","Configuración general"]);
   tools.forEach(([id,label])=>{
     html += `<button class="nav-item ${id===currentModuleId?"active":""}" data-id="${id}"><span>${label}</span></button>`;
   });
   nav.innerHTML = html;
   nav.querySelectorAll(".nav-item").forEach(btn=>{
-    btn.onclick = ()=>{ currentModuleId = btn.dataset.id; renderAll(); };
+    btn.onclick = ()=>{ if(btn.dataset.id==="ajustes_icono") window.__ajK = currentArea; currentModuleId = btn.dataset.id; renderAll(); };
   });
 }
 
@@ -1314,6 +1335,8 @@ function renderAll(){
   if(currentModuleId==="instituciones"){ renderInstituciones(main); sincronizarMenu(); return; }
   if(currentModuleId==="tiendas"){ renderTiendas(main); sincronizarMenu(); return; }
   if(currentModuleId==="biblioteca"){ currentArea = "campo"; renderBiblioteca(main); return; }
+  if(currentModuleId==="aliados"){ renderAliados(main); sincronizarMenu(); return; }
+  if(currentModuleId==="ajustes_icono"){ renderAjustesIcono(main); sincronizarMenu(); return; }
   if(currentArea==="agriquest" && currentModuleId!=="config"){ renderAgriQuest(main); ponerBanner(main, "agriquest", false); return; }
   if(currentModuleId==="inicio") renderInicio(main);
   else if(currentModuleId==="agromapa") renderAgromapa(main);
@@ -1628,7 +1651,7 @@ async function renderInstituciones(main){
   const tab = window.__insTab || "directorio";
   const admin = !!window.esAdmin;
   main.innerHTML = `
-    <div class="module-head"><div><h2>Instituciones del VRAEM</h2><p>Qué hace cada una, sus anuncios y los proyectos de tu distrito.</p></div></div>
+    <div class="module-head"><div><h2>${escHtml(uiNombre("instituciones"))}</h2><p>Qué hace cada una, sus anuncios y los proyectos de tu distrito.</p></div>${botonAjustesIcono("instituciones")}</div>
     <div class="ins-tabs" role="tablist">
       <button data-tab="novedades" class="${tab==="novedades"?"on":""}">Novedades</button>
       <button data-tab="directorio" class="${tab==="directorio"?"on":""}">Directorio</button>
@@ -1821,6 +1844,257 @@ function insMunicipios(body, pubs, admin, aviso){
   conectarOcultar(body, ()=>renderInstituciones(main));
 }
 
+/* ================= Ajustes propios de cada ícono =================
+   Cada sección (Finca, Acopio, Transformación, AgriTec, AgriQuest, Instituciones, Tiendas, Aliados)
+   tiene su nombre, foto, color, fichas visibles y opciones propias. */
+const UI_POR_DEFECTO = {campo:"Finca", primario:"Acopio", transformacion:"Transformación", agritec:"AgriTec", agriquest:"AgriQuest", instituciones:"Instituciones", tiendas:"Tiendas agro", aliados:"Aliados por la Conservación"};
+const UI_COLORES = ["#2e7d32","#1f7a62","#0277bd","#33489a","#6a1b9a","#b5452f","#c77700","#455a64"];
+function getUIAreas(){ try{ return JSON.parse(localStorage.getItem("agrigis_ui_areas")||"{}")||{}; }catch(e){ return {}; } }
+function uiArea(k){ return getUIAreas()[k] || {}; }
+function setUIArea(k, o){ const all = getUIAreas(); all[k] = Object.assign({}, all[k]||{}, o); localStorage.setItem("agrigis_ui_areas", JSON.stringify(all)); }
+function uiNombre(k){ return (uiArea(k).nombre||"").trim() || UI_POR_DEFECTO[k] || (AREAS[k] && AREAS[k].label) || k; }
+function hexRgb(h){ const n = parseInt(h.slice(1),16); return [(n>>16)&255,(n>>8)&255,n&255].join(","); }
+function aplicarUIMenu(){
+  document.querySelectorAll('#drawerApp [data-a], #drawerApp .dm-dest').forEach(b=>{
+    const k = b.dataset.a || b.dataset.dest, u = uiArea(k);
+    const tx = b.querySelector(".dm-tx"); if(tx) tx.textContent = uiNombre(k);
+    const ic = b.querySelector(".dm-ic");
+    if(ic){ if(u.color){ ic.style.background = `rgba(${hexRgb(u.color)},.14)`; ic.style.color = u.color; } else { ic.style.background = ""; ic.style.color = ""; } }
+  });
+}
+function irAjustesIcono(k){ window.__ajK = k; currentModuleId = "ajustes_icono"; if(AREAS[k]) currentArea = k; renderAll(); }
+function botonAjustesIcono(k){ return `<button class="aj-btn" onclick="irAjustesIcono('${k}')" title="Ajustes de ${escHtml(uiNombre(k))}">⚙ Ajustes</button>`; }
+function renderAjustesIcono(main){
+  const k = window.__ajK || currentArea, u = uiArea(k), area = AREAS[k];
+  const mods = area && area.modules ? area.modules : [];
+  const ocultos = new Set(u.ocultos||[]), alertas = Object.assign({}, (area&&area.alertDays)||{}, u.alertas||{});
+  let extra = "";
+  if(k==="agriquest") extra = `<div class="card"><b>Mapa</b>
+      <div class="field"><label>Mapa de fondo al abrir</label><select id="ajBase"><option value="s2">Sentinel‑2 (más reciente sin nubes)</option><option value="ndvi">Sentinel‑2 NDVI (salud de la vegetación)</option><option value="esri">Alta resolución (Esri, imagen más antigua)</option><option value="osm">Mapa de calles</option></select></div>
+      <div class="field"><label>Nubes máximas aceptadas en la imagen Sentinel‑2</label><select id="ajNube"><option value="0.05">5 % (más limpia, puede ser más antigua)</option><option value="0.1">10 %</option><option value="0.2">20 % (más reciente, puede tener nubes)</option><option value="0.3">30 %</option></select></div></div>`;
+  if(k==="instituciones" || k==="tiendas") extra = `<div class="card"><b>Distrito por defecto</b><div class="field">${selectDistritos("ajDist", miDistrito(), false)}</div></div>`;
+  if(k==="aliados") extra = `<div class="card"><b>Área natural protegida</b><div class="field"><label>ANP con la que trabajas</label><select id="ajAnp">${["Parque Nacional Otishi","Reserva Comunal Asháninka","Reserva Comunal Machiguenga","Santuario Nacional Megantoni","Otra"].map(x=>`<option ${x===(getAliado().anp||"Parque Nacional Otishi")?"selected":""}>${x}</option>`).join("")}</select></div></div>`;
+  main.innerHTML = `
+    <div class="module-head"><div><h2>Ajustes de ${escHtml(uiNombre(k))}</h2><p>Personaliza este ícono: nombre, foto, color y lo que muestra.</p></div></div>
+    <div class="card"><b>Nombre y apariencia</b>
+      <div class="field"><label>Nombre del ícono</label><input id="ajNom" maxlength="30" value="${escHtml(u.nombre||"")}" placeholder="${escHtml(UI_POR_DEFECTO[k]||"")}"></div>
+      <div class="field"><label>Color</label><div class="aj-colores">${UI_COLORES.map(c=>`<button class="aj-col ${u.color===c?"on":""}" data-c="${c}" style="background:${c}" aria-label="Color ${c}"></button>`).join("")}<button class="aj-col aj-col-x ${!u.color?"on":""}" data-c="" title="Color original">↺</button></div></div>
+      <div class="field"><label>Foto de la franja superior</label><div class="ins-links"><button id="ajFoto">📷 Cambiar foto</button><button id="ajFotoX">Quitar foto</button></div></div>
+    </div>
+    ${mods.length ? `<div class="card"><b>Fichas que se muestran</b><p style="font-size:12px;color:var(--gray-500);">Oculta las que no usas; sus datos no se borran.</p>
+      <div class="aj-mods">${mods.map(m=>`<label><input type="checkbox" class="aj-mod" value="${m.id}" ${ocultos.has(m.id)?"":"checked"}> ${escHtml(m.name)}</label>`).join("")}</div></div>
+    <div class="card"><b>Avisos de registro</b><p style="font-size:12px;color:var(--gray-500);">Cada cuántos días debe registrarse cada ficha (vacío = sin aviso).</p>
+      <div class="aj-mods">${mods.map(m=>`<label class="aj-al"><span>${escHtml(m.name)}</span><input type="number" min="0" class="aj-alerta" data-m="${m.id}" value="${alertas[m.id]||""}" placeholder="días"></label>`).join("")}</div></div>` : ""}
+    ${extra}
+    <button class="primary" id="ajGuardar">Guardar ajustes</button> <button id="ajReset">Volver a lo original</button> <span id="ajMsg" style="font-size:12px;"></span>`;
+  ponerBanner(main, BANNER_INFO[k] ? k : (AREAS[k]?k:"campo"), true);
+  let color = u.color||"";
+  main.querySelectorAll(".aj-col").forEach(b=>b.onclick=()=>{ color = b.dataset.c; main.querySelectorAll(".aj-col").forEach(x=>x.classList.toggle("on", x===b)); });
+  const banner = main.querySelector(".ar-banner");
+  document.getElementById("ajFoto").onclick = ()=>elegirFotoBanner(k, main, true);
+  document.getElementById("ajFotoX").onclick = ()=>{ const b = getBanners(); delete b[k]; localStorage.setItem("agrigis_banners", JSON.stringify(b)); ponerBanner(main, k, true); };
+  if(k==="agriquest"){ document.getElementById("ajBase").value = u.base||"s2"; document.getElementById("ajNube").value = String(u.nube||0.1); }
+  document.getElementById("ajGuardar").onclick = ()=>{
+    const o = {nombre: document.getElementById("ajNom").value.trim(), color};
+    if(mods.length){
+      o.ocultos = [...main.querySelectorAll(".aj-mod")].filter(c=>!c.checked).map(c=>c.value);
+      o.alertas = {}; main.querySelectorAll(".aj-alerta").forEach(i=>{ if(i.value!=="") o.alertas[i.dataset.m] = +i.value; });
+    }
+    if(k==="agriquest"){ o.base = document.getElementById("ajBase").value; o.nube = +document.getElementById("ajNube").value; }
+    if(k==="instituciones" || k==="tiendas") localStorage.setItem(pKey("distrito"), document.getElementById("ajDist").value);
+    if(k==="aliados"){ setAliado(Object.assign(getAliado(), {anp: document.getElementById("ajAnp").value})); }
+    setUIArea(k, o); aplicarUIMenu(); renderAreaBar(); renderNav();
+    document.getElementById("ajMsg").textContent = "✓ Ajustes guardados.";
+  };
+  document.getElementById("ajReset").onclick = ()=>{
+    if(!confirm(`¿Volver ${uiNombre(k)} a su nombre, color y fichas originales?`)) return;
+    const all = getUIAreas(); delete all[k]; localStorage.setItem("agrigis_ui_areas", JSON.stringify(all)); aplicarUIMenu(); renderAll();
+  };
+}
+
+/* ================= Sentinel‑2 (imagen satelital actualizada) =================
+   Servicio público Sentinel‑2 (Esri / AWS), se actualiza a diario. Se muestra la imagen MÁS RECIENTE
+   con pocas nubes en cada zona. Tus polígonos y puntos van encima y no cambian. */
+const S2_URL = "https://sentinel.arcgis.com/arcgis/rest/services/Sentinel2/ImageServer";
+function capaSentinel2(render, nube){
+  const mosaico = encodeURIComponent(JSON.stringify({mosaicMethod:"esriMosaicAttribute", sortField:"acquisitiondate", sortValue:"2099/12/31", ascending:true, where:`cloudcover <= ${nube}`}));
+  const regla = encodeURIComponent(JSON.stringify({rasterFunction: render}));
+  const Capa = L.TileLayer.extend({ getTileUrl(c){
+    const t = 2*20037508.342789244/Math.pow(2,c.z), x0 = -20037508.342789244 + c.x*t, y1 = 20037508.342789244 - c.y*t;
+    return `${S2_URL}/exportImage?bbox=${x0},${y1-t},${x0+t},${y1}&bboxSR=3857&imageSR=3857&size=256,256&format=jpgpng&renderingRule=${regla}&mosaicRule=${mosaico}&f=image`;
+  }});
+  return new Capa("", {maxZoom:19, maxNativeZoom:17, tileSize:256, attribution:"Sentinel‑2 (Copernicus/ESA) vía Esri"});
+}
+async function fechaSentinel2(lat, lng, nube){
+  try{
+    const x = lng*20037508.34/180, y = Math.log(Math.tan((90+lat)*Math.PI/360))/(Math.PI/180)*20037508.34/180;
+    const q = await fetch(`${S2_URL}/query?geometry=${x},${y}&geometryType=esriGeometryPoint&inSR=3857&spatialRel=esriSpatialRelIntersects&where=${encodeURIComponent("cloudcover<="+nube)}&outFields=acquisitiondate,cloudcover&orderByFields=${encodeURIComponent("acquisitiondate DESC")}&resultRecordCount=1&returnGeometry=false&f=json`).then(r=>r.json());
+    const f = (q.features||[])[0]; if(!f) return null;
+    return {fecha: new Date(f.attributes.acquisitiondate).toISOString().slice(0,10), nube: Math.round(f.attributes.cloudcover*100)};
+  }catch(e){ return null; }
+}
+const ANP_URL = SUPABASE_URL + "/storage/v1/object/public/fotos/capas/anp_vraem.geojson";
+function capaANP(){
+  const g = L.geoJSON(null, {style:{color:"#7cffb2", weight:2.5, fillColor:"#2e7d32", fillOpacity:0.08},
+    onEachFeature:(f,l)=>{ l.bindPopup(`<b>${escHtml(f.properties.nombre)}</b><br>${escHtml(f.properties.tipo)} · gestión ${escHtml(f.properties.gestion)}<br><small>Límite referencial (OpenStreetMap). El oficial lo entrega SERNANP.</small>`); l.bindTooltip(f.properties.nombre, {className:"dist-tt"}); }});
+  fetch(ANP_URL).then(r=>r.ok?r.json():null).then(j=>{ if(j) g.addData(j); }).catch(()=>{});
+  return g;
+}
+
+/* ================= Aliados por la Conservación (SERNANP) =================
+   Registro para preparar y mantener el licenciamiento de la marca "Sernanp Aliado por la Conservación"
+   (Instructivo SERNANP, 2021). */
+function getAliado(){ try{ return JSON.parse(localStorage.getItem(pKey("aliado"))||"{}")||{}; }catch(e){ return {}; } }
+function setAliado(o){ localStorage.setItem(pKey("aliado"), JSON.stringify(o)); }
+const AL_REQ = [
+  {id:"vinculo", t:"Vínculo vigente con SERNANP", d:"Acuerdo de conservación, convenio o título habilitante con la Jefatura del ANP (requisito indispensable)."},
+  {id:"solicitud", t:"Solicitud (Anexo II)", d:"Formato de solicitud del licenciamiento de la marca."},
+  {id:"dj", t:"Declaración jurada (Anexo III)", d:"Declaración jurada del solicitante."},
+  {id:"ruc", t:"Ficha RUC (contribuyente activo y habido)", d:"Persona natural con negocio o persona jurídica."},
+  {id:"poder", t:"Vigencia de poder del representante", d:"No mayor de 3 meses (persona jurídica)."},
+  {id:"sanitario", t:"Registro sanitario del producto", d:"Si aplica (DIGESA u otro, según el producto)."},
+  {id:"etiqueta", t:"Etiquetado conforme a la norma", d:"Incluye advertencias publicitarias y normas de rotulado vigentes."},
+  {id:"sanciones", t:"Sin sanciones graves recientes", d:"Sin sanciones graves o muy graves (OEFA, OSINFOR, SERFOR, SERNANP, INDECOPI) en el último año ni sentencias por delitos ambientales."},
+  {id:"producto", t:"Producto con valor agregado o servicio", d:"Ej.: cacao en grano seco seleccionado, pasta, chocolate."}
+];
+const AL_EST = {pendiente:"Pendiente", tramite:"En trámite", listo:"Listo"};
+async function renderAliados(main){
+  const a = getAliado(), req = a.req||{}, acts = a.actividades||[], tab = window.__alTab || "requisitos";
+  const listos = AL_REQ.filter(r=>(req[r.id]||{}).estado==="listo").length;
+  main.innerHTML = `
+    <div class="module-head"><div><h2>${escHtml(uiNombre("aliados"))}</h2><p>Registro para el sello “Sernanp Aliado por la Conservación” · ${escHtml(a.anp||"Parque Nacional Otishi")}</p></div>${botonAjustesIcono("aliados")}</div>
+    <div class="card al-prog"><div><b>${listos} de ${AL_REQ.length}</b> requisitos listos</div><div class="st-bar"><i style="width:${Math.round(listos/AL_REQ.length*100)}%"></i></div>
+      <small>Plazo de evaluación del SERNANP: hasta 15 días hábiles; observaciones: 5 días hábiles para subsanar. Licencia de hasta 5 años, gratuita los primeros 3 años; renovar 6 meses antes.</small></div>
+    <div class="ins-tabs">${[["requisitos","Requisitos"],["compromisos","Compromisos"],["area","Área de conservación"],["licencia","Licencia"]].map(([id,t])=>`<button data-t="${id}" class="${tab===id?"on":""}">${t}</button>`).join("")}</div>
+    <div id="alBody"></div>`;
+  ponerBanner(main, "aliados", false);
+  main.querySelectorAll(".ins-tabs button").forEach(b=>b.onclick=()=>{ window.__alTab = b.dataset.t; renderAliados(main); });
+  const body = document.getElementById("alBody");
+  if(tab==="requisitos"){
+    body.innerHTML = AL_REQ.map(r=>{ const x = req[r.id]||{}; return `<div class="card al-req ${x.estado==="listo"?"ok":""}">
+      <div class="al-top"><b>${escHtml(r.t)}</b><select data-r="${r.id}" class="al-est">${Object.entries(AL_EST).map(([v,t])=>`<option value="${v}" ${(x.estado||"pendiente")===v?"selected":""}>${t}</option>`).join("")}</select></div>
+      <small>${escHtml(r.d)}</small>
+      <div class="al-fila"><input type="date" class="al-fecha" data-r="${r.id}" value="${escHtml(x.fecha||"")}" title="Fecha"><input type="text" class="al-nota" data-r="${r.id}" value="${escHtml(x.nota||"")}" placeholder="N° de documento o nota"></div>
+      <div class="ins-links">${x.archivo?`<a href="${escHtml(x.archivo)}" target="_blank" rel="noopener">📄 Ver archivo</a>`:""}<button class="al-sub" data-r="${r.id}">Subir archivo</button></div></div>`; }).join("") +
+      `<p style="font-size:11px;color:var(--gray-500);">Fuente: SERNANP, “Instructivo para el licenciamiento del uso de la marca Sernanp Aliado por la Conservación” (2021). Confirma los formatos vigentes con la Jefatura del ANP o en aliadoporlaconservacion@sernanp.gob.pe.</p>`;
+    const guardar = ()=>{ const A = getAliado(); A.req = A.req||{}; body.querySelectorAll(".al-est").forEach(s=>{ const id=s.dataset.r; A.req[id] = Object.assign(A.req[id]||{}, {estado:s.value, fecha: body.querySelector(`.al-fecha[data-r="${id}"]`).value, nota: body.querySelector(`.al-nota[data-r="${id}"]`).value.trim()}); }); setAliado(A); };
+    body.querySelectorAll(".al-est").forEach(s=>s.onchange=()=>{ guardar(); renderAliados(main); });
+    body.querySelectorAll(".al-fecha, .al-nota").forEach(i=>i.onchange=guardar);
+    body.querySelectorAll(".al-sub").forEach(b=>b.onclick=()=>subirArchivoAliado(f=>{ const A = getAliado(); A.req = A.req||{}; A.req[b.dataset.r] = Object.assign(A.req[b.dataset.r]||{}, {archivo:f}); setAliado(A); renderAliados(main); }));
+  }
+  if(tab==="compromisos"){
+    body.innerHTML = `<div class="card"><b>Compromisos de conservación</b><p style="font-size:12px;color:var(--gray-500);">Los que firmaste en tu acuerdo con el ANP (uno por línea). SERNANP supervisa su cumplimiento y la cobertura de bosque.</p>
+      <textarea id="alComp" rows="5" placeholder="Ej.: No talar bosque primario&#10;Mantener cacao bajo sombra&#10;Participar en patrullajes&#10;Reforestar 1 ha al año">${escHtml(a.compromisos||"")}</textarea><button class="primary" id="alCompOk" style="margin-top:6px;">Guardar compromisos</button></div>
+      <div class="card"><b>Registrar actividad de conservación</b>
+        <div class="field-grid"><div class="field"><label>Fecha</label><input type="date" id="alAf" value="${todayISO()}"></div>
+        <div class="field"><label>Tipo</label><select id="alAt">${["Patrullaje / vigilancia","Reforestación","Manejo agroforestal","Capacitación","Reunión con SERNANP","Monitoreo de fauna/flora","Otro"].map(x=>`<option>${x}</option>`).join("")}</select></div></div>
+        <div class="field"><label>Qué se hizo</label><input id="alAd" placeholder="Ej.: plantamos 120 plantones de cedro en el sector 05"></div>
+        <button class="primary" id="alAok">Guardar actividad</button> <button id="alAfoto">📷 Con foto</button></div>
+      ${acts.length ? acts.slice().reverse().map((x,i)=>`<div class="card al-act"><b>${escHtml(x.tipo)}</b> · ${escHtml(x.fecha)}<p>${escHtml(x.detalle||"")}</p>${x.foto?`<img src="${escHtml(x.foto)}" alt="" loading="lazy">`:""}</div>`).join("") : `<div class="card" style="font-size:12.5px;color:var(--gray-500);">Aún no hay actividades registradas.</div>`}`;
+    document.getElementById("alCompOk").onclick = ()=>{ const A = getAliado(); A.compromisos = document.getElementById("alComp").value; setAliado(A); alert("Compromisos guardados."); };
+    const agregar = (foto)=>{ const A = getAliado(); A.actividades = A.actividades||[]; A.actividades.push({fecha:document.getElementById("alAf").value||todayISO(), tipo:document.getElementById("alAt").value, detalle:document.getElementById("alAd").value.trim(), foto:foto||null}); setAliado(A); renderAliados(main); };
+    document.getElementById("alAok").onclick = ()=>agregar(null);
+    document.getElementById("alAfoto").onclick = ()=>subirArchivoAliado(f=>agregar(f), "image/*");
+  }
+  if(tab==="area"){
+    const areas = a.areas||[];
+    body.innerHTML = `<div class="card"><b>Área de conservación</b><p style="font-size:12px;color:var(--gray-500);">Sube el plano (KML, KMZ convertido a KML, GPX o GeoJSON) o dibújala en AgriQuest. Se compara con el límite del ANP.</p>
+      <div class="ins-links"><button id="alGeo">Subir polígono (KML / GPX / GeoJSON)</button><button id="alPlano">Subir plano (PDF o imagen)</button><button id="alDeAQ">Usar mis áreas de AgriQuest</button></div>
+      <input type="file" id="alGeoF" accept=".kml,.gpx,.geojson,.json" hidden>
+      ${(a.planos||[]).map(p=>`<div style="font-size:12.5px;margin-top:6px;">📄 <a href="${escHtml(p.url)}" target="_blank" rel="noopener">${escHtml(p.nombre)}</a></div>`).join("")}
+      <div id="alMapa" class="al-mapa"></div>
+      <div id="alRes" style="font-size:12.5px;margin-top:6px;">${areas.length?`${areas.length} área(s) · ${areas.reduce((s,x)=>s+(+x.ha||0),0).toFixed(2)} ha en total`:"Aún no hay áreas cargadas."}</div></div>`;
+    setTimeout(()=>{
+      const m = L.map("alMapa").setView([-12.3,-73.8], 9);
+      const base = capaSentinel2("Natural Color with DRA", 0.1).addTo(m);
+      const anp = capaANP().addTo(m);
+      const g = L.featureGroup().addTo(m);
+      areas.forEach(x=>L.polygon(x.puntos, {color:"#ffeb3b", weight:2, fillOpacity:0.25}).bindPopup(`${escHtml(x.nombre)} · ${escHtml(x.ha)} ha`).addTo(g));
+      if(areas.length) m.fitBounds(g.getBounds().pad(0.3));
+      L.control.layers({"Sentinel‑2": base, "Alta resolución (Esri)": L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom:19})}, {"Áreas naturales protegidas": anp, "Mi área de conservación": g}).addTo(m);
+    }, 50);
+    document.getElementById("alGeo").onclick = ()=>document.getElementById("alGeoF").click();
+    document.getElementById("alGeoF").onchange = e=>{
+      const f = e.target.files[0]; if(!f) return;
+      leerPoligonos(f, (lista)=>{ if(!lista.length){ alert("No encontré polígonos en el archivo."); return; } const A = getAliado(); A.areas = (A.areas||[]).concat(lista); setAliado(A); renderAliados(main); });
+    };
+    document.getElementById("alPlano").onclick = ()=>subirArchivoAliado(url=>{ const A = getAliado(); A.planos = (A.planos||[]).concat([{nombre:"Plano " + todayISO(), url}]); setAliado(A); renderAliados(main); }, ".pdf,image/*");
+    document.getElementById("alDeAQ").onclick = ()=>{
+      const aq = getAreas().filter(x=>x.puntos && x.puntos.length>=3); if(!aq.length){ alert("No tienes áreas dibujadas en AgriQuest."); return; }
+      const nombres = aq.map((x,i)=>`${i+1}. ${x.nombre} (${x.ha} ha)`).join("\n");
+      const r = prompt("Escribe los números de las áreas de conservación separados por coma:\n" + nombres); if(!r) return;
+      const sel = r.split(",").map(s=>aq[+s.trim()-1]).filter(Boolean);
+      const A = getAliado(); A.areas = (A.areas||[]).concat(sel.map(x=>({nombre:x.nombre, ha:x.ha, puntos:x.puntos}))); setAliado(A); renderAliados(main);
+    };
+  }
+  if(tab==="licencia"){
+    const L0 = a.licencia||{};
+    let alerta = "";
+    if(L0.vence){ const d = Math.round((new Date(L0.vence) - new Date(todayISO()))/86400000); alerta = d<0 ? `<p class="al-alerta">La licencia venció hace ${-d} días.</p>` : d<=183 ? `<p class="al-alerta">Faltan ${d} días: ya debes pedir la renovación (6 meses antes).</p>` : `<p style="font-size:12.5px;color:#1f7a62;">Vigente: faltan ${d} días.</p>`; }
+    body.innerHTML = `<div class="card"><b>Datos de la licencia</b>
+      <div class="field-grid"><div class="field"><label>N° de certificado / contrato</label><input id="alLn" value="${escHtml(L0.numero||"")}"></div>
+      <div class="field"><label>Fecha de otorgamiento</label><input type="date" id="alLf" value="${escHtml(L0.fecha||"")}"></div>
+      <div class="field"><label>Vence</label><input type="date" id="alLv" value="${escHtml(L0.vence||"")}"></div>
+      <div class="field"><label>Producto o servicio licenciado</label><input id="alLp" value="${escHtml(L0.producto||"")}" placeholder="Ej.: cacao fino de aroma en grano"></div></div>
+      ${alerta}
+      <button class="primary" id="alLok">Guardar</button>
+      <p style="font-size:11.5px;color:var(--gray-500);margin-top:8px;">Antes de vender con la marca, el diseño del empaque debe tener la conformidad del SERNANP (aliadoporlaconservacion@sernanp.gob.pe). Cada año el SERNANP supervisa una muestra del 10 % de licencias.</p></div>`;
+    document.getElementById("alLok").onclick = ()=>{ const A = getAliado(); A.licencia = {numero:document.getElementById("alLn").value.trim(), fecha:document.getElementById("alLf").value, vence:document.getElementById("alLv").value, producto:document.getElementById("alLp").value.trim()}; setAliado(A); renderAliados(main); };
+  }
+}
+function subirArchivoAliado(cb, accept){
+  const inp = document.createElement("input"); inp.type = "file"; inp.accept = accept || ".pdf,image/*";
+  inp.onchange = async ()=>{
+    const f = inp.files[0]; if(!f) return;
+    if(!sbUser){ alert("Inicia sesión para subir archivos."); return; }
+    if(f.size > 20*1048576){ alert("El archivo pesa más de 20 MB."); return; }
+    try{
+      const esImg = /^image\//.test(f.type), blob = esImg ? await reducirImagen(f, 1800, 0.84) : f;
+      const ext = esImg ? "jpg" : ((f.name.split(".").pop()||"pdf").toLowerCase());
+      const path = `${slug(getCurrentPredio()||"sin-predio")}/aliados/${Date.now()}.${ext}`;
+      const { error } = await sb.storage.from("fotos").upload(path, blob, {contentType: esImg ? "image/jpeg" : (f.type||"application/pdf")});
+      if(error) throw error;
+      cb(sb.storage.from("fotos").getPublicUrl(path).data.publicUrl);
+    }catch(e){ alert("No se pudo subir: " + ((e&&e.message)||"revisa tu internet")); }
+  };
+  inp.click();
+}
+/* Lee polígonos de KML, GPX o GeoJSON (coordenadas WGS84) */
+function leerPoligonos(file, cb){
+  const rd = new FileReader();
+  rd.onload = ()=>{
+    const txt = String(rd.result||""), out = [];
+    const add = (nombre, lnglat)=>{ const pts = lnglat.filter(c=>isFinite(c[0])&&isFinite(c[1])).map(c=>[+c[1],+c[0]]); if(pts.length>3 && pts[0][0]===pts[pts.length-1][0] && pts[0][1]===pts[pts.length-1][1]) pts.pop(); if(pts.length>=3) out.push({nombre: nombre||("Área "+(out.length+1)), ha: calcPolygonHa(pts).toFixed(2), puntos: pts}); };
+    try{
+      if(/^\s*[\[{]/.test(txt)){
+        const gj = JSON.parse(txt), fs = gj.type==="FeatureCollection" ? gj.features : [gj.type==="Feature"?gj:{properties:{},geometry:gj}];
+        fs.forEach(f=>{ const g = f.geometry, n = f.properties && (f.properties.nombre||f.properties.name||f.properties.Name); if(!g) return; if(g.type==="Polygon") add(n, g.coordinates[0]); if(g.type==="MultiPolygon") g.coordinates.forEach(p=>add(n, p[0])); });
+      } else {
+        const x = new DOMParser().parseFromString(txt, "application/xml");
+        [...x.getElementsByTagName("Placemark")].forEach(pm=>{ const nn = pm.getElementsByTagName("name")[0]; [...pm.getElementsByTagName("Polygon")].forEach(pg=>{ const c = pg.getElementsByTagName("coordinates")[0]; if(c) add(nn&&nn.textContent.trim(), c.textContent.trim().split(/\s+/).map(t=>t.split(",").map(Number))); }); });
+        [...x.getElementsByTagName("trk")].forEach(t=>{ const pts = [...t.getElementsByTagName("trkpt")].map(p=>[+p.getAttribute("lon"), +p.getAttribute("lat")]); const nn = t.getElementsByTagName("name")[0]; add(nn&&nn.textContent.trim(), pts); });
+      }
+    }catch(e){}
+    cb(out);
+  };
+  rd.readAsText(file);
+}
+
+/* ---- Tiendas: además de OpenStreetMap, se busca en Photon (motor de búsqueda de mapas, gratis) ---- */
+async function buscarTiendasPhoton(centro){
+  const bbox = "-75.2,-13.6,-72.8,-10.9", qs = ["agroveterinaria","veterinaria","ferretería","agro","vivero","insumos agrícolas","agropecuaria","semillas","fertilizantes"];
+  const res = [];
+  await Promise.all(qs.map(async q=>{
+    try{
+      const j = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&lat=${centro.lat}&lon=${centro.lng}&bbox=${bbox}&limit=25&lang=es`).then(r=>r.json());
+      (j.features||[]).forEach(f=>{ const p = f.properties||{}, [lng,lat] = f.geometry.coordinates;
+        if(!p.name || !/(shop|amenity|craft|office)/.test(p.osm_key||"")) return;
+        res.push({nombre:p.name, tipo:TD_TIPOS[p.osm_value] || (p.osm_value==="veterinary"?"Veterinaria":p.osm_value||""), tel:"", web:"", fb:"", dir:[p.street,p.housenumber,p.city||p.district||p.county].filter(Boolean).join(" "), lat, lng, km:distKm(centro.lat,centro.lng,lat,lng)}); });
+    }catch(e){}
+  }));
+  return res;
+}
+
 /* ================= Conocimiento de AGRIGIS =================
    La app "aprende" de lo que se le carga: mapas (texto extraído), documentos subidos
    (la IA los lee y guarda su contenido) y datos de distritos. Las preguntas se responden
@@ -1938,7 +2212,7 @@ const BIB_BASE = [
   {id:"deposito_aluvial", t:"Mapa de depósito aluvial (Qh-al)", c:"Cuaternario y depósitos", d:"Zonas de depósitos aluviales."},
   {id:"deposito_coluvial", t:"Mapa de depósito coluvial (Qh-co)", c:"Cuaternario y depósitos", d:"Zonas de depósitos coluviales."},
   {id:"deposito_fluvial", t:"Mapa de depósito fluvial (Q-fl)", c:"Cuaternario y depósitos", d:"Zonas de depósitos fluviales."}
-].map(x=>Object.assign(x, {url:`assets/biblioteca/${x.id}.jpg`, th:`assets/biblioteca/${x.id}.th.jpg`, fuente:"PROVRAEM – MIDAGRI, 2026", tipo:"jpg", base:true}));
+].map(x=>Object.assign(x, {url:`assets/biblioteca/${x.id}.jpg`, th:`assets/biblioteca/${x.id}.th.jpg`, pdf:`assets/biblioteca/pdf/${x.id}.pdf`, fuente:"PROVRAEM – MIDAGRI, 2026", tipo:"jpg", base:true}));
 async function bibNube(){
   const out = [];
   if(!sbUser) return out;
@@ -1991,7 +2265,7 @@ async function renderBiblioteca(main){
       <div class="card bib-card">
         <button class="bib-th" data-id="${escHtml(x.id)}" title="Ver mapa">${x.th ? `<img src="${escHtml(x.th)}" alt="" loading="lazy">` : `<span class="bib-ext">${escHtml((x.tipo||"").toUpperCase()||"DOC")}</span>`}</button>
         <div class="bib-info"><span class="bib-cat">${escHtml(x.c)}</span><b>${escHtml(x.t)}</b>${x.d?`<small>${escHtml(x.d)}</small>`:""}<small class="bib-src">${escHtml(x.fuente)}${x.peso?` · ${fmtBytes(x.peso)}`:""}</small>
-          <div class="ins-links"><button class="bib-ver" data-id="${escHtml(x.id)}">Ver</button><a href="${escHtml(x.url)}" download target="_blank" rel="noopener">Descargar</a>${admin && x.path ? `<button class="bib-del" data-path="${escHtml(x.path)}">Quitar</button>` : ""}</div></div>
+          <div class="ins-links"><button class="bib-ver" data-id="${escHtml(x.id)}">Ver</button>${x.pdf?`<a href="${escHtml(x.pdf)}" target="_blank" rel="noopener">PDF máxima calidad</a>`:""}<a href="${escHtml(x.url)}" download target="_blank" rel="noopener">Descargar imagen</a>${admin && x.path ? `<button class="bib-del" data-path="${escHtml(x.path)}">Quitar</button>` : ""}</div></div>
       </div>`).join("") : `<div class="card" style="font-size:12.5px;color:var(--gray-500);">No hay mapas con ese filtro.</div>`;
     box.querySelectorAll(".bib-ver, .bib-th").forEach(b=>b.onclick=()=>{ const x = todos.find(y=>y.id===b.dataset.id); if(x) verMapaBib(x); });
     box.querySelectorAll(".bib-del").forEach(b=>b.onclick=async ()=>{
@@ -2022,7 +2296,7 @@ async function renderBiblioteca(main){
 function verMapaBib(x){
   if(!/^(jpg|jpeg|png|webp)$/.test(x.tipo||"")){ window.open(x.url, "_blank", "noopener"); return; }
   document.getElementById("modalArea").innerHTML = `
-    <div class="bib-visor"><div class="bib-vbar"><b>${escHtml(x.t)}</b><span><a href="${escHtml(x.url)}" download target="_blank" rel="noopener">Descargar</a><button id="bibCerrar" aria-label="Cerrar">✕</button></span></div><div id="bibMapa"><p class="bib-carga">Cargando mapa…</p></div></div>`;
+    <div class="bib-visor"><div class="bib-vbar"><b>${escHtml(x.t)}</b><span>${x.pdf?`<a href="${escHtml(x.pdf)}" target="_blank" rel="noopener">PDF nítido</a>`:""}<a href="${escHtml(x.url)}" download target="_blank" rel="noopener">Descargar</a><button id="bibCerrar" aria-label="Cerrar">✕</button></span></div><div id="bibMapa"><p class="bib-carga">Cargando mapa…</p></div></div>`;
   document.getElementById("bibCerrar").onclick = closeModal;
   const img = new Image();
   img.onload = ()=>{
@@ -2045,22 +2319,23 @@ async function buscarTiendasOSM(box, admin, alGuardar){
     if(!navigator.geolocation) return res(TD_CENTRO_DEF);
     navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude, lng:p.coords.longitude, nombre:"tu ubicación"}), ()=>res(TD_CENTRO_DEF), {timeout:8000, maximumAge:600000});
   });
-  box.innerHTML = `<p style="font-size:12.5px;">Buscando tiendas en 40 km alrededor de ${escHtml(centro.nombre)}…</p>`;
-  const a = `(around:40000,${centro.lat},${centro.lng})`;
+  box.innerHTML = `<p style="font-size:12.5px;">Buscando tiendas en 80 km alrededor de ${escHtml(centro.nombre)}…</p>`;
+  const a = `(around:80000,${centro.lat},${centro.lng})`;
   const q = `[out:json][timeout:25];(nwr["shop"~"^(agrarian|farm|garden_centre|hardware|doityourself|pet|feed|trade|wholesale)$"]${a};nwr["amenity"="veterinary"]${a};nwr["shop"]["name"~"agro|veterin|semill|fertiliz|ferret",i]${a};);out center 80;`;
-  let data = null;
-  for(const srv of ["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter"]){
-    try{ const resp = await fetch(srv, {method:"POST", body:"data="+encodeURIComponent(q), headers:{"Content-Type":"application/x-www-form-urlencoded"}}); if(resp.ok){ data = await resp.json(); break; } }catch(e){}
+  let data = {elements:[]};
+  const photonP = buscarTiendasPhoton(centro);
+  for(const srv of ["https://overpass.kumi.systems/api/interpreter","https://overpass-api.de/api/interpreter","https://maps.mail.ru/osm/tools/overpass/api/interpreter"]){
+    try{ const resp = await fetch(srv, {method:"POST", body:"data="+encodeURIComponent(q), headers:{"Content-Type":"application/x-www-form-urlencoded"}}); if(resp.ok){ const t = await resp.text(); if(t.trim().startsWith("{")){ data = JSON.parse(t); break; } } }catch(e){}
   }
-  if(!data){ box.innerHTML = `<p style="font-size:12.5px;color:#b3382c;">No se pudo consultar ahora (sin internet o servicio ocupado). Usa “Ver en Google Maps”.</p>`; return; }
+  const extra = await photonP;
   const vistos = new Set();
   const lista = (data.elements||[]).map(e=>{
     const t = e.tags||{}, lat = e.lat || (e.center&&e.center.lat), lng = e.lon || (e.center&&e.center.lon);
     return {nombre: t.name || TD_TIPOS[t.shop] || (t.amenity==="veterinary"?"Veterinaria":"Tienda"), tipo: TD_TIPOS[t.shop] || (t.amenity==="veterinary"?"Veterinaria":(t.shop||"")),
       tel: t.phone || t["contact:phone"] || "", web: t.website || t["contact:website"] || "", fb: t["contact:facebook"] || "",
       dir: [t["addr:street"], t["addr:housenumber"], t["addr:city"]||t["addr:district"]].filter(Boolean).join(" "), lat, lng, km: (lat&&lng) ? distKm(centro.lat, centro.lng, lat, lng) : 999};
-  }).filter(x=>{ if(!x.lat) return false; const k = x.nombre+x.lat.toFixed(3); if(vistos.has(k)) return false; vistos.add(k); return true; }).sort((a,b)=>a.km-b.km);
-  if(!lista.length){ box.innerHTML = `<p style="font-size:12.5px;">No hay tiendas registradas en el mapa libre (OpenStreetMap) cerca de ${escHtml(centro.nombre)}. Es normal en zonas rurales: usa “Ver en Google Maps” y agrega las que encuentres.</p>`; return; }
+  }).concat(extra).filter(x=>{ if(!x.lat) return false; const k = normTxt(x.nombre)+x.lat.toFixed(3); if(vistos.has(k)) return false; vistos.add(k); return true; }).sort((a,b)=>a.km-b.km);
+  if(!lista.length){ box.innerHTML = `<p style="font-size:12.5px;">Los mapas libres (OpenStreetMap y Photon) aún no tienen tiendas agro registradas cerca de ${escHtml(centro.nombre)}. Es normal en el VRAEM: usa “Ver en Google Maps” y agrega a tu lista las que encuentres.</p>`; return; }
   box.innerHTML = `<p style="font-size:12px;color:var(--gray-500);margin:8px 0 4px;">${lista.length} encontradas cerca de ${escHtml(centro.nombre)} (fuente: OpenStreetMap)</p>` + lista.slice(0,40).map((x,i)=>`
     <div class="td-osm"><div><b>${escHtml(x.nombre)}</b><small>${escHtml(x.tipo)} · ${x.km<1?Math.round(x.km*1000)+" m":x.km.toFixed(1)+" km"}${x.dir?" · "+escHtml(x.dir):""}</small></div>
       <div class="ins-links"><a href="https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lng}" target="_blank" rel="noopener">Cómo llegar</a>${waLink(x.tel)?`<a class="lk-wa" href="${waLink(x.tel)}" target="_blank" rel="noopener">WhatsApp</a>`:""}${urlSegura(x.web)?`<a href="${escHtml(x.web)}" target="_blank" rel="noopener">Web</a>`:""}${admin?`<button class="td-add" data-i="${i}">+ A mi lista</button>`:""}</div></div>`).join("");
@@ -2074,7 +2349,7 @@ async function buscarTiendasOSM(box, admin, alGuardar){
 /* ================= Tiendas agro ================= */
 async function renderTiendas(main){
   const admin = !!window.esAdmin;
-  main.innerHTML = `<div class="module-head"><div><h2>Tiendas agro</h2><p>Insumos, herramientas y veterinarias del VRAEM.</p></div></div><div id="tdBody"><div class="card" style="font-size:12.5px;">Cargando…</div></div>`;
+  main.innerHTML = `<div class="module-head"><div><h2>${escHtml(uiNombre("tiendas"))}</h2><p>Insumos, herramientas y veterinarias del VRAEM.</p></div>${botonAjustesIcono("tiendas")}</div><div id="tdBody"><div class="card" style="font-size:12.5px;">Cargando…</div></div>`;
   ponerBanner(main, "tiendas", false);
   const pubs = await pubCargar();
   const body = document.getElementById("tdBody"); if(!body) return;
@@ -2324,17 +2599,18 @@ function renderInicio(main){
   const area = AREAS[currentArea];
   const total = area.modules.reduce((a,m)=>a+getRecords(m.id).length,0);
   let alerts = [];
-  area.modules.forEach(m=>{
+  const ocultosIni = new Set(uiArea(currentArea).ocultos||[]);
+  area.modules.filter(m=>!ocultosIni.has(m.id)).forEach(m=>{
     const recs = getRecords(m.id);
     const dates = recs.map(r=>r.fecha).filter(Boolean).sort();
     const last = dates[dates.length-1];
     const dias = daysSince(last);
-    const umbral = (area.alertDays||{})[m.id];
+    const umbral = Object.assign({}, area.alertDays||{}, uiArea(currentArea).alertas||{})[m.id];
     if(recs.length===0){ alerts.push({level:"danger", text:`${m.name}: aún no tiene ningún registro.`}); }
     else if(umbral && dias!==null && dias>umbral){ alerts.push({level:"warn", text:`${m.name}: sin registros hace ${dias} días (revisar cada ${umbral} días aprox.).`}); }
   });
   let html = "";
-  html += `<div class="module-head"><div><h2>Inicio — ${area.label}</h2><p>Resumen de esta área y alertas de registros pendientes.</p></div></div>`;
+  html += `<div class="module-head"><div><h2>Inicio — ${escHtml(uiNombre(currentArea))}</h2><p>Resumen de esta área y alertas de registros pendientes.</p></div></div>`;
   html += `<div class="stats-row">
     <div class="stat"><div class="n">${total}</div><div class="l">Registros totales en esta área</div></div>
     <div class="stat"><div class="n">${area.modules.length}</div><div class="l">Módulos / fichas</div></div>
@@ -2459,13 +2735,15 @@ function urlSegura(u){ return /^(https?:\/\/|assets\/)/i.test(u||"") ? u : ""; }
 /* ---- Fotos por sección (Finca, Acopio, Transformación, AgriTec, AgriQuest, Instituciones, Tiendas) ---- */
 const BANNER_INFO = {
   campo:{t:"Finca", c:"34,110,60"}, primario:{t:"Acopio", c:"150,95,40"}, transformacion:{t:"Transformación", c:"110,60,140"},
-  agritec:{t:"AgriTec", c:"40,90,160"}, agriquest:{t:"AgriQuest", c:"20,120,120"}, instituciones:{t:"Instituciones", c:"51,72,154"}, tiendas:{t:"Tiendas agro", c:"181,69,47"}, biblioteca:{t:"Suelos y territorio", c:"31,122,98"}
+  agritec:{t:"AgriTec", c:"40,90,160"}, agriquest:{t:"AgriQuest", c:"20,120,120"}, instituciones:{t:"Instituciones", c:"51,72,154"}, tiendas:{t:"Tiendas agro", c:"181,69,47"}, biblioteca:{t:"Suelos y territorio", c:"31,122,98"}, aliados:{t:"Aliados por la Conservación", c:"43,107,47"}
 };
 function getBanners(){ try{ return JSON.parse(localStorage.getItem("agrigis_banners")||"{}")||{}; }catch(e){ return {}; } }
 function ponerBanner(main, clave, delgado){
   if(!main || !BANNER_INFO[clave]) return;
   const old = main.querySelector(":scope > .ar-banner"); if(old) old.remove();
-  const info = BANNER_INFO[clave], b = getBanners()[clave], foto = (b && urlSegura(b.url)) || "assets/portada_cacao.jpg";
+  const info = Object.assign({}, BANNER_INFO[clave]), b = getBanners()[clave], foto = (b && urlSegura(b.url)) || "assets/portada_cacao.jpg";
+  if(UI_POR_DEFECTO[clave]) info.t = uiNombre(clave);
+  if(uiArea(clave).color) info.c = hexRgb(uiArea(clave).color);
   const el = document.createElement("div");
   el.className = "ar-banner" + (delgado ? " delgado" : "");
   el.innerHTML = `<img src="${escHtml(foto)}" alt="" loading="lazy" style="object-position:${b ? "50% 50%" : "50% 30%"}">
@@ -4145,6 +4423,8 @@ function initAqMap(){
   const satelite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
     attribution: 'Esri World Imagery', maxZoom: 19
   });
+  const ajAQ = uiArea("agriquest"), nube = ajAQ.nube || 0.1;
+  const s2 = capaSentinel2("Natural Color with DRA", nube), s2ndvi = capaSentinel2("NDVI Colormap", nube);
   const mapaLimites = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: 'OpenStreetMap — incluye límites distritales/provinciales/país', maxZoom: 19
   });
@@ -4152,13 +4432,23 @@ function initAqMap(){
     attribution: 'Esri Boundaries & Places', maxZoom: 19
   });
   const hibrido = L.layerGroup([satelite, etiquetasHibrido]);
-  satelite.addTo(aqMap);
+  const s2hib = L.layerGroup([s2, L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {maxZoom:19})]);
+  ({s2:s2, ndvi:s2ndvi, esri:satelite, osm:mapaLimites}[ajAQ.base||"s2"] || s2).addTo(aqMap);
   const capaDist = L.geoJSON(null, {style:{color:"#ffd54f", weight:2, fillOpacity:0.04, dashArray:"6 4"},
     onEachFeature:(f,l)=>{ const p=f.properties; l.bindPopup(`<b>${escHtml(p.nombre)}</b><br>${escHtml(p.provincia)} – ${escHtml(p.region)}<br>Capital: ${escHtml(p.capital||"—")}<br>Población ${escHtml(p.poblacion_anio||"")}: ${p.poblacion?p.poblacion.toLocaleString("es-PE"):"—"}<br>Superficie aprox.: ${p.superficie_km2.toLocaleString("es-PE")} km²${p.altitud_m?"<br>Altitud: "+p.altitud_m+" m":""}<br><small>OpenStreetMap · Wikidata</small>`);
       l.bindTooltip(p.nombre, {permanent:false, direction:"center", className:"dist-tt"}); }});
   cargarDistritosGeo().then(g=>{ if(g) capaDist.addData(g); });
   capaDist.addTo(aqMap);
-  L.control.layers({"Satélite": satelite, "Híbrido (satélite + nombres)": hibrido, "Mapa (calles y límites)": mapaLimites}, {"Distritos del VRAEM": capaDist}, {position:'topright'}).addTo(aqMap);
+  const capaAnp = capaANP();
+  L.control.layers({"Sentinel‑2 reciente": s2, "Sentinel‑2 + nombres": s2hib, "Sentinel‑2 NDVI (salud de cultivos)": s2ndvi, "Alta resolución Esri (más antigua)": satelite, "Esri + nombres": hibrido, "Mapa (calles y límites)": mapaLimites}, {"Distritos del VRAEM": capaDist, "Áreas naturales protegidas (Otishi y reservas)": capaAnp}, {position:'topright'}).addTo(aqMap);
+  /* Fecha de la imagen Sentinel-2 que se está viendo */
+  const fechaCtl = L.control({position:"bottomleft"});
+  fechaCtl.onAdd = ()=>{ const d = L.DomUtil.create("div","s2-fecha"); d.textContent = "🛰 Sentinel‑2 · buscando fecha…"; return d; };
+  fechaCtl.addTo(aqMap);
+  let tFecha = null;
+  const actualizarFecha = ()=>{ clearTimeout(tFecha); tFecha = setTimeout(async ()=>{ const c = aqMap.getCenter(), r = await fechaSentinel2(c.lat, c.lng, nube); const el = document.querySelector(".s2-fecha"); if(el) el.textContent = r ? `🛰 Sentinel‑2 · imagen del ${r.fecha.split("-").reverse().join("/")} (${r.nube}% nubes)` : "🛰 Sentinel‑2 · sin imagen limpia aquí"; }, 700); };
+  aqMap.on("moveend", actualizarFecha); actualizarFecha();
+  aqMap.on("baselayerchange", e=>{ const el = document.querySelector(".s2-fecha"); if(el) el.style.display = /Sentinel/.test(e.name) ? "" : "none"; });
 
   aqMarkersLayer = L.layerGroup().addTo(aqMap);
   drawSavedAreas();
@@ -4602,7 +4892,7 @@ function loadWeather(lat, lng){
     t.innerHTML = `<b>${escHtml(marcaNombre())}</b><br>${escHtml(hl.title || "Sincronizado")}`;
     document.body.appendChild(t); setTimeout(()=>t.remove(), 3500);
   });
-  aplicarMarca();
+  aplicarMarca(); aplicarUIMenu();
   // Elegir una opción final cierra el menú; tocar un ícono solo despliega/recoge
   d.addEventListener("click", e=>{
     if(e.target.closest(".dm-sub button") || e.target.closest(".nav-item") || e.target.closest("#btnPortada") || e.target.closest(".dm-dest") || e.target.closest(".dm-umenu button")){
