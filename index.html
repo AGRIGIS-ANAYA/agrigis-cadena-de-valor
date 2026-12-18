@@ -195,8 +195,8 @@ header{background:linear-gradient(90deg,#123020,#1d4a2c); padding:10px 16px; pad
 #syncStatus{font-size:11px; color:#cfe6d6; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); padding:4px 9px; border-radius:20px; white-space:nowrap;}
 #syncStatus:empty{display:none;}
 #syncStatus{display:none !important;}
-#hdrLogo{position:relative; width:40px; height:40px; padding:0; border:none; border-radius:12px; background:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 1px 6px rgba(0,0,0,.25); overflow:visible;}
-#hdrLogo img{width:34px; height:34px; object-fit:contain; border-radius:9px;}
+#hdrLogo{position:relative; min-width:40px; max-width:130px; width:auto; height:40px; padding:0 4px; border:none; border-radius:12px; background:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 1px 6px rgba(0,0,0,.25); overflow:visible;}
+#hdrLogo img{height:34px; width:auto; max-width:120px; object-fit:contain; border-radius:8px;}
 #hdrLogo .sync-dot{position:absolute; right:-3px; bottom:-3px; width:12px; height:12px; border-radius:50%; border:2px solid #1d4a2c; background:#9aa49d;}
 #hdrLogo .sync-dot.ok{background:#4cd964;} #hdrLogo .sync-dot.busy{background:#ffb300;} #hdrLogo .sync-dot.off{background:#e53935;}
 .hdr-toast{position:fixed; top:70px; right:12px; z-index:2000; background:#1d2b22; color:#fff; font-size:12.5px; padding:8px 12px; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,.3); max-width:80vw;}
@@ -256,6 +256,7 @@ main:has(.adm-wrap){padding:0; max-width:none;}
 .c-config{background:#eceeef; color:#4b5560;}
 .c-inst{background:#e6ecfa; color:#33489a;}
 .c-tienda{background:#fde8e4; color:#b5452f;}
+.c-bib{background:#e4f4ef; color:#1f7a62;}
 .dm-row.active .dm-ic{box-shadow:0 0 0 2px #fff, 0 0 0 3.5px currentColor;}
 .dm-chev{color:#9aa49d; display:inline-flex; transition:transform .2s;}
 .dm-row.open .dm-chev{transform:rotate(90deg); color:#2f7447;}
@@ -331,6 +332,35 @@ header{position:sticky; justify-content:space-between;}
 .ins-links a.lk-fb{background:#1877f2; color:#fff; border-color:#1877f2;}
 .ins-links a.lk-wa{background:#25d366; color:#fff; border-color:#25d366;}
 .ins-top{align-items:center;}
+.pub-vence{font-size:11px; font-weight:700; color:#1f7a62; margin-bottom:4px;}
+.preg-card{border:1px solid #cfe7dd; background:linear-gradient(180deg,#f3fbf7,#fff);}
+.preg-fila{display:flex; gap:8px;} .preg-fila input{flex:1; min-width:0;}
+.preg-resp{margin-top:10px; padding:10px 12px; border-radius:10px; background:#fff; border:1px solid var(--gray-200,#e3e6e3); font-size:13.5px;}
+.preg-resp p{margin:0 0 6px;} .preg-resp small{font-size:11px; color:var(--gray-500);}
+.dist-datos{display:grid; grid-template-columns:repeat(2,1fr); gap:6px; margin:10px 0 4px;}
+.dist-datos div{background:var(--gray-50,#f6f7f6); border-radius:10px; padding:7px 10px; display:flex; flex-direction:column;}
+.dist-datos span{font-size:11px; color:var(--gray-500);} .dist-datos b{font-size:13.5px;}
+.dist-tt{background:rgba(0,0,0,.6); color:#fff; border:none; font-weight:700;}
+.bib-filtros input{width:100%;}
+.bib-cats{display:flex; gap:6px; overflow-x:auto; margin-top:8px; padding-bottom:2px;}
+.bib-cats button{white-space:nowrap; border-radius:16px; padding:6px 11px; font-size:12.5px; min-height:0;}
+.bib-cats button.on{background:#1f7a62; color:#fff; border-color:transparent;}
+.bib-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:10px;}
+.bib-card{display:flex; gap:12px; align-items:flex-start; margin:0;}
+.bib-th{width:96px; height:126px; flex:none; padding:0; border-radius:10px; overflow:hidden; border:1px solid var(--gray-200,#ddd); background:#f4f6f4;}
+.bib-th img{width:100%; height:100%; object-fit:cover; object-position:top;}
+.bib-ext{display:flex; align-items:center; justify-content:center; height:100%; font-weight:800; color:#1f7a62;}
+.bib-info{flex:1; min-width:0; display:flex; flex-direction:column; gap:3px;}
+.bib-info b{font-size:14px;} .bib-info small{font-size:12px; color:var(--gray-700);} .bib-src{color:var(--gray-500) !important; font-size:11px !important;}
+.bib-cat{font-size:10.5px; font-weight:700; color:#1f7a62; text-transform:uppercase; letter-spacing:.05em;}
+.bib-visor{position:fixed; inset:0; z-index:3000; background:#111; display:flex; flex-direction:column;}
+.bib-vbar{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; padding-top:max(10px, env(safe-area-inset-top)); color:#fff; background:#1d2b22; font-size:14px;}
+.bib-vbar span{display:flex; gap:10px; align-items:center;} .bib-vbar a{color:#b9f0c9; font-weight:600;}
+.bib-vbar button{background:rgba(255,255,255,.15); color:#fff; border:none; width:36px; height:36px; border-radius:50%; padding:0; min-height:0; font-size:16px;}
+#bibMapa{flex:1; background:#2a2f2b;}
+.bib-carga{color:#fff; padding:20px; font-size:14px;}
+.td-osm{display:flex; flex-direction:column; gap:4px; padding:9px 0; border-top:1px solid var(--gray-100,#eef0ee);}
+.td-osm b{font-size:13.5px;} .td-osm small{display:block; font-size:11.5px; color:var(--gray-500);}
 .ar-banner{position:relative; height:150px; border-radius:18px; overflow:hidden; margin:0 0 14px; box-shadow:0 4px 14px rgba(0,0,0,.12);}
 .ar-banner.delgado{height:92px; border-radius:14px; margin-bottom:10px;}
 .ar-banner img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
@@ -349,6 +379,8 @@ header{position:sticky; justify-content:space-between;}
 .ac-fila{display:flex; justify-content:space-between; gap:10px; padding:8px 12px; font-size:13px; border-bottom:1px solid var(--gray-100,#eef0ee);}
 .ac-fila:last-child{border-bottom:none;} .ac-fila span{color:var(--gray-500);} .ac-fila b{text-align:right; word-break:break-word;}
 .ins-logo{width:46px; height:46px; border-radius:12px; object-fit:contain; background:#fff; border:1px solid var(--gray-200,#e3e6e3); flex:none;}
+img.ins-logo{width:auto; min-width:46px; max-width:130px; padding:3px 5px;}
+img.ins-logo.chico{min-width:24px; max-width:70px; padding:1px 2px;}
 .ins-logo-ini{display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; border:none;}
 .ins-logo.chico{width:24px; height:24px; border-radius:7px; font-size:9px;}
 .pub-quien{display:inline-flex; align-items:center; gap:6px;}
@@ -838,7 +870,7 @@ let currentArea = "campo";
 let currentModuleId = "inicio";
 let currentUserName = "";
 
-const VERSION_APP = "v24 · 14-12-2026";
+const VERSION_APP = "v26 · 18-12-2026";
 /* ================= Supabase: conexión y sincronización ================= */
 const SUPABASE_URL = "https://ldsencyeydodpgtmddji.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_OQd40jQcb-4OIryN8IaKHQ_k9GCdejW";
@@ -1201,7 +1233,7 @@ function renderAreaBar(){
   const abiertoArea = window.menuAbierto==="area";
   const nav = document.getElementById("navList");
   if(nav && bar.contains(nav)) bar.after(nav);   // sacarlo antes de redibujar para no perderlo
-  bar.innerHTML = AREA_ORDER.map(a=>`<button class="dm-row area-btn ${a===currentArea && currentModuleId!=="portada" && currentModuleId.indexOf("admin:")!==0 && !["instituciones","tiendas"].includes(currentModuleId) ?"active":""} ${a===currentArea && abiertoArea?"open":""}" data-a="${a}"><span class="dm-ic c-${a}">${AREAS[a].icon||""}</span><span class="dm-tx">${NOMBRE_AREA[a]||AREAS[a].label}</span><span class="dm-chev">${CHEV}</span></button>`).join("");
+  bar.innerHTML = AREA_ORDER.map(a=>`<button class="dm-row area-btn ${a===currentArea && currentModuleId!=="portada" && currentModuleId.indexOf("admin:")!==0 && !["instituciones","tiendas","biblioteca"].includes(currentModuleId) ?"active":""} ${a===currentArea && abiertoArea?"open":""}" data-a="${a}"><span class="dm-ic c-${a}">${AREAS[a].icon||""}</span><span class="dm-tx">${NOMBRE_AREA[a]||AREAS[a].label}</span><span class="dm-chev">${CHEV}</span></button>`).join("");
   // Las secciones del área se despliegan justo debajo de su ícono
   const activo = bar.querySelector(`[data-a="${currentArea}"]`);
   if(activo) activo.after(nav);
@@ -1255,6 +1287,7 @@ function renderNav(){
   let docsLabel = "Documentos";
   if(currentArea==="agritec") docsLabel = "Informes mensuales";
   if(currentArea==="transformacion") docsLabel = "Documentos y reconocimientos";
+  if(currentArea==="campo") tools.push(["biblioteca","Suelos y mapas del VRAEM"]);
   tools.push(["documentos",docsLabel]);
   tools.push(["historial_reg","Historial de registros"]);
   if(currentArea==="agritec") tools.push(["fotos_agritec","Mis fotos"]);
@@ -1280,6 +1313,7 @@ function renderAll(){
   if(currentModuleId==="portada"){ renderPortada(main); return; }
   if(currentModuleId==="instituciones"){ renderInstituciones(main); sincronizarMenu(); return; }
   if(currentModuleId==="tiendas"){ renderTiendas(main); sincronizarMenu(); return; }
+  if(currentModuleId==="biblioteca"){ currentArea = "campo"; renderBiblioteca(main); return; }
   if(currentArea==="agriquest" && currentModuleId!=="config"){ renderAgriQuest(main); ponerBanner(main, "agriquest", false); return; }
   if(currentModuleId==="inicio") renderInicio(main);
   else if(currentModuleId==="agromapa") renderAgromapa(main);
@@ -1445,9 +1479,21 @@ async function pubCargar(forzar){
   return __pubCache;
 }
 async function pubGuardar(obj){
-  const { error } = await sb.from("agrigis_publicaciones").insert(obj);
+  let { error } = await sb.from("agrigis_publicaciones").insert(obj);
+  if(error && obj.vence !== undefined && /vence/i.test(error.message||"")){   // la columna aún no existe: se guarda sin fecha de término
+    const o = Object.assign({}, obj); delete o.vence; ({ error } = await sb.from("agrigis_publicaciones").insert(o));
+  }
   if(error) throw error; __pubCache = null;
 }
+/* Un anuncio se muestra hasta su fecha "vigente hasta"; si no la tiene, 30 días desde que se publicó */
+const DIAS_ANUNCIO = 30;
+function anuncioVigente(p){
+  const hoy = todayISO();
+  if(p.vence) return String(p.vence).slice(0,10) >= hoy;
+  const d = new Date(p.created_at); d.setDate(d.getDate() + DIAS_ANUNCIO);
+  return d.toISOString().slice(0,10) >= hoy;
+}
+function fechaVence(p){ if(p.vence) return String(p.vence).slice(0,10); const d = new Date(p.created_at); d.setDate(d.getDate()+DIAS_ANUNCIO); return d.toISOString().slice(0,10); }
 async function pubOcultar(id){
   const { error } = await sb.from("agrigis_publicaciones").update({activo:false}).eq("id", id);
   if(error) throw error; __pubCache = null;
@@ -1478,6 +1524,8 @@ async function subirLogo(file, carpeta){
 }
 /* Logos iniciales (archivos públicos de Wikimedia Commons y web municipal); el dueño puede cambiarlos o quitarlos */
 const LOGO_DEFECTO = {
+  provraem: "assets/logos/provraem.png",
+  ppa: "assets/logos/midagri.png",
   senamhi: "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_SENAMHI.svg?width=256",
   sernanp: "https://commons.wikimedia.org/wiki/Special:FilePath/SERNANP_logo.png?width=256",
   inia: "https://commons.wikimedia.org/wiki/Special:FilePath/INIA.jpg?width=256",
@@ -1656,6 +1704,7 @@ function insDirectorio(body, pubs, admin, main){
 function tarjetaPub(p, admin){
   const inst = INSTITUCIONES.find(i=>i.id===p.ref);
   return `<div class="card pub-card">
+    ${p.tipo==="anuncio" ? `<div class="pub-vence">${anuncioVigente(p) ? "Vigente hasta " + fechaVence(p) : "Terminó el " + fechaVence(p)}</div>` : ""}
     <div class="pub-top"><span class="pub-quien">${logoHTML((window.__pubLogos||{})[p.ref], inst ? inst.sig : (p.ref||"AGRIGIS"), "chico")}<b>${escHtml(inst ? inst.sig : (p.ref||"AGRIGIS"))}</b></span><span>${fechaCorta(p.created_at)}${p.distrito?" · "+escHtml(p.distrito):""}</span></div>
     <div class="pub-tit">${escHtml(p.titulo)}</div>
     ${urlSegura(p.foto_url) ? `<img class="pub-foto" src="${escHtml(p.foto_url)}" loading="lazy" alt="">` : ""}
@@ -1669,6 +1718,7 @@ function formPublicar(tipo, extraHTML){
       ${extraHTML||""}
       <div class="field"><label>${tipo==="tienda"?"Nombre de la tienda":"Título"}</label><input type="text" class="pf-tit"></div>
       ${tipo==="tienda" ? `<div class="field"><label>Teléfono / WhatsApp</label><input type="tel" class="pf-tel" placeholder="9XXXXXXXX"></div><div class="field"><label>Facebook (enlace)</label><input type="url" class="pf-fb" placeholder="https://facebook.com/..."></div>` : ""}
+      ${tipo==="anuncio" ? `<div class="field"><label>Vigente hasta</label><input type="date" class="pf-vence" value="${(()=>{ const d=new Date(); d.setDate(d.getDate()+DIAS_ANUNCIO); return d.toISOString().slice(0,10); })()}"></div>` : ""}
       <div class="field"><label>${tipo==="tienda"?"Web o ubicación en Google Maps":"Enlace (opcional)"}</label><input type="url" class="pf-enl" placeholder="https://..."></div>
     </div>
     <div class="field"><label>${tipo==="tienda"?"Qué vende (insumos, herramientas, veterinaria…)":"Texto"}</label><textarea class="pf-tx" rows="3"></textarea></div>
@@ -1700,14 +1750,17 @@ function conectarOcultar(root, alTerminar){
 
 function insNovedades(body, pubs, admin, aviso){
   const main = document.getElementById("mainArea");
-  const anuncios = pubs.filter(p=>p.tipo==="anuncio");
+  const anunciosTodos = pubs.filter(p=>p.tipo==="anuncio");
+  const anuncios = anunciosTodos.filter(anuncioVigente);
+  const vencidos = admin ? anunciosTodos.filter(p=>!anuncioVigente(p)) : [];
   const munis = [...new Set(pubs.filter(p=>p.tipo==="enlace_inst" && /^muni:/.test(p.ref||"")).map(p=>p.ref))].map(r=>({id:r, sig:"Muni. "+r.slice(5)}));
   const conFb = INSTITUCIONES.concat(munis).map(i=>({i, fb:urlSegura((enlaceInst(pubs,i.id)||{}).facebook)})).filter(x=>x.fb);
   const sel = window.__fbSel && conFb.find(x=>x.i.id===window.__fbSel) ? window.__fbSel : (conFb[0]||{i:{}}).i.id;
   const fbSel = conFb.find(x=>x.i.id===sel);
   const ancho = Math.min(500, Math.max(280, (body.clientWidth||360) - 24));
   body.innerHTML = aviso + (admin ? formPublicar("anuncio", `<div class="field"><label>Institución</label><select class="pf-inst"><option value="AGRIGIS">AGRIGIS</option>${INSTITUCIONES.map(i=>`<option value="${i.id}">${escHtml(i.sig)}</option>`).join("")}<option value="Municipalidad">Municipalidad</option></select></div><div class="field"><label>Distrito (opcional)</label>${selectDistritos("pfDist","",true)}</div>`) : "") + `
-    ${anuncios.length ? anuncios.map(p=>tarjetaPub(p, admin)).join("") : `<div class="card" style="font-size:12.5px;color:var(--gray-500);">Aún no hay anuncios publicados.${admin?" Usa “Publicar anuncio” para el primero.":""}</div>`}
+    ${anuncios.length ? anuncios.map(p=>tarjetaPub(p, admin)).join("") : `<div class="card" style="font-size:12.5px;color:var(--gray-500);">No hay anuncios vigentes.${admin?" Usa “Publicar anuncio” para el primero.":""}</div>`}
+    ${vencidos.length ? `<details class="card"><summary style="font-size:12.5px;"><b>Anuncios terminados (${vencidos.length})</b> — solo los ves tú</summary>${vencidos.map(p=>tarjetaPub(p, admin)).join("")}</details>` : ""}
     <div class="card">
       <b>Publicaciones en Facebook</b>
       ${conFb.length ? `<div class="field" style="margin-top:6px;"><select id="fbSel">${conFb.map(x=>`<option value="${x.i.id}" ${x.i.id===sel?"selected":""}>${escHtml(x.i.sig)}</option>`).join("")}</select></div>
@@ -1716,7 +1769,7 @@ function insNovedades(body, pubs, admin, aviso){
       : `<p style="font-size:12.5px;color:var(--gray-500);">Cuando se registre el Facebook oficial de cada institución (botón “✎ Enlaces” en el Directorio), sus publicaciones aparecerán aquí.</p>`}
     </div>`;
   const fs = document.getElementById("fbSel"); if(fs) fs.onchange = ()=>{ window.__fbSel = fs.value; insNovedades(body, pubs, admin, aviso); };
-  conectarFormPublicar(body, "anuncio", f=>({ref:f.querySelector(".pf-inst").value, distrito:(f.querySelector("#pfDist")||{}).value||null}), ()=>renderInstituciones(main));
+  conectarFormPublicar(body, "anuncio", f=>({ref:f.querySelector(".pf-inst").value, distrito:(f.querySelector("#pfDist")||{}).value||null, vence:(f.querySelector(".pf-vence")||{}).value||null}), ()=>renderInstituciones(main));
   conectarOcultar(body, ()=>renderInstituciones(main));
 }
 
@@ -1724,13 +1777,14 @@ function insMunicipios(body, pubs, admin, aviso){
   const main = document.getElementById("mainArea");
   const d = miDistrito();
   const proyectos = pubs.filter(p=>p.tipo==="proyecto_muni" && p.distrito===d);
-  const anuncios = pubs.filter(p=>p.tipo==="anuncio" && p.distrito===d);
+  const anuncios = pubs.filter(p=>p.tipo==="anuncio" && p.distrito===d && anuncioVigente(p));
   const q = "Municipalidad Distrital de " + d;
   const refM = "muni:" + d, enM = enlaceInst(pubs, refM) || {};
   const fbM = urlSegura(enM.facebook), webM = urlSegura(enM.enlace);
   body.innerHTML = aviso + `
     <div class="card" id="muniCard">
       <div class="field"><label>Tu distrito</label>${selectDistritos("selDistrito", d, false)}</div>
+      <div id="distDatos"></div>
       <div class="ins-top" style="margin-top:10px;">${logoHTML(logoDe(pubs, refM), q)}<div style="flex:1;min-width:0;"><b>${escHtml(q)}</b><div class="ins-nom">Gobierno local</div></div></div>
       <div class="ins-links" style="margin-top:8px;">
         ${fbM ? `<a class="lk-fb" href="${escHtml(fbM)}" target="_blank" rel="noopener">Facebook ↗</a>` : `<a class="lk-fb" href="${fbBuscar(q)}" target="_blank" rel="noopener">Buscar en Facebook ↗</a>`}
@@ -1752,11 +1806,269 @@ function insMunicipios(body, pubs, admin, aviso){
     ${admin ? formPublicar("proyecto_muni") : ""}
     ${proyectos.length ? proyectos.map(p=>tarjetaPub(p, admin)).join("") : `<div class="card" style="font-size:12.5px;color:var(--gray-500);">Todavía no hay proyectos agrarios registrados para ${escHtml(d)} en AGRIGIS.</div>`}
     ${anuncios.length ? `<h3 style="margin:14px 4px 6px;font-size:15px;">Anuncios en ${escHtml(d)}</h3>` + anuncios.map(p=>tarjetaPub(p, admin)).join("") : ""}`;
+  cargarDistritosGeo().then(()=>{
+    const p = datosDistrito(d), box = document.getElementById("distDatos"); if(!box) return;
+    box.innerHTML = p ? `<div class="dist-datos">
+      <div><span>Región</span><b>${escHtml(p.region)}</b></div><div><span>Provincia</span><b>${escHtml(p.provincia)}</b></div>
+      <div><span>Capital</span><b>${escHtml(p.capital||"—")}</b></div><div><span>Población ${escHtml(p.poblacion_anio||"")}</span><b>${p.poblacion?p.poblacion.toLocaleString("es-PE"):"—"}</b></div>
+      <div><span>Superficie aprox.</span><b>${p.superficie_km2.toLocaleString("es-PE")} km²</b></div><div><span>Altitud</span><b>${p.altitud_m?p.altitud_m+" m":"—"}</b></div>
+    </div><small style="font-size:10.5px;color:var(--gray-500);">Fuente: OpenStreetMap y Wikidata (población proyectada INEI). Mira su límite en AgriQuest → capa “Distritos del VRAEM”.</small>` : `<small style="font-size:11.5px;color:var(--gray-500);">Aún no hay datos cargados de ${escHtml(d)}.</small>`;
+  });
   const bem = document.getElementById("btnEditMuni");
   if(bem) bem.onclick = ()=>abrirEditorEnlace(document.getElementById("muniCard"), refM, q, Object.assign({}, enM, {foto_url:logoDe(pubs, refM)}), ()=>{ __pubCache=null; renderInstituciones(main); });
   document.getElementById("selDistrito").onchange = e=>{ localStorage.setItem(pKey("distrito"), e.target.value); insMunicipios(body, pubs, admin, aviso); };
   conectarFormPublicar(body, "proyecto_muni", ()=>({distrito:d, ref:"Municipalidad"}), ()=>renderInstituciones(main));
   conectarOcultar(body, ()=>renderInstituciones(main));
+}
+
+/* ================= Conocimiento de AGRIGIS =================
+   La app "aprende" de lo que se le carga: mapas (texto extraído), documentos subidos
+   (la IA los lee y guarda su contenido) y datos de distritos. Las preguntas se responden
+   SOLO con esa información. */
+const CAPA_DISTRITOS_URL = SUPABASE_URL + "/storage/v1/object/public/fotos/capas/distritos_vraem.geojson";
+let __conoc = null, __distritosGeo = null;
+async function cargarDistritosGeo(){
+  if(__distritosGeo) return __distritosGeo;
+  try{ __distritosGeo = await fetch(CAPA_DISTRITOS_URL).then(r=>r.ok ? r.json() : null); }catch(e){ __distritosGeo = null; }
+  return __distritosGeo;
+}
+function datosDistrito(nombre){
+  if(!__distritosGeo) return null;
+  const n = normTxt(nombre||"");
+  const f = __distritosGeo.features.find(x=>normTxt(x.properties.nombre)===n);
+  return f ? f.properties : null;
+}
+async function cargarConocimiento(forzar){
+  if(__conoc && !forzar) return __conoc;
+  const docs = [];
+  try{
+    const base = await fetch("assets/conocimiento/vraem_mapas.json").then(r=>r.json());
+    base.documentos.forEach(d=>docs.push({titulo:d.titulo, categoria:d.categoria, fuente:d.fuente, texto:d.texto + (d.tabla ? "\nTABLA VERIFICADA ("+d.tabla_cols.join(" | ")+"):\n" + d.tabla.map(r=>r.join(" | ")).join("\n") : "")}));
+    docs.push({titulo:"Ámbito del VRAEM (estudio PROVRAEM 2026)", categoria:"Ubicación", fuente:"PROVRAEM – MIDAGRI 2026", texto: base.ambito.nota + " Distritos: " + base.ambito.distritos.join(", ") + "."});
+  }catch(e){}
+  const geo = await cargarDistritosGeo();
+  if(geo){
+    docs.push({titulo:"Datos de los distritos del VRAEM", categoria:"Distritos", fuente:"OpenStreetMap (límites y superficie calculada) y Wikidata (población proyectada INEI)",
+      texto: geo.features.map(f=>{ const p=f.properties; return `${p.nombre}: región ${p.region}, provincia ${p.provincia}, capital ${p.capital||"—"}, población ${p.poblacion?p.poblacion.toLocaleString("es-PE"):"—"} (${p.poblacion_anio||"s/f"}), superficie aprox. ${p.superficie_km2} km², altitud ${p.altitud_m?p.altitud_m+" m":"—"}${p.creacion?", creado "+p.creacion:""}.`; }).join("\n")});
+  }
+  if(sbUser){
+    try{
+      const { data } = await sb.storage.from("fotos").list("biblioteca/_conocimiento", {limit:300});
+      const jsons = await Promise.all((data||[]).filter(f=>/\.json$/.test(f.name)).map(f=>fetch(sb.storage.from("fotos").getPublicUrl("biblioteca/_conocimiento/"+f.name).data.publicUrl).then(r=>r.json()).catch(()=>null)));
+      jsons.filter(Boolean).forEach(j=>docs.push({titulo:j.titulo, categoria:j.categoria, fuente:j.fuente||"Documento agregado en AGRIGIS", texto:(j.resumen?j.resumen+"\n":"")+(j.texto||"")}));
+    }catch(e){}
+  }
+  __conoc = docs; return docs;
+}
+function elegirContexto(docs, pregunta){
+  const tk = vozTokens(pregunta).map(vozStem);
+  const puntaje = d=>{ const t = normTxt(d.titulo+" "+d.categoria+" "+d.texto.slice(0,4000)); return tk.reduce((s,k)=>s + (k.length>2 && t.includes(k) ? (normTxt(d.titulo).includes(k)?4:1) : 0), 0); };
+  const ord = docs.map(d=>({d, p:puntaje(d)})).sort((a,b)=>b.p-a.p);
+  const sel = ord.filter(x=>x.p>0).slice(0,4).map(x=>x.d);
+  const dist = docs.find(d=>d.categoria==="Distritos");
+  if(dist && !sel.includes(dist) && __distritosGeo && __distritosGeo.features.some(f=>normTxt(pregunta).includes(normTxt(f.properties.nombre)))) sel.push(dist);
+  if(!sel.length) sel.push(...ord.slice(0,3).map(x=>x.d));
+  let total = 0;
+  return sel.map(d=>{ const max = Math.max(4000, 120000/sel.length); const t = d.texto.slice(0, max); total += t.length; return {titulo:d.titulo, fuente:d.fuente, texto:t}; });
+}
+async function preguntarAgrigis(pregunta){
+  if(!navigator.onLine) return {respuesta:"Para responder preguntas necesito internet. Tus registros sí funcionan sin señal.", fuentes:[]};
+  const docs = await cargarConocimiento();
+  const contexto = elegirContexto(docs, pregunta);
+  try{
+    const r = await sb.functions.invoke("agrigis-voz", { body: { modo:"pregunta", texto: pregunta.slice(0,500), hoy: todayISO(), contexto } });
+    if(r.error || !r.data || !r.data.ok) throw new Error("ia");
+    return r.data.resultado || {respuesta:"No obtuve respuesta.", fuentes:[]};
+  }catch(e){ return {respuesta:"No pude consultar la inteligencia artificial ahora. Inténtalo de nuevo en un momento.", fuentes:[]}; }
+}
+function esPregunta(t){ return /^\s*[¿]|\?\s*$/.test(t) || /^\s*(que|qué|cual|cuál|cuales|cuáles|cuanto|cuánto|cuanta|cuánta|cuantos|cuántos|donde|dónde|como|cómo|quien|quién|por que|por qué|dime|explica|explícame|hay)\b/i.test(t); }
+function cajaPregunta(){
+  return `<div class="card preg-card">
+    <b>🤖 Pregúntale a AGRIGIS</b>
+    <p style="font-size:12px;color:var(--gray-500);margin:4px 0 8px;">Responde con los mapas, documentos y datos de distritos cargados. Ej.: “¿Cuánta superficie es empinada?”, “¿Qué es un depósito aluvial?”, “¿Cuántos habitantes tiene Kimbiri?”</p>
+    <div class="preg-fila"><input type="text" id="pregTxt" placeholder="Escribe tu pregunta…"><button class="primary" id="pregBtn">Preguntar</button></div>
+    <div id="pregResp" class="preg-resp" hidden></div>
+  </div>`;
+}
+function conectarCajaPregunta(){
+  const b = document.getElementById("pregBtn"), i = document.getElementById("pregTxt"), out = document.getElementById("pregResp");
+  if(!b) return;
+  const ir = async ()=>{
+    const q = i.value.trim(); if(!q) return;
+    out.hidden = false; out.innerHTML = "Pensando…"; b.disabled = true;
+    const r = await preguntarAgrigis(q); b.disabled = false;
+    out.innerHTML = `<p>${escHtml(r.respuesta||"")}</p>${(r.fuentes||[]).length?`<small>Fuente: ${escHtml(r.fuentes.join(" · "))}</small>`:""}`;
+  };
+  b.onclick = ir; i.onkeydown = e=>{ if(e.key==="Enter") ir(); };
+}
+/* La IA lee un archivo subido y guarda lo aprendido (PDF o imagen de hasta 18 MB) */
+async function aprenderArchivo(path, url, titulo, categoria, aviso){
+  try{
+    aviso("La IA está leyendo el archivo…");
+    const r = await sb.functions.invoke("agrigis-voz", { body: { modo:"aprender", url, titulo, categoria } });
+    let det = null; if(r.error){ try{ det = await r.error.context.json(); }catch(e){} }
+    if(r.error || !r.data || !r.data.ok){
+      const e = (det && det.error) || "";
+      aviso(e==="archivo_muy_grande" ? `Subido, pero pesa ${det.mb} MB: la IA lee archivos de hasta 18 MB. Sube también una versión en imagen (JPG) para que aprenda.` : e==="tipo_no_soportado" ? "Subido. La IA aprende de PDF e imágenes; este tipo de archivo queda solo para descargar." : "Subido, pero la IA no pudo leerlo ahora.");
+      return false;
+    }
+    const k = Object.assign({titulo, categoria, archivo:url, fuente:"Documento agregado en AGRIGIS · " + todayISO()}, r.data.resultado||{});
+    const destino = "biblioteca/_conocimiento/" + path.replace(/^biblioteca\//,"").replace(/[^a-zA-Z0-9._-]/g,"_") + ".json";
+    const { error } = await sb.storage.from("fotos").upload(destino, new Blob([JSON.stringify(k)],{type:"application/json"}), {contentType:"application/json", upsert:true, cacheControl:"60"});
+    if(error) throw error;
+    __conoc = null; aviso("✓ Subido y aprendido: ya puedes preguntar sobre este documento."); return true;
+  }catch(e){ aviso("Subido, pero no se pudo guardar lo aprendido."); return false; }
+}
+
+/* ================= Biblioteca de mapas y documentos del VRAEM =================
+   Base: mapas temáticos de PROVRAEM–MIDAGRI (2026) incluidos en la app (assets/biblioteca).
+   El dueño puede agregar más archivos (se guardan en la nube, carpeta biblioteca/<categoría>/). */
+const BIB_CATEGORIAS = ["Ubicación","Geología","Fisiografía","Pendiente","Cuaternario y depósitos","Suelos","Clima","Agua","Otros"];
+const BIB_BASE = [
+  {id:"01_ubicacion_fisiografia", t:"Mapa de ubicación – Ámbito del VRAEM", c:"Ubicación", d:"Ámbito de estudio, distritos y ubicación regional."},
+  {id:"02_geologia_litologia", t:"Mapa de geología (litología superficial)", c:"Geología", d:"Unidades geológicas con su superficie en ha y %."},
+  {id:"m03_geologia_litologia", t:"Mapa geológico (litología) – M03", c:"Geología", d:"Formaciones geológicas con descripción de litología."},
+  {id:"geologia_vraem_4", t:"Mapa de geología – edición 4", c:"Geología", d:"Litología superficial del ámbito del VRAEM."},
+  {id:"03_paisaje_fisiografico", t:"Mapa de paisaje fisiográfico", c:"Fisiografía", d:"Grandes paisajes y su superficie."},
+  {id:"04_subpaisaje_fisiografico", t:"Mapa de subpaisaje fisiográfico", c:"Fisiografía", d:"Subpaisajes fisiográficos."},
+  {id:"05_elemento_paisaje", t:"Mapa de fisiografía (elemento por pendiente)", c:"Fisiografía", d:"Elementos de paisaje según pendiente."},
+  {id:"m04_fisiografia", t:"Mapa fisiográfico – M04", c:"Fisiografía", d:"Unidades fisiográficas con leyenda detallada."},
+  {id:"06_pendiente", t:"Mapa de pendiente", c:"Pendiente", d:"Rangos de pendiente (%) y superficie de cada clase."},
+  {id:"cuaternario_m01", t:"Mapa de unidades geomorfodinámicas cuaternarias", c:"Cuaternario y depósitos", d:"Depósitos cuaternarios del ámbito."},
+  {id:"deposito_aluvial", t:"Mapa de depósito aluvial (Qh-al)", c:"Cuaternario y depósitos", d:"Zonas de depósitos aluviales."},
+  {id:"deposito_coluvial", t:"Mapa de depósito coluvial (Qh-co)", c:"Cuaternario y depósitos", d:"Zonas de depósitos coluviales."},
+  {id:"deposito_fluvial", t:"Mapa de depósito fluvial (Q-fl)", c:"Cuaternario y depósitos", d:"Zonas de depósitos fluviales."}
+].map(x=>Object.assign(x, {url:`assets/biblioteca/${x.id}.jpg`, th:`assets/biblioteca/${x.id}.th.jpg`, fuente:"PROVRAEM – MIDAGRI, 2026", tipo:"jpg", base:true}));
+async function bibNube(){
+  const out = [];
+  if(!sbUser) return out;
+  for(const cat of BIB_CATEGORIAS){
+    try{
+      const carpeta = "biblioteca/" + slug(cat);
+      const { data } = await sb.storage.from("fotos").list(carpeta, {limit:200, sortBy:{column:"created_at", order:"desc"}});
+      (data||[]).filter(f=>f.id).forEach(f=>{
+        const path = carpeta + "/" + f.name, url = sb.storage.from("fotos").getPublicUrl(path).data.publicUrl;
+        const ext = (f.name.split(".").pop()||"").toLowerCase();
+        let titulo = f.name.replace(/^\d+_/,"").replace(/\.[^.]+$/,"");
+        try{ titulo = decodeURIComponent(titulo); }catch(e){}
+        out.push({id:path, t:titulo.replace(/_/g," "), c:cat, d:"", url, th: /^(jpg|jpeg|png|webp)$/.test(ext) ? url : "", fuente:"Agregado en AGRIGIS", tipo:ext, path, peso:(f.metadata||{}).size||0});
+      });
+    }catch(e){}
+  }
+  return out;
+}
+async function renderBiblioteca(main){
+  const admin = !!window.esAdmin, filtro = window.__bibCat || "", busca = window.__bibQ || "";
+  main.innerHTML = `
+    <div class="module-head"><div><h2>Suelos y territorio del VRAEM</h2><p>Mapas, documentos y datos que la app conoce. Mientras más cargas, más sabe.</p></div></div>
+    ${cajaPregunta()}
+    <div class="card bib-filtros">
+      <input type="search" id="bibQ" placeholder="Buscar mapa (ej. pendiente, geología, aluvial)…" value="${escHtml(busca)}">
+      <div class="bib-cats"><button data-c="" class="${!filtro?"on":""}">Todos</button>${BIB_CATEGORIAS.map(c=>`<button data-c="${escHtml(c)}" class="${filtro===c?"on":""}">${escHtml(c)}</button>`).join("")}</div>
+    </div>
+    ${admin ? `<details class="card pub-form" id="bibAdd"><summary><b>+ Agregar mapa o documento</b> <span class="tag-admin">Dueño</span></summary>
+      <div class="field-grid" style="margin-top:8px;">
+        <div class="field"><label>Título</label><input type="text" id="bibT" placeholder="Ej. Mapa de suelos de Kimbiri"></div>
+        <div class="field"><label>Categoría</label><select id="bibC">${BIB_CATEGORIAS.map(c=>`<option>${escHtml(c)}</option>`).join("")}</select></div>
+      </div>
+      <p style="font-size:12px;color:var(--gray-500);margin:6px 0;">Si es PDF o imagen (hasta 18 MB), la IA lo lee y aprende su contenido para responder preguntas.</p>
+      <div class="field"><label>Archivo (PDF, imagen, KML, KMZ, GeoJSON o ZIP · máx. 50 MB)</label><input type="file" id="bibF" accept=".pdf,.jpg,.jpeg,.png,.webp,.kml,.kmz,.geojson,.json,.zip,.tif,.tiff"></div>
+      <button class="primary" id="bibOk">Subir</button> <span id="bibMsg" style="font-size:12px;"></span>
+    </details>` : ""}
+    <div id="bibLista" class="bib-grid"><div class="card" style="font-size:12.5px;">Cargando…</div></div>
+    <p style="font-size:11px;color:var(--gray-500);">Mapas temáticos del proyecto “Recuperación de la capacidad productiva de los suelos degradados en el ámbito del VRAEM” (PROVRAEM – MIDAGRI, 2026), escala de trabajo 1:50 000. Son imágenes de referencia: para trabajar con coordenadas usa los archivos originales.</p>`;
+  ponerBanner(main, "biblioteca", false);
+  conectarCajaPregunta();
+  main.querySelectorAll(".bib-cats button").forEach(b=>b.onclick=()=>{ window.__bibCat = b.dataset.c; renderBiblioteca(main); });
+  const q = document.getElementById("bibQ");
+  const todos = BIB_BASE.concat(await bibNube());
+  q.oninput = ()=>{ window.__bibQ = q.value; pintar(); };
+  function pintar(){
+    const nq = normTxt(window.__bibQ||"");
+    const lista = todos.filter(x=>(!filtro || x.c===filtro) && (!nq || normTxt(x.t+" "+x.c+" "+x.d).includes(nq)));
+    const box = document.getElementById("bibLista"); if(!box) return;
+    box.innerHTML = lista.length ? lista.map(x=>`
+      <div class="card bib-card">
+        <button class="bib-th" data-id="${escHtml(x.id)}" title="Ver mapa">${x.th ? `<img src="${escHtml(x.th)}" alt="" loading="lazy">` : `<span class="bib-ext">${escHtml((x.tipo||"").toUpperCase()||"DOC")}</span>`}</button>
+        <div class="bib-info"><span class="bib-cat">${escHtml(x.c)}</span><b>${escHtml(x.t)}</b>${x.d?`<small>${escHtml(x.d)}</small>`:""}<small class="bib-src">${escHtml(x.fuente)}${x.peso?` · ${fmtBytes(x.peso)}`:""}</small>
+          <div class="ins-links"><button class="bib-ver" data-id="${escHtml(x.id)}">Ver</button><a href="${escHtml(x.url)}" download target="_blank" rel="noopener">Descargar</a>${admin && x.path ? `<button class="bib-del" data-path="${escHtml(x.path)}">Quitar</button>` : ""}</div></div>
+      </div>`).join("") : `<div class="card" style="font-size:12.5px;color:var(--gray-500);">No hay mapas con ese filtro.</div>`;
+    box.querySelectorAll(".bib-ver, .bib-th").forEach(b=>b.onclick=()=>{ const x = todos.find(y=>y.id===b.dataset.id); if(x) verMapaBib(x); });
+    box.querySelectorAll(".bib-del").forEach(b=>b.onclick=async ()=>{
+      if(!confirm("¿Quitar este archivo de la biblioteca? Se borrará de la nube y no se puede deshacer.")) return;
+      const { error } = await sb.storage.from("fotos").remove([b.dataset.path]);
+      if(error) alert("No se pudo quitar: " + error.message); else renderBiblioteca(main);
+    });
+  }
+  pintar();
+  const ok = document.getElementById("bibOk");
+  if(ok) ok.onclick = async ()=>{
+    const f = document.getElementById("bibF").files[0], msg = document.getElementById("bibMsg");
+    const t = document.getElementById("bibT").value.trim() || (f && f.name.replace(/\.[^.]+$/,"")) || "";
+    if(!f){ msg.textContent = "Elige un archivo."; return; }
+    if(f.size > 50*1048576){ msg.textContent = "El archivo pesa más de 50 MB (límite del plan gratuito). Comprímelo o expórtalo en menor resolución."; return; }
+    const ext = (f.name.split(".").pop()||"bin").toLowerCase();
+    const nombre = `${Date.now()}_${encodeURIComponent(t.replace(/\s+/g,"_")).slice(0,120)}.${ext}`;
+    const path = `biblioteca/${slug(document.getElementById("bibC").value)}/${nombre}`;
+    msg.textContent = `Subiendo ${fmtBytes(f.size)}…`;
+    const { error } = await sb.storage.from("fotos").upload(path, f, {contentType: f.type || "application/octet-stream", cacheControl:"31536000"});
+    if(error){ msg.textContent = "No se pudo subir: " + error.message; return; }
+    const url = sb.storage.from("fotos").getPublicUrl(path).data.publicUrl;
+    if(/^(pdf|jpg|jpeg|png|webp)$/.test(ext)) await aprenderArchivo(path, url, t, document.getElementById("bibC").value, m=>msg.textContent = m);
+    setTimeout(()=>renderBiblioteca(main), 2500);
+  };
+}
+/* Visor con zoom (pellizcar o rueda) para mapas en imagen; PDF y otros se abren aparte */
+function verMapaBib(x){
+  if(!/^(jpg|jpeg|png|webp)$/.test(x.tipo||"")){ window.open(x.url, "_blank", "noopener"); return; }
+  document.getElementById("modalArea").innerHTML = `
+    <div class="bib-visor"><div class="bib-vbar"><b>${escHtml(x.t)}</b><span><a href="${escHtml(x.url)}" download target="_blank" rel="noopener">Descargar</a><button id="bibCerrar" aria-label="Cerrar">✕</button></span></div><div id="bibMapa"><p class="bib-carga">Cargando mapa…</p></div></div>`;
+  document.getElementById("bibCerrar").onclick = closeModal;
+  const img = new Image();
+  img.onload = ()=>{
+    const cont = document.getElementById("bibMapa"); if(!cont) return; cont.innerHTML = "";
+    const w = img.naturalWidth, h = img.naturalHeight, b = [[0,0],[h,w]];
+    const m = L.map("bibMapa", {crs:L.CRS.Simple, minZoom:-5, maxZoom:3, zoomSnap:0.25, attributionControl:false});
+    L.imageOverlay(x.url, b).addTo(m); m.fitBounds(b); m.setMaxBounds([[-h*0.2,-w*0.2],[h*1.2,w*1.2]]);
+  };
+  img.onerror = ()=>{ const c = document.getElementById("bibMapa"); if(c) c.innerHTML = `<p class="bib-carga">No se pudo cargar la imagen.</p>`; };
+  img.src = x.url;
+}
+
+/* ---- Búsqueda automática de tiendas en OpenStreetMap (gratis, sin clave). Radio 40 km desde tu ubicación ---- */
+const TD_CENTRO_DEF = {lat:-12.615, lng:-73.790, nombre:"Kimbiri"};
+const TD_TIPOS = {agrarian:"Insumos agrícolas", farm:"Productos de chacra", garden_centre:"Vivero / jardín", hardware:"Ferretería", doityourself:"Ferretería", veterinary:"Veterinaria", pet:"Veterinaria / mascotas", feed:"Alimento animal", trade:"Distribuidora", wholesale:"Mayorista"};
+function distKm(a,b,c,d){ const R=6371, t=x=>x*Math.PI/180; const h=Math.sin(t(c-a)/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(t(d-b)/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
+async function buscarTiendasOSM(box, admin, alGuardar){
+  box.innerHTML = `<p style="font-size:12.5px;">Buscando tu ubicación…</p>`;
+  const centro = await new Promise(res=>{
+    if(!navigator.geolocation) return res(TD_CENTRO_DEF);
+    navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude, lng:p.coords.longitude, nombre:"tu ubicación"}), ()=>res(TD_CENTRO_DEF), {timeout:8000, maximumAge:600000});
+  });
+  box.innerHTML = `<p style="font-size:12.5px;">Buscando tiendas en 40 km alrededor de ${escHtml(centro.nombre)}…</p>`;
+  const a = `(around:40000,${centro.lat},${centro.lng})`;
+  const q = `[out:json][timeout:25];(nwr["shop"~"^(agrarian|farm|garden_centre|hardware|doityourself|pet|feed|trade|wholesale)$"]${a};nwr["amenity"="veterinary"]${a};nwr["shop"]["name"~"agro|veterin|semill|fertiliz|ferret",i]${a};);out center 80;`;
+  let data = null;
+  for(const srv of ["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter"]){
+    try{ const resp = await fetch(srv, {method:"POST", body:"data="+encodeURIComponent(q), headers:{"Content-Type":"application/x-www-form-urlencoded"}}); if(resp.ok){ data = await resp.json(); break; } }catch(e){}
+  }
+  if(!data){ box.innerHTML = `<p style="font-size:12.5px;color:#b3382c;">No se pudo consultar ahora (sin internet o servicio ocupado). Usa “Ver en Google Maps”.</p>`; return; }
+  const vistos = new Set();
+  const lista = (data.elements||[]).map(e=>{
+    const t = e.tags||{}, lat = e.lat || (e.center&&e.center.lat), lng = e.lon || (e.center&&e.center.lon);
+    return {nombre: t.name || TD_TIPOS[t.shop] || (t.amenity==="veterinary"?"Veterinaria":"Tienda"), tipo: TD_TIPOS[t.shop] || (t.amenity==="veterinary"?"Veterinaria":(t.shop||"")),
+      tel: t.phone || t["contact:phone"] || "", web: t.website || t["contact:website"] || "", fb: t["contact:facebook"] || "",
+      dir: [t["addr:street"], t["addr:housenumber"], t["addr:city"]||t["addr:district"]].filter(Boolean).join(" "), lat, lng, km: (lat&&lng) ? distKm(centro.lat, centro.lng, lat, lng) : 999};
+  }).filter(x=>{ if(!x.lat) return false; const k = x.nombre+x.lat.toFixed(3); if(vistos.has(k)) return false; vistos.add(k); return true; }).sort((a,b)=>a.km-b.km);
+  if(!lista.length){ box.innerHTML = `<p style="font-size:12.5px;">No hay tiendas registradas en el mapa libre (OpenStreetMap) cerca de ${escHtml(centro.nombre)}. Es normal en zonas rurales: usa “Ver en Google Maps” y agrega las que encuentres.</p>`; return; }
+  box.innerHTML = `<p style="font-size:12px;color:var(--gray-500);margin:8px 0 4px;">${lista.length} encontradas cerca de ${escHtml(centro.nombre)} (fuente: OpenStreetMap)</p>` + lista.slice(0,40).map((x,i)=>`
+    <div class="td-osm"><div><b>${escHtml(x.nombre)}</b><small>${escHtml(x.tipo)} · ${x.km<1?Math.round(x.km*1000)+" m":x.km.toFixed(1)+" km"}${x.dir?" · "+escHtml(x.dir):""}</small></div>
+      <div class="ins-links"><a href="https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lng}" target="_blank" rel="noopener">Cómo llegar</a>${waLink(x.tel)?`<a class="lk-wa" href="${waLink(x.tel)}" target="_blank" rel="noopener">WhatsApp</a>`:""}${urlSegura(x.web)?`<a href="${escHtml(x.web)}" target="_blank" rel="noopener">Web</a>`:""}${admin?`<button class="td-add" data-i="${i}">+ A mi lista</button>`:""}</div></div>`).join("");
+  box.querySelectorAll(".td-add").forEach(b=>b.onclick=async ()=>{
+    const x = lista[+b.dataset.i];
+    try{ await pubGuardar({tipo:"tienda", titulo:x.nombre, texto:x.tipo||null, telefono:x.tel||null, facebook:urlSegura(x.fb)||null, enlace:`https://www.google.com/maps?q=${x.lat},${x.lng}`, distrito: window.__tdDist || miDistrito()}); b.textContent = "✓ Agregada"; b.disabled = true; }
+    catch(e){ alert("No se pudo agregar: " + (e.message||e)); }
+  });
 }
 
 /* ================= Tiendas agro ================= */
@@ -1771,7 +2083,11 @@ async function renderTiendas(main){
   body.innerHTML = ((__pubError && admin) ? `<div class="card" style="font-size:12px;background:#fff8e1;">Falta crear la tabla <code>agrigis_publicaciones</code> en la base de datos.</div>` : "") + `
     <div class="card">
       <div class="field"><label>Distrito</label>${selectDistritos("tdDist", filtro, true)}</div>
-      <button id="btnTdMapa" style="margin-top:8px;">🗺️ Buscar tiendas cerca de mí en Google Maps</button>
+      <div class="ins-links" style="margin-top:8px;">
+        <button id="btnTdOsm" class="primary">🔎 Buscar tiendas automáticamente</button>
+        <button id="btnTdMapa">🗺️ Ver en Google Maps</button>
+      </div>
+      <div id="tdOsm"></div>
     </div>
     ${admin ? formPublicar("tienda", `<div class="field"><label>Distrito</label>${selectDistritos("pfDist", filtro||miDistrito(), false)}</div>`) : ""}
     ${tiendas.length ? tiendas.map(t=>`<div class="card td-card">
@@ -1787,6 +2103,7 @@ async function renderTiendas(main){
       : `<div class="card" style="font-size:12.5px;color:var(--gray-500);">Aún no hay tiendas registradas${filtro?" en "+escHtml(filtro):""}. Mientras tanto usa el botón de Google Maps.</div>`}`;
   document.getElementById("tdDist").onchange = e=>{ window.__tdDist = e.target.value; renderTiendas(main); };
   document.getElementById("btnTdMapa").onclick = abrirTiendasCercanas;
+  document.getElementById("btnTdOsm").onclick = ()=>buscarTiendasOSM(document.getElementById("tdOsm"), admin, ()=>renderTiendas(main));
   conectarFormPublicar(body, "tienda", f=>({distrito:(f.querySelector("#pfDist")||{}).value||null}), ()=>renderTiendas(main));
   conectarOcultar(body, ()=>renderTiendas(main));
 }
@@ -2137,12 +2454,12 @@ function aplicarMarca(){
   const i = document.getElementById("hdrLogoImg"); if(i) i.src = marcaLogo();
   document.querySelectorAll(".hero-marca .hero-kicker").forEach(k=>k.textContent = marcaNombre());
 }
-function urlSegura(u){ return /^https?:\/\//i.test(u||"") ? u : ""; }
+function urlSegura(u){ return /^(https?:\/\/|assets\/)/i.test(u||"") ? u : ""; }
 
 /* ---- Fotos por sección (Finca, Acopio, Transformación, AgriTec, AgriQuest, Instituciones, Tiendas) ---- */
 const BANNER_INFO = {
   campo:{t:"Finca", c:"34,110,60"}, primario:{t:"Acopio", c:"150,95,40"}, transformacion:{t:"Transformación", c:"110,60,140"},
-  agritec:{t:"AgriTec", c:"40,90,160"}, agriquest:{t:"AgriQuest", c:"20,120,120"}, instituciones:{t:"Instituciones", c:"51,72,154"}, tiendas:{t:"Tiendas agro", c:"181,69,47"}
+  agritec:{t:"AgriTec", c:"40,90,160"}, agriquest:{t:"AgriQuest", c:"20,120,120"}, instituciones:{t:"Instituciones", c:"51,72,154"}, tiendas:{t:"Tiendas agro", c:"181,69,47"}, biblioteca:{t:"Suelos y territorio", c:"31,122,98"}
 };
 function getBanners(){ try{ return JSON.parse(localStorage.getItem("agrigis_banners")||"{}")||{}; }catch(e){ return {}; } }
 function ponerBanner(main, clave, delgado){
@@ -3504,6 +3821,13 @@ async function startVoiceFlow(){
   if(window.__vozCancelar) return;
   if(!frase){ vozPanel("<p>No logré escucharte. Toca el micrófono e inténtalo otra vez.</p>"); setTimeout(hideVoicePanel,3500); return; }
   const t0 = vozNormalizar(frase);
+  if(esPregunta(frase) && !/\b(registr|anot|guard)/.test(t0)){
+    vozPanel(`<p>Escuché: <i>"${escHtml(frase)}"</i></p><p>🤖 Buscando en lo que AGRIGIS sabe…</p>`);
+    const r = await preguntarAgrigis(frase);
+    vozPanel(`<p><i>"${escHtml(frase)}"</i></p><p>${escHtml(r.respuesta||"")}</p>${(r.fuentes||[]).length?`<p class="voz-ej">Fuente: ${escHtml(r.fuentes.join(" · "))}</p>`:""}`);
+    await vozDecir(r.respuesta||"");
+    setTimeout(hideVoicePanel, 12000); return;
+  }
   vozPanel(`<p>Escuché: <i>"${escHtml(frase)}"</i></p><p>🤖 Entendiendo…</p>`);
   const ia = await vozIA("frase", frase);
   if(window.__vozCancelar) return;
@@ -3829,7 +4153,12 @@ function initAqMap(){
   });
   const hibrido = L.layerGroup([satelite, etiquetasHibrido]);
   satelite.addTo(aqMap);
-  L.control.layers({"Satélite": satelite, "Híbrido (satélite + nombres)": hibrido, "Mapa (calles y límites)": mapaLimites}, {}, {position:'topright'}).addTo(aqMap);
+  const capaDist = L.geoJSON(null, {style:{color:"#ffd54f", weight:2, fillOpacity:0.04, dashArray:"6 4"},
+    onEachFeature:(f,l)=>{ const p=f.properties; l.bindPopup(`<b>${escHtml(p.nombre)}</b><br>${escHtml(p.provincia)} – ${escHtml(p.region)}<br>Capital: ${escHtml(p.capital||"—")}<br>Población ${escHtml(p.poblacion_anio||"")}: ${p.poblacion?p.poblacion.toLocaleString("es-PE"):"—"}<br>Superficie aprox.: ${p.superficie_km2.toLocaleString("es-PE")} km²${p.altitud_m?"<br>Altitud: "+p.altitud_m+" m":""}<br><small>OpenStreetMap · Wikidata</small>`);
+      l.bindTooltip(p.nombre, {permanent:false, direction:"center", className:"dist-tt"}); }});
+  cargarDistritosGeo().then(g=>{ if(g) capaDist.addData(g); });
+  capaDist.addTo(aqMap);
+  L.control.layers({"Satélite": satelite, "Híbrido (satélite + nombres)": hibrido, "Mapa (calles y límites)": mapaLimites}, {"Distritos del VRAEM": capaDist}, {position:'topright'}).addTo(aqMap);
 
   aqMarkersLayer = L.layerGroup().addTo(aqMap);
   drawSavedAreas();
