@@ -359,7 +359,7 @@ header{position:sticky; justify-content:space-between;}
 .av-item{pointer-events:auto; background:#1d2b22; color:#fff; padding:11px 14px; border-radius:12px; font-size:13.5px; box-shadow:0 6px 20px rgba(0,0,0,.3); white-space:pre-line; transition:opacity .4s, transform .4s;}
 .av-item.av-fuera{opacity:0; transform:translateY(10px);}
 .aq-dibujando .leaflet-interactive{pointer-events:none !important;} .aq-dibujando{cursor:crosshair !important;} .aq-dibujando .leaflet-grab{cursor:crosshair !important;}
-.aq-lejos .dist-lbl{display:none;} .dist-lbl{background:transparent; border:0; box-shadow:none; color:#ffe082; font-weight:700; font-size:11px; text-shadow:0 0 3px #000,0 0 3px #000;} .dist-lbl:before{display:none;}
+.aq-lejos .dist-lbl{display:none;} .leaflet-tooltip.dist-lbl{background:transparent !important; border:0 !important; box-shadow:none !important; color:#ffe082 !important; font-weight:700; font-size:11.5px; text-shadow:0 0 3px #000,0 0 3px #000,0 0 2px #000; padding:0;} .leaflet-tooltip.dist-lbl:before{display:none !important;} .dist-lbl{background:transparent; border:0; box-shadow:none; color:#ffe082; font-weight:700; font-size:11px; text-shadow:0 0 3px #000,0 0 3px #000;} .dist-lbl:before{display:none;}
 .qgis-tt{background:rgba(20,30,24,.78); color:#fff; border:0; font-size:11px; font-weight:600; box-shadow:none;} .qgis-tt:before{display:none;}
 .s2-fecha{background:rgba(0,0,0,.65); color:#fff; font-size:11.5px; padding:4px 8px; border-radius:8px;}
 .al-prog small{display:block; font-size:11.5px; color:var(--gray-500); margin-top:6px;}
@@ -907,7 +907,7 @@ let currentArea = "campo";
 let currentModuleId = "inicio";
 let currentUserName = "";
 
-const VERSION_APP = "v35 · 19-12-2026";
+const VERSION_APP = "v36 · 19-12-2026";
 /* ================= Supabase: conexión y sincronización ================= */
 const SUPABASE_URL = "https://ldsencyeydodpgtmddji.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_OQd40jQcb-4OIryN8IaKHQ_k9GCdejW";
@@ -1401,9 +1401,9 @@ function renderConfig(main){
       <div class="pl-item"><div class="pl-tit">🗄️ Supabase · base de datos, usuarios y fotos <span class="pl-urg">Prioridad 1</span></div>
         <div class="pl-txt">Plan actual: <b>Gratis</b> — se <b>pausa tras 1 semana sin uso</b>, 500 MB de datos, 1 GB de fotos, 5 GB de tráfico al mes. Plan <b>Pro (desde 25 US$/mes)</b>: no se pausa, 8 GB de datos, 100 GB de archivos, 250 GB de tráfico, 100 000 usuarios activos/mes y copias de seguridad diarias. Deja activado el <b>tope de gasto</b> (Spend cap) para que nunca cobre de más.</div>
         <div class="ins-links"><a href="https://supabase.com/pricing" target="_blank" rel="noopener">Ver planes ↗</a><a href="https://supabase.com/dashboard/org/_/billing" target="_blank" rel="noopener">Pagar / facturación ↗</a><a href="https://supabase.com/dashboard/org/_/usage" target="_blank" rel="noopener">Ver consumo actual ↗</a></div></div>
-      <div class="pl-item"><div class="pl-tit">🛰️ Imagen satelital Esri (mapa principal) <span class="pl-urg">Prioridad 2</span></div>
-        <div class="pl-txt">Hoy se usa el servicio público de Esri sin clave. Para uso comercial con muchos usuarios corresponde una cuenta <b>ArcGIS Location Platform</b>: incluye <b>2 millones de teselas gratis al mes</b> y luego unos <b>0,15 US$ por cada 1000</b> (o "sesiones": 1000 gratis y 4 US$ por cada 1000). Con la clave, AGRIGIS la usará sin cambiar nada más.</div>
-        <div class="ins-links"><a href="https://location.arcgis.com/pricing/" target="_blank" rel="noopener">Ver precios ↗</a><a href="https://location.arcgis.com/sign-up/" target="_blank" rel="noopener">Crear cuenta ↗</a><a href="https://location.arcgis.com/faq/" target="_blank" rel="noopener">Preguntas frecuentes ↗</a></div></div>
+      <div class="pl-item"><div class="pl-tit">🛰️ Imágenes de alta resolución: ruta QGIS (sin ArcGIS) <span class="pl-urg">Prioridad 2</span></div>
+        <div class="pl-txt">Decisión: no depender de ArcGIS. Las imágenes nítidas propias (dron, ortofotos, mapas) se procesan en <b>QGIS</b> y se publican con el complemento <b>AGRIGIS Enlace</b> como teselas dentro de la app: costo de licencia <b>0</b>. Sentinel‑2 queda como imagen actualizada gratuita. El fondo Esri actual es un servicio público de terceros: úsalo como referencia y, si crece mucho el uso, reemplázalo por imágenes propias desde QGIS.</div>
+        <div class="ins-links"><a href="https://qgis.org/download/" target="_blank" rel="noopener">Descargar QGIS ↗</a><a href="https://docs.qgis.org/latest/es/docs/user_manual/processing_algs/qgis/rastertools.html" target="_blank" rel="noopener">Generar teselas XYZ ↗</a></div></div>
       <div class="pl-item"><div class="pl-tit">🌍 Sentinel‑2 (imágenes recientes) <span class="pl-ok">Gratis</span></div>
         <div class="pl-txt">Datos abiertos de Copernicus/ESA. Si más adelante quieres análisis propios (NDVI por parcela, series de tiempo), se puede usar el Copernicus Data Space con su cuota gratuita.</div>
         <div class="ins-links"><a href="https://dataspace.copernicus.eu/" target="_blank" rel="noopener">Copernicus Data Space ↗</a></div></div>
