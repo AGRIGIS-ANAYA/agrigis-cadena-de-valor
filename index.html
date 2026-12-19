@@ -339,6 +339,7 @@ header{position:sticky; justify-content:space-between;}
 .aj-col.on{box-shadow:0 0 0 3px #1d2b22;} .aj-col-x{background:#f1f3f1; font-size:15px;}
 .aj-mods{display:flex; flex-direction:column; gap:6px; font-size:13px;} .aj-mods label{display:flex; align-items:center; gap:8px;} .aj-mods input[type=checkbox]{width:18px; height:18px; flex:none; margin:0;}
 .aj-al{justify-content:space-between;} .aj-al input{width:80px;}
+.aq-lejos .dist-lbl{display:none;} .dist-lbl{background:transparent; border:0; box-shadow:none; color:#ffe082; font-weight:700; font-size:11px; text-shadow:0 0 3px #000,0 0 3px #000;} .dist-lbl:before{display:none;}
 .qgis-tt{background:rgba(20,30,24,.78); color:#fff; border:0; font-size:11px; font-weight:600; box-shadow:none;} .qgis-tt:before{display:none;}
 .s2-fecha{background:rgba(0,0,0,.65); color:#fff; font-size:11.5px; padding:4px 8px; border-radius:8px;}
 .al-prog small{display:block; font-size:11.5px; color:var(--gray-500); margin-top:6px;}
@@ -886,7 +887,7 @@ let currentArea = "campo";
 let currentModuleId = "inicio";
 let currentUserName = "";
 
-const VERSION_APP = "v28 · 18-12-2026";
+const VERSION_APP = "v29 · 18-12-2026";
 /* ================= Supabase: conexión y sincronización ================= */
 const SUPABASE_URL = "https://ldsencyeydodpgtmddji.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_OQd40jQcb-4OIryN8IaKHQ_k9GCdejW";
@@ -4495,7 +4496,10 @@ function initAqMap(){
   if(!aqMap.getPane("limites")) aqMap.createPane("limites").style.zIndex = 360;
   const capaDist = L.geoJSON(null, {pane:"limites", style:{color:"#ffd54f", weight:2, fillOpacity:0.04, dashArray:"6 4"},
     onEachFeature:(f,l)=>{ const p=f.properties; l.bindPopup(`<b>${escHtml(p.nombre)}</b><br>${escHtml(p.provincia)} – ${escHtml(p.region)}<br>Capital: ${escHtml(p.capital||"—")}<br>Población ${escHtml(p.poblacion_anio||"")}: ${p.poblacion?p.poblacion.toLocaleString("es-PE"):"—"}<br>Superficie aprox.: ${p.superficie_km2.toLocaleString("es-PE")} km²${p.altitud_m?"<br>Altitud: "+p.altitud_m+" m":""}<br><small>OpenStreetMap · Wikidata</small>`);
-      l.bindTooltip(p.nombre, {permanent:false, direction:"center", className:"dist-tt"}); }});
+      l.bindTooltip(p.nombre, {permanent:true, direction:"center", className:"dist-tt dist-lbl"}); }});
+  /* nombres de distritos siempre visibles al acercarse (zoom ≥ 9) */
+  const nombresDist = ()=>aqMap.getContainer().classList.toggle("aq-lejos", aqMap.getZoom() < 9);
+  aqMap.on("zoomend", nombresDist); nombresDist();
   cargarDistritosGeo().then(g=>{ if(g) capaDist.addData(g); });
   capaDist.addTo(aqMap);
   const capaAnp = capaANP("limites");
