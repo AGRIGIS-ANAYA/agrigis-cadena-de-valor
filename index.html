@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<title>AGRIGIS · Cadena de Valor Cacao</title>
+<title>AGRIGIS</title>
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -342,7 +342,7 @@ header{position:sticky; justify-content:space-between;}
 .clima-caja{position:absolute; top:14px; right:14px; z-index:3; display:flex; align-items:center; gap:8px; padding:7px 13px 7px 10px; border-radius:999px; background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.08)); border:1px solid rgba(255,255,255,.35); color:#fff; text-decoration:none; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); box-shadow:0 6px 20px rgba(0,0,0,.22); animation:clEntra .6s ease both;}
 .clima-caja .cl-ic{display:flex;} .clima-caja .cl-t{font-size:24px; font-weight:800; letter-spacing:-.02em; line-height:1; text-shadow:0 1px 6px rgba(0,0,0,.3);}
 .clima-caja .cl-t sup{font-size:11px; font-weight:700; margin-left:1px; vertical-align:top; position:relative; top:2px;}
-.clima-caja .cl-lug{font-size:10px; line-height:1.25; opacity:.85; border-left:1px solid rgba(255,255,255,.35); padding-left:8px; font-weight:600;}
+.clima-caja .cl-lug{font-size:11px; line-height:1.25; opacity:.85; border-left:1px solid rgba(255,255,255,.35); padding-left:8px; font-weight:600;}
 .clima-caja:hover{background:linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,.12));}
 .clima-caja.cl-nuevo{animation:clNuevo 1.6s ease 2;} @keyframes clNuevo{50%{box-shadow:0 0 0 5px rgba(255,213,79,.55);}} @keyframes clEntra{from{opacity:0; transform:translateY(-6px);}}
 @media (max-width:700px){ .clima-caja{top:62px; right:10px; padding:5px 11px 5px 8px; gap:6px;} .clima-caja .cl-t{font-size:20px;} }
@@ -490,7 +490,7 @@ body.publico #voiceBtn, body.publico .voice-btn, body.publico #voiceHelpBtn{disp
   <div class="login-card">
     <button id="btnVolverPortada" class="land-volver">← Volver a la portada</button>
     <img src="assets/logo.png" alt="AGRIGIS" style="width:64px;height:64px;display:block;margin:0 auto 10px;">
-    <h2 style="text-align:center;">AGRIGIS · Cadena de Valor</h2>
+    <h2 style="text-align:center;">AGRIGIS</h2>
     <p class="sub">Ingresa con la cuenta que te compartieron</p>
     <label>Correo electrónico</label>
     <input type="email" id="authEmail" placeholder="tucorreo@ejemplo.com">
@@ -904,7 +904,7 @@ let currentArea = "campo";
 let currentModuleId = "inicio";
 let currentUserName = "";
 
-const VERSION_APP = "v32 · 19-12-2026";
+const VERSION_APP = "v33 · 19-12-2026";
 /* ================= Supabase: conexión y sincronización ================= */
 const SUPABASE_URL = "https://ldsencyeydodpgtmddji.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_OQd40jQcb-4OIryN8IaKHQ_k9GCdejW";
@@ -1425,7 +1425,7 @@ function renderConfig(main){
     </div>
     <div class="card">
       <b>Acerca de esta app</b>
-      <p style="font-size:12.5px; color:var(--gray-700);">AGRIGIS · Cadena de Valor. Los datos se guardan en el navegador de este dispositivo. Usa Respaldo/Importar JSON para trasladar información entre PC y celular.</p>
+      <p style="font-size:12.5px; color:var(--gray-700);">AGRIGIS. Los datos se guardan en el navegador de este dispositivo. Usa Respaldo/Importar JSON para trasladar información entre PC y celular.</p>
     </div>`;
   document.getElementById("btnVoiceGuideCfg").onclick = showVoiceGuide;
   configPortada();
@@ -2908,7 +2908,7 @@ async function mostrarAcercaDe(){
   const fila = (t,v)=> v ? `<div class="ac-fila"><span>${t}</span><b>${v}</b></div>` : "";
   document.getElementById("modalArea").innerHTML = `
     <div class="modal-overlay" id="overlay"><div class="modal">
-      <div class="ac-head"><img src="assets/logo.png" alt=""><div><b>AGRIGIS</b><small>Cadena de Valor · versión ${escHtml(VERSION_APP)}</small></div></div>
+      <div class="ac-head"><img src="assets/logo.png" alt=""><div><b>AGRIGIS</b><small>Versión ${escHtml(VERSION_APP)}</small></div></div>
       <p style="font-size:13px;margin:10px 0;">Esta aplicación fue creada y es mantenida por <b>${escHtml(EMPRESA_CREADORA)}</b>.</p>
       <div class="ac-datos">
         ${fila("Empresa", escHtml(EMPRESA_CREADORA))}
@@ -2967,7 +2967,7 @@ function climaCajaHTML(){
   const t = Math.round(Number(d.temp));
   return `<a class="clima-caja" id="climaCaja" href="${escHtml(d.url||"https://www.senamhi.gob.pe")}" target="_blank" rel="noopener" title="Temperatura medida por la estación SENAMHI ${escHtml(d.estacion||"")} a las ${escHtml(hora||"")} (${escHtml(fecha||"")}). Toca para ver todos los datos oficiales.">
     <span class="cl-ic">${icono}</span><span class="cl-t">${t}<sup>°C</sup></span>
-    <span class="cl-lug">${escHtml((d.estacion||"").charAt(0) + (d.estacion||"").slice(1).toLowerCase())}<br>${escHtml(hora||"")}</span></a>`;
+    <span class="cl-lug">${escHtml(hora||"")}</span></a>`;
 }
 /* Lee el gráfico público de la estación directamente desde el celular o la PC del usuario
    (SENAMHI lo permite; desde servidores del extranjero no responde). */
