@@ -346,6 +346,9 @@ header{position:sticky; justify-content:space-between;}
 .clima-caja:hover{background:linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,.12));}
 .clima-caja.cl-nuevo{animation:clNuevo 1.6s ease 2;} @keyframes clNuevo{50%{box-shadow:0 0 0 5px rgba(255,213,79,.55);}} @keyframes clEntra{from{opacity:0; transform:translateY(-6px);}}
 @media (max-width:700px){ .clima-caja{top:12px; right:10px; padding:5px 11px 5px 8px; gap:6px;} .clima-caja .cl-t{font-size:20px;} }
+.pl-item{border-top:1px solid var(--gray-200,#e3e7e4); padding:10px 0;} .pl-tit{font-weight:700; font-size:13.5px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+.pl-txt{font-size:12.5px; color:var(--gray-700,#445); margin:4px 0 6px; line-height:1.45;}
+.pl-urg{font-size:10.5px; background:#fff3e0; color:#b45309; border-radius:20px; padding:2px 8px; font-weight:700;} .pl-ok{font-size:10.5px; background:#e8f5e9; color:#1f7a3f; border-radius:20px; padding:2px 8px; font-weight:700;}
 .fm-fondo{position:fixed; inset:0; background:rgba(10,20,14,.55); z-index:4000; display:flex; align-items:center; justify-content:center; padding:16px;}
 .fm-caja{background:#fff; border-radius:16px; padding:18px; width:min(420px,100%); max-height:90vh; overflow:auto; box-shadow:0 12px 40px rgba(0,0,0,.35);}
 .fm-caja h3{margin:0 0 12px; font-size:17px; color:#1d2b22;}
@@ -904,7 +907,7 @@ let currentArea = "campo";
 let currentModuleId = "inicio";
 let currentUserName = "";
 
-const VERSION_APP = "v34 · 19-12-2026";
+const VERSION_APP = "v35 · 19-12-2026";
 /* ================= Supabase: conexión y sincronización ================= */
 const SUPABASE_URL = "https://ldsencyeydodpgtmddji.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_OQd40jQcb-4OIryN8IaKHQ_k9GCdejW";
@@ -1382,16 +1385,35 @@ function renderConfig(main){
       <button class="primary" id="btnSaveProfile" style="margin-top:10px;">Guardar perfil</button>
     </div>
     <div class="card" id="cfgMarca">
-      <b>Mi logo y nombre</b>
-      <p style="font-size:12.5px; color:var(--gray-700);">Tu logo aparece arriba a la derecha y tu nombre en la portada. Así la app es tuya.</p>
+      <b>Mi logo</b>
+      <p style="font-size:12.5px; color:var(--gray-700);">Tu logo aparece arriba a la derecha. Así la app es tuya.</p>
       <div style="display:flex; align-items:center; gap:12px; margin:8px 0;">
         <img id="mkLogoPrev" src="" alt="" style="width:64px;height:64px;object-fit:contain;border-radius:14px;border:1px solid var(--gray-200,#ddd);background:#fff;">
         <div style="display:flex;flex-wrap:wrap;gap:6px;"><button id="btnMkLogo">Cambiar logo</button><button id="btnMkLogoX">Usar logo AGRIGIS</button></div>
         <input type="file" id="mkLogoFile" accept="image/*" hidden>
       </div>
-      <div class="field"><label>Nombre de tu finca o empresa (sale en la portada)</label><input type="text" id="mkNombre" maxlength="60"></div>
-      <button class="primary" id="btnMkGuardar">Guardar nombre</button> <span id="mkMsg" style="font-size:12px;"></span>
+      <div class="field" hidden><label>Nombre de tu finca o empresa</label><input type="text" id="mkNombre" maxlength="60"></div>
+      <button class="primary" id="btnMkGuardar" hidden>Guardar nombre</button> <span id="mkMsg" style="font-size:12px;"></span>
     </div>
+    ${window.esAdmin ? `<div class="card" id="cfgPlanes">
+      <b>Servicios y planes de pago (solo administrador)</b>
+      <p style="font-size:12.5px; color:var(--gray-700);">Hoy todo funciona en planes gratuitos. Antes de pasar de unos cientos de usuarios activos, conviene contratar estos servicios para que la app no se detenga. Datos revisados el 19-12-2026; confirma precios en cada enlace.</p>
+      <div class="pl-item"><div class="pl-tit">🗄️ Supabase · base de datos, usuarios y fotos <span class="pl-urg">Prioridad 1</span></div>
+        <div class="pl-txt">Plan actual: <b>Gratis</b> — se <b>pausa tras 1 semana sin uso</b>, 500 MB de datos, 1 GB de fotos, 5 GB de tráfico al mes. Plan <b>Pro (desde 25 US$/mes)</b>: no se pausa, 8 GB de datos, 100 GB de archivos, 250 GB de tráfico, 100 000 usuarios activos/mes y copias de seguridad diarias. Deja activado el <b>tope de gasto</b> (Spend cap) para que nunca cobre de más.</div>
+        <div class="ins-links"><a href="https://supabase.com/pricing" target="_blank" rel="noopener">Ver planes ↗</a><a href="https://supabase.com/dashboard/org/_/billing" target="_blank" rel="noopener">Pagar / facturación ↗</a><a href="https://supabase.com/dashboard/org/_/usage" target="_blank" rel="noopener">Ver consumo actual ↗</a></div></div>
+      <div class="pl-item"><div class="pl-tit">🛰️ Imagen satelital Esri (mapa principal) <span class="pl-urg">Prioridad 2</span></div>
+        <div class="pl-txt">Hoy se usa el servicio público de Esri sin clave. Para uso comercial con muchos usuarios corresponde una cuenta <b>ArcGIS Location Platform</b>: incluye <b>2 millones de teselas gratis al mes</b> y luego unos <b>0,15 US$ por cada 1000</b> (o "sesiones": 1000 gratis y 4 US$ por cada 1000). Con la clave, AGRIGIS la usará sin cambiar nada más.</div>
+        <div class="ins-links"><a href="https://location.arcgis.com/pricing/" target="_blank" rel="noopener">Ver precios ↗</a><a href="https://location.arcgis.com/sign-up/" target="_blank" rel="noopener">Crear cuenta ↗</a><a href="https://location.arcgis.com/faq/" target="_blank" rel="noopener">Preguntas frecuentes ↗</a></div></div>
+      <div class="pl-item"><div class="pl-tit">🌍 Sentinel‑2 (imágenes recientes) <span class="pl-ok">Gratis</span></div>
+        <div class="pl-txt">Datos abiertos de Copernicus/ESA. Si más adelante quieres análisis propios (NDVI por parcela, series de tiempo), se puede usar el Copernicus Data Space con su cuota gratuita.</div>
+        <div class="ins-links"><a href="https://dataspace.copernicus.eu/" target="_blank" rel="noopener">Copernicus Data Space ↗</a></div></div>
+      <div class="pl-item"><div class="pl-tit">🌐 Publicación de la app (hoy: GitHub Pages) <span class="pl-urg">Prioridad 3</span></div>
+        <div class="pl-txt">GitHub Pages tiene un límite blando de <b>100 GB de tráfico al mes</b> y sus reglas no permiten usarlo como servicio comercial. Para 1000+ usuarios conviene pasar a <b>Cloudflare Pages</b> (gratis, tráfico ilimitado; cada archivo máx. 25 MB). Se publica desde la misma carpeta.</div>
+        <div class="ins-links"><a href="https://docs.github.com/es/pages/getting-started-with-github-pages/github-pages-limits" target="_blank" rel="noopener">Límites GitHub Pages ↗</a><a href="https://pages.cloudflare.com/" target="_blank" rel="noopener">Cloudflare Pages ↗</a></div></div>
+      <div class="pl-item"><div class="pl-tit">🎙️ IA de voz (Google Gemini)</div>
+        <div class="pl-txt">Funciona con la cuota gratuita de tu clave. Con muchos usuarios hablando a la vez se activa la facturación en Google AI Studio.</div>
+        <div class="ins-links"><a href="https://ai.google.dev/pricing" target="_blank" rel="noopener">Precios Gemini ↗</a><a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio ↗</a></div></div>
+    </div>` : ""}
     <div class="card" id="cfgPortada">
       <b>Fotos de portada</b>
       <p style="font-size:12.5px; color:var(--gray-700);">Pon fotos de tu chacra, tu familia o tu cosecha. Si subes varias, la portada las va cambiando sola cada 7 segundos.</p>
