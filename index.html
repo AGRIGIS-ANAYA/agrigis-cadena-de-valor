@@ -339,6 +339,7 @@ header{position:sticky; justify-content:space-between;}
 .aj-col.on{box-shadow:0 0 0 3px #1d2b22;} .aj-col-x{background:#f1f3f1; font-size:15px;}
 .aj-mods{display:flex; flex-direction:column; gap:6px; font-size:13px;} .aj-mods label{display:flex; align-items:center; gap:8px;} .aj-mods input[type=checkbox]{width:18px; height:18px; flex:none; margin:0;}
 .aj-al{justify-content:space-between;} .aj-al input{width:80px;}
+.aq-dibujando .leaflet-interactive{pointer-events:none !important;} .aq-dibujando{cursor:crosshair !important;} .aq-dibujando .leaflet-grab{cursor:crosshair !important;}
 .aq-lejos .dist-lbl{display:none;} .dist-lbl{background:transparent; border:0; box-shadow:none; color:#ffe082; font-weight:700; font-size:11px; text-shadow:0 0 3px #000,0 0 3px #000;} .dist-lbl:before{display:none;}
 .qgis-tt{background:rgba(20,30,24,.78); color:#fff; border:0; font-size:11px; font-weight:600; box-shadow:none;} .qgis-tt:before{display:none;}
 .s2-fecha{background:rgba(0,0,0,.65); color:#fff; font-size:11.5px; padding:4px 8px; border-radius:8px;}
@@ -887,7 +888,7 @@ let currentArea = "campo";
 let currentModuleId = "inicio";
 let currentUserName = "";
 
-const VERSION_APP = "v29 · 18-12-2026";
+const VERSION_APP = "v30 · 19-12-2026";
 /* ================= Supabase: conexión y sincronización ================= */
 const SUPABASE_URL = "https://ldsencyeydodpgtmddji.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_OQd40jQcb-4OIryN8IaKHQ_k9GCdejW";
@@ -4533,19 +4534,42 @@ function initAqMap(){
 function onAqMapClick(e){
   if(!aqDrawing) return;
   aqDrawPoints.push([e.latlng.lat, e.latlng.lng]);
+  dibujarBorrador();
+}
+/* Borrador del polígono: línea, relleno y vértices numerados; no captura toques */
+function dibujarBorrador(){
   if(aqDrawLayer) aqMap.removeLayer(aqDrawLayer);
-  aqDrawLayer = L.polygon(aqDrawPoints, {color:"#3a7247"}).addTo(aqMap);
+  const g = L.layerGroup();
+  if(aqDrawPoints.length>=2) L.polygon(aqDrawPoints, {color:"#ffeb3b", weight:3, dashArray:"6 4", fillColor:"#3a7247", fillOpacity:0.25, interactive:false}).addTo(g);
+  aqDrawPoints.forEach((p,i)=>L.circleMarker(p, {radius:6, color:"#fff", weight:2, fillColor:"#e53935", fillOpacity:1, interactive:false}).bindTooltip(String(i+1), {permanent:true, direction:"top", className:"qgis-tt"}).addTo(g));
+  aqDrawLayer = g.addTo(aqMap);
+  const info = document.getElementById("aqDrawHint");
+  if(info && aqDrawPoints.length) info.dataset.n = aqDrawPoints.length >= 3 ? `${aqDrawPoints.length} puntos · ${calcPolygonHa(aqDrawPoints).toFixed(2)} ha` : `${aqDrawPoints.length} punto(s)`;
+  const ctr = document.getElementById("aqDrawCount"); if(ctr) ctr.textContent = info ? (info.dataset.n||"") : "";
+}
+function modoDibujo(activo){
+  const c = aqMap && aqMap.getContainer(); if(!c) return;
+  c.classList.toggle("aq-dibujando", activo);   /* las capas dejan pasar los toques al mapa */
+  if(activo) aqMap.closePopup();
+  let b = document.getElementById("btnAqUndo");
+  if(activo && !b){
+    b = document.createElement("button"); b.id = "btnAqUndo"; b.type = "button"; b.textContent = "↶ Deshacer último punto";
+    b.onclick = ()=>{ aqDrawPoints.pop(); dibujarBorrador(); };
+    const cnt = document.createElement("span"); cnt.id = "aqDrawCount"; cnt.style.cssText = "font-size:12.5px;font-weight:700;margin-left:6px;";
+    const ref = document.getElementById("btnAqAddPointGps"); if(ref){ ref.after(b); b.after(cnt); }
+  }
+  if(!activo){ const u = document.getElementById("btnAqUndo"), n = document.getElementById("aqDrawCount"); if(u) u.remove(); if(n) n.remove(); }
 }
 
 document.addEventListener("click", (e)=>{
   if(e.target && e.target.id==="btnAqDraw"){
     if(!aqDrawing){
-      aqDrawing = true; aqDrawPoints=[];
+      aqDrawing = true; aqDrawPoints=[]; modoDibujo(true);
       e.target.textContent = "Terminar y calcular área";
       document.getElementById("btnAqAddPointGps").style.display="inline-block";
       document.getElementById("aqDrawHint").style.display="block";
     } else {
-      aqDrawing = false;
+      aqDrawing = false; modoDibujo(false);
       e.target.textContent = "Dibujar área";
       document.getElementById("btnAqAddPointGps").style.display="none";
       document.getElementById("aqDrawHint").style.display="none";
@@ -4595,8 +4619,7 @@ document.addEventListener("click", (e)=>{
     navigator.geolocation.getCurrentPosition(pos=>{
       e.target.textContent = "📍 Agregar esquina aquí (GPS)";
       aqDrawPoints.push([pos.coords.latitude, pos.coords.longitude]);
-      if(aqDrawLayer) aqMap.removeLayer(aqDrawLayer);
-      aqDrawLayer = L.polygon(aqDrawPoints, {color:"#3a7247"}).addTo(aqMap);
+      dibujarBorrador();
       aqMap.panTo([pos.coords.latitude, pos.coords.longitude]);
     }, err=>{ e.target.textContent = "📍 Agregar esquina aquí (GPS)"; alert("No se pudo obtener tu ubicación: "+err.message); });
   }
