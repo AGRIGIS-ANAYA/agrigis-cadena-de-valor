@@ -339,6 +339,15 @@ header{position:sticky; justify-content:space-between;}
 .aj-col.on{box-shadow:0 0 0 3px #1d2b22;} .aj-col-x{background:#f1f3f1; font-size:15px;}
 .aj-mods{display:flex; flex-direction:column; gap:6px; font-size:13px;} .aj-mods label{display:flex; align-items:center; gap:8px;} .aj-mods input[type=checkbox]{width:18px; height:18px; flex:none; margin:0;}
 .aj-al{justify-content:space-between;} .aj-al input{width:80px;}
+.fm-fondo{position:fixed; inset:0; background:rgba(10,20,14,.55); z-index:4000; display:flex; align-items:center; justify-content:center; padding:16px;}
+.fm-caja{background:#fff; border-radius:16px; padding:18px; width:min(420px,100%); max-height:90vh; overflow:auto; box-shadow:0 12px 40px rgba(0,0,0,.35);}
+.fm-caja h3{margin:0 0 12px; font-size:17px; color:#1d2b22;}
+.fm-campo{display:flex; flex-direction:column; gap:4px; margin-bottom:10px; font-size:13px; color:#4a5a50;}
+.fm-campo input,.fm-campo select,.fm-campo textarea{font-size:15px;}
+.fm-bot{display:flex; justify-content:flex-end; gap:8px; margin-top:6px;}
+#avisosApp{position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:4100; display:flex; flex-direction:column; gap:8px; width:min(92vw,420px); pointer-events:none;}
+.av-item{pointer-events:auto; background:#1d2b22; color:#fff; padding:11px 14px; border-radius:12px; font-size:13.5px; box-shadow:0 6px 20px rgba(0,0,0,.3); white-space:pre-line; transition:opacity .4s, transform .4s;}
+.av-item.av-fuera{opacity:0; transform:translateY(10px);}
 .aq-dibujando .leaflet-interactive{pointer-events:none !important;} .aq-dibujando{cursor:crosshair !important;} .aq-dibujando .leaflet-grab{cursor:crosshair !important;}
 .aq-lejos .dist-lbl{display:none;} .dist-lbl{background:transparent; border:0; box-shadow:none; color:#ffe082; font-weight:700; font-size:11px; text-shadow:0 0 3px #000,0 0 3px #000;} .dist-lbl:before{display:none;}
 .qgis-tt{background:rgba(20,30,24,.78); color:#fff; border:0; font-size:11px; font-weight:600; box-shadow:none;} .qgis-tt:before{display:none;}
@@ -888,7 +897,7 @@ let currentArea = "campo";
 let currentModuleId = "inicio";
 let currentUserName = "";
 
-const VERSION_APP = "v30 · 19-12-2026";
+const VERSION_APP = "v31 · 19-12-2026";
 /* ================= Supabase: conexión y sincronización ================= */
 const SUPABASE_URL = "https://ldsencyeydodpgtmddji.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_OQd40jQcb-4OIryN8IaKHQ_k9GCdejW";
@@ -1944,6 +1953,38 @@ function capaANP(pane){
   return g;
 }
 
+/* ================= Formularios y avisos propios de la app =================
+   Reemplazan las ventanas emergentes del navegador (prompt/alert), que algunos navegadores
+   —y apps instaladas o integradas— bloquean o no muestran. */
+function formulario(titulo, campos, textoOk){
+  return new Promise(resolve=>{
+    const fondo = document.createElement("div"); fondo.className = "fm-fondo";
+    fondo.innerHTML = `<form class="fm-caja" autocomplete="off"><h3>${escHtml(titulo)}</h3>
+      ${campos.map(c=>`<label class="fm-campo"><span>${escHtml(c.label)}</span>${
+        c.tipo==="select" ? `<select name="${c.id}">${c.opciones.map(o=>{ const v = typeof o==="object"?o.v:o, t = typeof o==="object"?o.t:o; return `<option value="${escHtml(v)}" ${String(v)===String(c.valor??"")?"selected":""}>${escHtml(t)}</option>`; }).join("")}</select>`
+        : c.tipo==="area" ? `<textarea name="${c.id}" rows="3" placeholder="${escHtml(c.ph||"")}">${escHtml(c.valor??"")}</textarea>`
+        : `<input name="${c.id}" value="${escHtml(c.valor??"")}" placeholder="${escHtml(c.ph||"")}" ${c.requerido?"required":""}>`}</label>`).join("")}
+      <div class="fm-bot"><button type="button" class="fm-no">Cancelar</button><button type="submit" class="primary">${escHtml(textoOk||"Guardar")}</button></div></form>`;
+    document.body.appendChild(fondo);
+    const f = fondo.querySelector("form"), primero = f.querySelector("input,select,textarea");
+    setTimeout(()=>{ if(primero){ primero.focus(); if(primero.select) primero.select(); } }, 50);
+    const cerrar = v=>{ fondo.remove(); resolve(v); };
+    f.onsubmit = e=>{ e.preventDefault(); const o = {}; campos.forEach(c=>{ o[c.id] = (f.elements[c.id].value||"").trim(); }); cerrar(o); };
+    f.querySelector(".fm-no").onclick = ()=>cerrar(null);
+    fondo.addEventListener("click", e=>{ if(e.target===fondo) cerrar(null); });
+    fondo.addEventListener("keydown", e=>{ if(e.key==="Escape") cerrar(null); });
+  });
+}
+function aviso(msg, ms){
+  let c = document.getElementById("avisosApp");
+  if(!c){ c = document.createElement("div"); c.id = "avisosApp"; document.body.appendChild(c); }
+  const d = document.createElement("div"); d.className = "av-item"; d.textContent = String(msg);
+  d.onclick = ()=>d.remove(); c.appendChild(d);
+  setTimeout(()=>{ d.classList.add("av-fuera"); setTimeout(()=>d.remove(), 400); }, ms || Math.min(9000, 2500 + String(msg).length*45));
+}
+/* alert() del navegador → aviso dentro de la app (siempre visible, no bloquea) */
+window.alert = m=>aviso(m);
+
 /* ================= Capas enviadas desde QGIS =================
    El complemento "AGRIGIS Enlace" de QGIS escribe en la carpeta qgis_agrigis/ del repositorio:
    capas.json (lista y estilo de cada capa), capas/*.geojson (vectores) y teselas/<id>/{z}/{x}/{y}.png
@@ -1992,12 +2033,17 @@ function popupArea(a, i){
     <table style="margin:6px 0;">${fila("Superficie", a.ha+" ha")}${fila("Perímetro", (per*1000).toLocaleString("es-PE",{maximumFractionDigits:0})+" m")}${fila("Vértices", pts.length)}${fila("Centro", a.lat&&a.lng ? (+a.lat).toFixed(5)+", "+(+a.lng).toFixed(5) : "")}${fila("Institución", a.institucion)}${fila("Proyecto / cultivo", a.proyecto)}${fila("Registrada", a.fecha)}${fila("Origen", a.origen)}</table>
     <div style="display:flex;gap:6px;flex-wrap:wrap;"><button onclick="aqMap.closePopup(); iniciarEdicionPoligono(${i})" style="padding:5px 10px;font-size:12px;min-height:0;">✏ Editar forma</button><button onclick="renombrarArea(${i})" style="padding:5px 10px;font-size:12px;min-height:0;">Renombrar</button></div></div>`;
 }
-function renombrarArea(i){
+async function renombrarArea(i){
+  aqMap && aqMap.closePopup();
   const l = getAreas(); if(!l[i]) return;
-  const n = prompt("Nuevo nombre del área:", l[i].nombre||""); if(n===null) return;
-  const p = prompt("Proyecto / cultivo:", l[i].proyecto||""); 
-  l[i].nombre = n.trim() || l[i].nombre; if(p!==null) l[i].proyecto = p.trim();
-  setAreasAQ(l); renderAqLists(); drawSavedAreas();
+  const r = await formulario("Datos del área", [
+    {id:"nombre", label:"Nombre", valor:l[i].nombre||"", requerido:true},
+    {id:"proyecto", label:"Proyecto / cultivo", valor:l[i].proyecto||""},
+    {id:"institucion", label:"Institución", valor:l[i].institucion||""}]);
+  if(!r) return;
+  const l2 = getAreas(); if(!l2[i]) return;
+  l2[i].nombre = r.nombre || l2[i].nombre; l2[i].proyecto = r.proyecto; l2[i].institucion = r.institucion;
+  setAreasAQ(l2); renderAqLists(); drawSavedAreas(); aviso("✓ Datos del área guardados");
 }
 
 /* ================= Aliados por la Conservación (SERNANP) =================
@@ -2081,10 +2127,14 @@ async function renderAliados(main){
     document.getElementById("alPlano").onclick = ()=>subirArchivoAliado(url=>{ const A = getAliado(); A.planos = (A.planos||[]).concat([{nombre:"Plano " + todayISO(), url}]); setAliado(A); renderAliados(main); }, ".pdf,image/*");
     document.getElementById("alDeAQ").onclick = ()=>{
       const aq = getAreas().filter(x=>x.puntos && x.puntos.length>=3); if(!aq.length){ alert("No tienes áreas dibujadas en AgriQuest."); return; }
-      const nombres = aq.map((x,i)=>`${i+1}. ${x.nombre} (${x.ha} ha)`).join("\n");
-      const r = prompt("Escribe los números de las áreas de conservación separados por coma:\n" + nombres); if(!r) return;
-      const sel = r.split(",").map(s=>aq[+s.trim()-1]).filter(Boolean);
+      const fondo = document.createElement("div"); fondo.className = "fm-fondo";
+      fondo.innerHTML = `<div class="fm-caja"><h3>¿Cuáles son áreas de conservación?</h3>${aq.map((x,i)=>`<label class="fm-campo" style="flex-direction:row;align-items:center;gap:8px;"><input type="checkbox" value="${i}" style="width:18px;height:18px;flex:none;"> ${escHtml(x.nombre)} (${escHtml(x.ha)} ha)</label>`).join("")}<div class="fm-bot"><button type="button" class="fm-no">Cancelar</button><button type="button" class="primary fm-si">Agregar</button></div></div>`;
+      document.body.appendChild(fondo);
+      fondo.querySelector(".fm-no").onclick = ()=>fondo.remove();
+      fondo.querySelector(".fm-si").onclick = ()=>{
+      const sel = [...fondo.querySelectorAll("input:checked")].map(c=>aq[+c.value]); fondo.remove(); if(!sel.length) return;
       const A = getAliado(); A.areas = (A.areas||[]).concat(sel.map(x=>({nombre:x.nombre, ha:x.ha, puntos:x.puntos}))); setAliado(A); renderAliados(main);
+      };
     };
   }
   if(tab==="licencia"){
@@ -3392,8 +3442,8 @@ function openFieldConfig(moduleId){
         fields.splice(parseInt(btn.dataset.idx),1); setFields(moduleId, fields); draw(); } };
     });
     document.querySelectorAll('[data-act="ren"]').forEach(btn=>{
-      btn.onclick = ()=>{ const idx=parseInt(btn.dataset.idx); const nuevo=prompt("Nueva etiqueta:", fields[idx].l);
-        if(nuevo){ fields[idx].l=nuevo; setFields(moduleId, fields); draw(); } };
+      btn.onclick = async ()=>{ const idx=parseInt(btn.dataset.idx); const r = await formulario("Cambiar etiqueta", [{id:"l", label:"Nueva etiqueta", valor:fields[idx].l, requerido:true}]);
+        if(r && r.l){ fields[idx].l=r.l; setFields(moduleId, fields); draw(); } };
     });
   }
   draw();
@@ -3543,10 +3593,11 @@ function renderAgromapa(main){
       if(tiles){ const pt = map.project(e.latlng, tiles.maxZ); px=pt.x; py=pt.y; } else { px=e.latlng.lng; py=H-e.latlng.lat; }
       const x=(px/W*100).toFixed(2), y=(py/H*100).toFixed(2);
       if(x<0||x>100||y<0||y>100) return;
-      const codigo = prompt("Código de sector (ej. EA-01):"); if(!codigo) return;
-      const nota = prompt("Nota (opcional):")||"";
-      const list = getSectores(); list.push({codigo, nota, x, y}); setSectores(list);
-      renderAgromapa(main);
+      formulario("Nuevo sector", [{id:"codigo", label:"Código de sector", ph:"Ej.: EA-01", requerido:true}, {id:"nota", label:"Nota (opcional)"}]).then(r=>{
+        if(!r || !r.codigo) return;
+        const list = getSectores(); list.push({codigo:r.codigo, nota:r.nota, x, y}); setSectores(list);
+        renderAgromapa(main);
+      });
     });
     const wrap = document.getElementById("amWrap");
     document.getElementById("amFull").onclick = ()=>{
@@ -4393,7 +4444,7 @@ function guardarEdicionPoligono(){
   setAreasAQ(areas);
   finalizarEdicionPoligono();
   renderAqLists();
-  alert("Área actualizada: "+ha.toFixed(2)+" ha");
+  aviso("✓ Área actualizada: "+ha.toFixed(2)+" ha");
 }
 
 function cancelarEdicionPoligono(){ finalizarEdicionPoligono(); }
@@ -4574,29 +4625,25 @@ document.addEventListener("click", (e)=>{
       document.getElementById("btnAqAddPointGps").style.display="none";
       document.getElementById("aqDrawHint").style.display="none";
       if(aqDrawPoints.length>=3){
-        const ha = calcPolygonHa(aqDrawPoints);
-        const nombre = prompt("Nombre para esta área (ej. Sector nuevo):", "Área "+(getAreas().length+1));
-        if(nombre){
-          const prof = getPredioProfile(getCurrentPredio());
-          const listaInst = getInstitucionesList();
-          let institucion = prof.institucion||"", proyecto = prof.proyecto||"";
-          if(listaInst.length>0){
-            const opciones = listaInst.map((o,idx)=>(idx+1)+") "+o.institucion+" — "+o.proyecto).join("\n");
-            const num = prompt("¿A qué institución/proyecto pertenece esta área?\n"+opciones+"\n\nEscribe el número:", "1");
-            const elegido = listaInst[parseInt(num)-1];
-            if(elegido){ institucion = elegido.institucion; proyecto = elegido.proyecto; }
-          } else {
-            institucion = prompt("¿A qué institución/entidad pertenece este trabajo?", institucion) || "";
-            proyecto = prompt("¿A qué proyecto/cultivo pertenece esta área?", proyecto) || "";
-          }
-          const centroLat = aqDrawPoints.reduce((s,p)=>s+p[0],0)/aqDrawPoints.length;
-          const centroLng = aqDrawPoints.reduce((s,p)=>s+p[1],0)/aqDrawPoints.length;
+        const puntos = aqDrawPoints.slice(), ha = calcPolygonHa(puntos);
+        const prof = getPredioProfile(getCurrentPredio());
+        const listaInst = getInstitucionesList();
+        const campos = [{id:"nombre", label:`Nombre del área (${ha.toFixed(2)} ha)`, valor:"Área "+(getAreas().length+1), requerido:true}];
+        if(listaInst.length>0) campos.push({id:"inst", label:"Institución / proyecto", tipo:"select", valor:"0", opciones: listaInst.map((o,idx)=>({v:String(idx), t:o.institucion+" — "+o.proyecto})).concat([{v:"", t:"Ninguno"}])});
+        else { campos.push({id:"institucion", label:"Institución o entidad", valor:prof.institucion||""}); campos.push({id:"proyecto", label:"Proyecto / cultivo", valor:prof.proyecto||""}); }
+        formulario("Guardar área dibujada", campos, "Guardar área").then(r=>{
+          if(!r){ aviso("Área descartada."); return; }
+          let institucion = r.institucion||"", proyecto = r.proyecto||"";
+          if(listaInst.length>0 && r.inst!==""){ const el = listaInst[+r.inst]; if(el){ institucion = el.institucion; proyecto = el.proyecto; } }
+          const centroLat = puntos.reduce((s,p)=>s+p[0],0)/puntos.length;
+          const centroLng = puntos.reduce((s,p)=>s+p[1],0)/puntos.length;
           const list = getAreas();
-          list.push({nombre, ha: ha.toFixed(2), puntos: aqDrawPoints, fecha: todayISO(), institucion: institucion||"", proyecto: proyecto||"", lat: centroLat.toFixed(6), lng: centroLng.toFixed(6)});
+          list.push({nombre: r.nombre, ha: ha.toFixed(2), puntos, fecha: todayISO(), institucion, proyecto, lat: centroLat.toFixed(6), lng: centroLng.toFixed(6), origen:"app"});
           setAreasAQ(list);
-          renderAqLists();
-        }
-      }
+          renderAqLists(); drawSavedAreas();
+          aviso(`✓ Área “${r.nombre}” guardada: ${ha.toFixed(2)} ha`);
+        });
+      } else if(aqDrawPoints.length>0){ aviso("Se necesitan al menos 3 puntos para un área."); }
       aqDrawPoints=[];
       if(aqDrawLayer){ aqMap.removeLayer(aqDrawLayer); aqDrawLayer=null; }
       drawSavedAreas();
@@ -4783,15 +4830,14 @@ document.addEventListener("change", (e)=>{
   if(e.target && e.target.id==="aqImportFile" && e.target.files[0]){ importarGeo(e.target.files[0]); e.target.value=""; }
 });
 
-function guardarWaypointEnCoords(lat, lng){
-  const nombre = prompt("Nombre del punto de interés:", "Punto "+(getWaypoints().length+1));
-  if(!nombre) return;
-  const tipoOpciones = "1) Potencial productivo\n2) Potencial agroturístico\n3) Visita técnica\n4) Otro";
-  let tipoNum = prompt("Tipo de punto:\n"+tipoOpciones, "1");
-  const tipos = {"1":"Potencial productivo","2":"Potencial agroturístico","3":"Visita técnica","4":"Otro"};
-  const tipo = tipos[tipoNum] || "Otro";
+async function guardarWaypointEnCoords(lat, lng){
+  const r = await formulario("Punto de interés", [
+    {id:"nombre", label:"Nombre", valor:"Punto "+(getWaypoints().length+1), requerido:true},
+    {id:"tipo", label:"Tipo", tipo:"select", valor:"Potencial productivo", opciones:["Potencial productivo","Potencial agroturístico","Visita técnica","Otro"]},
+    {id:"nota", label:"Nota (opcional)", tipo:"area"}]);
+  if(!r || !r.nombre) return;
   const list = getWaypoints();
-  list.push({nombre, tipo, lat, lng, fecha: todayISO()});
+  list.push({nombre:r.nombre, tipo:r.tipo, nota:r.nota||undefined, lat, lng, fecha: todayISO()});
   setWaypoints(list);
   renderAqLists();
   drawSavedWaypoints();
