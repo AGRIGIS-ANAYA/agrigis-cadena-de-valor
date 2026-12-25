@@ -553,6 +553,9 @@ div.org-fila{cursor:default}
 .org-tabs.campo button{border-color:#bfe0c8;background:#f3faf5}.org-tabs.campo button.on{background:#2e7d32;border-color:#2e7d32}
 .org-clima{position:absolute;right:12px;bottom:10px;background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:14px;padding:3px 10px;font-size:12.5px;font-weight:700;cursor:pointer}
 .clima-hoy{display:flex;gap:14px;align-items:center}.clima-hoy .ch-t{font-size:40px;font-weight:800;color:#0277bd}.clima-hoy span{display:flex;flex-direction:column}.clima-hoy small{color:var(--gray-500,#6b7280)}
+
+#btnAtrasApp{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:10px;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;margin-left:6px;cursor:pointer;padding:0}
+body.en-portada #btnAtrasApp{visibility:hidden}
 </style>
 </head>
 <body>
@@ -611,6 +614,7 @@ div.org-fila{cursor:default}
     <button id="btnMenuApp" aria-label="Abrir menú" title="Menú">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
+    <button id="btnAtrasApp" aria-label="Regresar" title="Regresar" onclick="history.back()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
     <button id="btnHome" class="brand" title="Ir a la portada"><span>AGRIGIS</span></button>
   </div>
   <div class="hdr-right">
@@ -998,7 +1002,7 @@ let currentArea = "campo";
 let currentModuleId = "inicio";
 let currentUserName = "";
 
-const VERSION_APP = "v38 · 25-12-2026";
+const VERSION_APP = "v39 · 25-12-2026";
 /* ================= Supabase: conexión y sincronización ================= */
 const SUPABASE_URL = "https://ldsencyeydodpgtmddji.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_OQd40jQcb-4OIryN8IaKHQ_k9GCdejW";
@@ -1462,7 +1466,7 @@ function renderNav(){
   const nav = document.getElementById("navList");
   const area = AREAS[currentArea];
   if(area.isMapTool){
-    nav.innerHTML = `<button class="nav-item active" data-id="inicio"><span>Mapa y clima</span></button>
+    nav.innerHTML = `<button class="nav-item active" data-id="inicio"><span>Mapa</span></button>
       <div class="group-label">Herramientas</div>
       <button class="nav-item ${currentModuleId==="ajustes_icono"?"active":""}" data-id="ajustes_icono"><span>⚙ Ajustes de ${escHtml(uiNombre("agriquest"))}</span></button>
       <button class="nav-item ${currentModuleId==="config"?"active":""}" data-id="config"><span>Configuración general</span></button>`;
@@ -1507,6 +1511,11 @@ function renderNav(){
 }
 
 function renderAll(){
+  renderAllInterno();
+  navPush();
+}
+function renderAllInterno(){
+  document.body.classList.toggle("en-portada", currentModuleId==="portada");
   if(typeof aplicarFichasExtra==="function") aplicarFichasExtra();
   renderPredioBar();
   renderAreaBar();
@@ -2299,6 +2308,7 @@ async function renderOrgs(main){
     main.innerHTML = `<div class="module-head"><div><h2>Instituciones</h2></div></div><div class="card"><b>Falta activar la base de datos de organizaciones.</b><p style="font-size:13px;color:var(--gray-700);">Se activa al ejecutar en Supabase el archivo <code>database/organizaciones_20261225.sql</code>.</p></div>`; return;
   }
   const admin = !!window.esAdmin;
+  if(window.__org && orgPorId(window.__org)) return renderOrg(main);
   if(!admin && window.misOrgs.length === 1){ window.__org = window.misOrgs[0].id; return renderOrg(main); }
   main.innerHTML = `
     <div class="module-head"><div><h2>Instituciones</h2><p>${admin ? "Municipalidades, cooperativas, asociaciones e instituciones que usan AGRIGIS. Cada una tiene su propio espacio." : "Tus organizaciones."}</p></div></div>
@@ -2365,12 +2375,11 @@ async function renderOrg(main){
       <div><h2>${escHtml(o.nombre)}</h2><p>${ORG_TIPOS[o.tipo]||o.tipo} · ${(o.cultivos||[]).map(cultivoTxt).join(" y ")} · ${admin?"Administrador":rol==="responsable"?"Responsable":rol==="supervisor"?"Supervisor":"Técnico"}</p>
       ${o.estado==="suspendido" ? `<p class="org-aviso">Acceso suspendido. Comunícate con AGRIGIS.</p>` : (d!=null && d<0 ? `<p class="org-aviso">El plan venció el ${fechaCorta(o.vigencia_hasta)}.</p>` : (d!=null && d<=30 ? `<p class="org-aviso ama">El plan vence en ${d} días.</p>` : ""))}</div></div>
       <span id="orgCola" class="org-cola" style="display:none"></span>
-      ${climaMiniHTML()}
     </div>
     ${tabs.some(t=>t[3]==="c") ? `<div class="org-tlbl">Trabajo en campo</div><div class="org-tabs campo">${tabs.filter(t=>t[3]==="c").map(([id,t,ic])=>`<button data-t="${id}" class="${window.__orgTab===id?"on":""}"><span>${ic}</span>${t}</button>`).join("")}</div>` : ""}
     <div class="org-tlbl">Gestión</div><div class="org-tabs">${tabs.filter(t=>t[3]==="g").map(([id,t,ic])=>`<button data-t="${id}" class="${window.__orgTab===id?"on":""}"><span>${ic}</span>${t}</button>`).join("")}</div>
     <div id="orgBody"><div class="card" style="font-size:13px;color:var(--gray-500);">Cargando…</div></div>`;
-  pintarCola();
+  pintarCola(); navPush();
   const v = document.getElementById("orgVolver"); if(v) v.onclick = ()=>{ window.__org = null; renderOrgs(main); };
   main.querySelectorAll(".org-tabs button").forEach(b=>b.onclick = ()=>{ window.__orgTab = b.dataset.t; renderOrg(main); });
   const body = document.getElementById("orgBody");
@@ -2760,6 +2769,7 @@ async function orgCadena(body, o, soloArea){
   const D = await datosOrg(o.id, ["miembros","vinculos","registros"]);
   let sel = window.__orgFicha || null;
   if(sel && sel.a !== soloArea){ sel = null; window.__orgFicha = null; }
+  navPush();
   if(!sel){
     body.innerHTML = areas.map(([a,,tit])=>`<div class="card"><b>${tit}</b><p style="font-size:12px;color:var(--gray-500);margin:2px 0 0;">Elige la ficha; al registrar se escoge el beneficiario.</p><div class="org-fichas">${AREAS[a].modules.filter(m=>!m.extra).map(m=>{ const n = D.registros.filter(r=>r.area===a && r.ficha===m.id).length;
       return `<button data-a="${a}" data-f="${m.id}"><span>${escHtml(m.name)}</span><small>${n} registro(s)</small></button>`; }).join("")}</div></div>`).join("") || `<div class="card" style="font-size:13px;">Este plan no incluye la cadena del producto.</div>`;
@@ -3021,6 +3031,8 @@ function accesosPortadaHTML(){
     </div></section>`;
 }
 function conectarAccesosPortada(main){
+  const cc = main.querySelector("#climaCaja");
+  if(cc && cc.tagName==="A") cc.addEventListener("click", e=>{ e.preventDefault(); currentModuleId = "clima"; renderAll(); window.scrollTo(0,0); });
   main.querySelectorAll(".pt-acc").forEach(b=>b.onclick = ()=>{
     const a = b.dataset.acc;
     if(a==="finca"){ currentArea = "campo"; currentModuleId = "inicio"; window.menuAbierto = "area"; }
@@ -3209,6 +3221,56 @@ function quitarFichaPropia(id){
   currentModuleId = "inicio"; renderAll();
 }
 
+
+
+/* ================= Botón «atrás» del celular =================
+   Cada pantalla queda en el historial: «atrás» vuelve un paso (cierra primero el menú
+   o el formulario abierto) hasta la portada. En la portada pide un segundo toque para salir. */
+let __navRestaurando = false, __navUltimo = null, __navAtras = 0;
+function navEstado(){ return {m:currentModuleId, a:currentArea, org:window.__org||null, t:window.__orgTab||null, f:window.__orgFicha||null, ins:window.__insTab||null}; }
+function navPush(){
+  if(__navRestaurando) return;
+  const app = document.getElementById("appScreen"); if(!app || app.style.display==="none") return;
+  const e = navEstado(), k = JSON.stringify(e);
+  if(k === __navUltimo) return;
+  if(__navUltimo === null){
+    const base = {m:"portada", a:"campo", org:null, t:null, f:null, ins:null};
+    history.replaceState({agr:base, base:true}, "");
+    history.pushState({agr:base}, "");
+    __navUltimo = JSON.stringify(base);
+    if(k === __navUltimo) return;
+  }
+  history.pushState({agr:e}, ""); __navUltimo = k;
+}
+function navRestaurar(e){
+  __navRestaurando = true;
+  try{
+    currentModuleId = e.m; currentArea = e.a || "campo"; window.__org = e.org; window.__orgTab = e.t; window.__orgFicha = e.f; window.__insTab = e.ins;
+    if(e.m==="portada") window.menuAbierto = null;
+    renderAllInterno(); window.scrollTo(0,0);
+  }finally{ __navRestaurando = false; }
+  __navUltimo = JSON.stringify(e);
+}
+window.addEventListener("popstate", ev=>{
+  const app = document.getElementById("appScreen"); if(!app || app.style.display==="none") return;
+  const quedarse = ()=>history.pushState({agr:navEstado()}, "");
+  // 1) cerrar lo que esté abierto encima
+  const fm = document.querySelector(".fm-fondo");
+  if(fm){ const no = fm.querySelector(".fm-no"); if(no) no.click(); else fm.remove(); quedarse(); return; }
+  const modal = document.getElementById("modalArea");
+  if(modal && modal.children.length){ modal.innerHTML = ""; quedarse(); return; }
+  const dr = document.getElementById("drawerApp");
+  if(dr && dr.classList.contains("open")){ if(window.cerrarMenuApp) window.cerrarMenuApp(); quedarse(); return; }
+  const st = ev.state && ev.state.agr;
+  // 2) llegó al inicio del historial: en la portada, segundo toque para salir
+  if(!st || (ev.state && ev.state.base)){
+    if(currentModuleId !== "portada"){ navRestaurar({m:"portada", a:"campo", org:null, t:null, f:null, ins:null}); quedarse(); return; }
+    if(Date.now() - __navAtras < 2200){ history.back(); return; }
+    __navAtras = Date.now(); aviso("Pulsa «atrás» otra vez para salir de AGRIGIS", 2200); quedarse(); return;
+  }
+  // 3) volver un paso
+  navRestaurar(st);
+});
 
 /* ================= Formularios y avisos propios de la app =================
    Reemplazan las ventanas emergentes del navegador (prompt/alert), que algunos navegadores
@@ -4254,6 +4316,7 @@ async function actualizarClima(){
     localStorage.setItem(CLIMA_KEY, JSON.stringify(d)); localStorage.removeItem("agrigis_clima_falla");
     if(!antes || antes.hora !== d.hora || !document.getElementById("climaCaja")?.querySelector(".cl-t")){
       document.querySelectorAll("#climaCaja").forEach(c=>{ c.outerHTML = climaCajaHTML(); });
+      const ma = document.getElementById("mainArea"); if(ma && currentModuleId==="portada" && typeof conectarAccesosPortada==="function") conectarAccesosPortada(ma);
       const n = document.getElementById("climaCaja"); if(n && antes && antes.hora !== d.hora) n.classList.add("cl-nuevo");
     }
   }catch(err){ localStorage.setItem("agrigis_clima_falla", Date.now()); /* sin señal: queda el último dato guardado */ }
@@ -5803,8 +5866,7 @@ let aqMap=null, aqDrawing=false, aqDrawPoints=[], aqDrawLayer=null, aqMarkersLay
 
 function renderAgriQuest(main){
   main.innerHTML = `
-    <div class="module-head"><div><h2>AgriQuest</h2><p>Mapa GPS de tus parcelas y datos oficiales de SENAMHI.</p></div></div>
-    <div id="weatherPanel" class="card"><p style="font-size:12.5px; color:var(--gray-500);">Buscando la estación SENAMHI más cercana…</p></div>
+    <div class="module-head"><div><h2>AgriQuest</h2><p>Mapa GPS de tus parcelas. El clima está en su propia pantalla (menú → Clima).</p></div></div>
     <div class="aq-toolbar">
       <button id="btnAqLocate">Centrar en mi ubicación</button>
       <button id="btnAqDraw">Dibujar área</button>
@@ -6292,7 +6354,7 @@ function loadWeather(lat, lng){
   const irPortada = ()=>{ currentArea="campo"; currentModuleId="portada"; if(typeof renderAll==="function") renderAll(); cerrar(); window.scrollTo({top:0}); };
   document.getElementById("btnHome").addEventListener("click", irPortada);
   document.getElementById("btnPortada").addEventListener("click", irPortada);
-  d.querySelectorAll(".dm-dest").forEach(b=>b.addEventListener("click", ()=>{ window.menuAbierto = null; currentModuleId = b.dataset.dest; renderAll(); }));
+  d.querySelectorAll(".dm-dest").forEach(b=>b.addEventListener("click", ()=>{ window.menuAbierto = null; if(b.dataset.dest==="orgs") window.__org = null; currentModuleId = b.dataset.dest; renderAll(); }));
   /* Instalar como app (PWA) — botón siempre visible si aún no está instalada */
   let promptInstalar = null;
   const bi = document.getElementById("btnInstall");
