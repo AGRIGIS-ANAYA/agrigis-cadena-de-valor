@@ -537,6 +537,22 @@ div.org-fila{cursor:default}
 .aj-mods label{display:flex;gap:6px;align-items:center}
 .org-uso{margin:10px 0}.org-uso>div:first-child{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}.org-uso span{color:var(--gray-500,#6b7280)}
 @media (max-width:640px){.org-mapa{height:360px}.org-stats b{font-size:17px}}
+
+/* ===== v38 ===== */
+.dm-lbl{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7b8a83;padding:8px 14px 2px}
+.dm-ic.c-clima{background:#e1f1fb;color:#0277bd}
+.pt-accesos{padding:14px 2px 4px}
+.pt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.pt-grid.chico{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.pt-acc{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:1px solid var(--gray-200,#e5e7eb);border-left:5px solid var(--c);border-radius:14px;padding:14px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.05);font:inherit;color:inherit}
+.pt-acc:hover{box-shadow:0 4px 14px rgba(0,0,0,.1)}
+.pt-ic{font-size:26px;line-height:1}.pt-tx{display:flex;flex-direction:column;min-width:0}.pt-tx b{font-size:15px}.pt-tx small{color:var(--gray-500,#6b7280);font-size:12px}
+.pt-grid.chico .pt-acc{padding:10px 12px}.pt-grid.chico .pt-ic{font-size:21px}.pt-grid.chico .pt-tx b{font-size:13.5px}
+.pt-lbl{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7b8a83;margin:14px 2px 6px}
+.org-tlbl{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7b8a83;margin:6px 2px 3px}
+.org-tabs.campo button{border-color:#bfe0c8;background:#f3faf5}.org-tabs.campo button.on{background:#2e7d32;border-color:#2e7d32}
+.org-clima{position:absolute;right:12px;bottom:10px;background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:14px;padding:3px 10px;font-size:12.5px;font-weight:700;cursor:pointer}
+.clima-hoy{display:flex;gap:14px;align-items:center}.clima-hoy .ch-t{font-size:40px;font-weight:800;color:#0277bd}.clima-hoy span{display:flex;flex-direction:column}.clima-hoy small{color:var(--gray-500,#6b7280)}
 </style>
 </head>
 <body>
@@ -609,16 +625,28 @@ div.org-fila{cursor:default}
   <div class="drawer-body">
     <button class="dm-row" id="btnPortada"><span class="dm-ic c-home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span class="dm-tx">Portada</span></button>
     <div class="dm-sep"></div>
+    <div class="dm-lbl" id="lblMiFinca">Mi finca · usuario independiente</div>
     <div id="areaBar"></div>
     <nav id="navList" class="dm-sub" hidden></nav>
+    <div class="dm-sep" id="sepInst"></div>
+    <button class="dm-row dm-dest" id="btnMenuOrgs" data-dest="orgs" style="display:none"><span class="dm-ic c-orgs"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/><path d="M9 10h.01M15 10h.01"/></svg></span><span class="dm-tx">Instituciones</span><span class="dm-chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
+    <div class="dm-sep"></div>
+    <div class="dm-lbl">Explorar</div>
+    <button class="dm-row dm-dest" id="btnMenuClima" data-dest="clima"><span class="dm-ic c-clima"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/></svg></span><span class="dm-tx">Clima</span><span class="dm-chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
     <button class="dm-row dm-dest" id="btnMenuInst" data-dest="instituciones"><span class="dm-ic c-inst"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M4 10h16"/><path d="M12 3l9 5H3z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg></span><span class="dm-tx">Instituciones</span><span class="dm-chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
-    <button class="dm-row dm-dest" id="btnMenuTiendas" data-dest="tiendas"><span class="dm-ic c-tienda"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v9h14v-9"/><path d="M10 21v-5h4v5"/></svg></span><span class="dm-tx">Tiendas agro</span><span class="dm-chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
-    <button class="dm-row dm-dest" id="btnMenuOrgs" data-dest="orgs" style="display:none"><span class="dm-ic c-orgs"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/><path d="M9 10h.01M15 10h.01"/></svg></span><span class="dm-tx">Organizaciones</span><span class="dm-chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
     <button class="dm-row dm-dest" id="btnMenuBenef" data-dest="beneficios"><span class="dm-ic c-benef"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/><path d="M12 7H8a2.5 2.5 0 010-5c3 0 4 5 4 5zM12 7h4a2.5 2.5 0 000-5c-3 0-4 5-4 5z"/></svg></span><span class="dm-tx">Mis beneficios</span><span class="dm-chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
+    <button class="dm-row dm-dest" id="btnMenuTiendas" data-dest="tiendas"><span class="dm-ic c-tienda"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v9h14v-9"/><path d="M10 21v-5h4v5"/></svg></span><span class="dm-tx">Tiendas agro</span><span class="dm-chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
     <button class="dm-row dm-dest" id="btnMenuAliados" data-dest="aliados"><span class="dm-ic c-aliados"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 13c0-3 2-5 6-5 0 4-2 6-5 6"/><path d="M9 16c.5-1.5 1.5-2.5 3-3"/></svg></span><span class="dm-tx">Aliados por la Conservación</span><span class="dm-chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
     <div id="adminMenu" style="display:none;">
       <button class="dm-row" data-grupo="admin"><span class="dm-ic c-admin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="dm-tx">Administración</span><span class="tag-admin">Dueño</span><span class="dm-chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
       <nav class="dm-sub admin-nav" data-sub="admin" hidden>
+        <button class="nav-item" data-mod="admin_hub"><span>Panel del administrador</span></button>
+        <button class="nav-item" data-mod="orgs"><span>Instituciones</span></button>
+        <button class="nav-item" data-mod="org_planes"><span>Planes y pagos</span></button>
+        <button class="nav-item" data-mod="org_consumo"><span>Consumo del sistema</span></button>
+        <button class="nav-item" data-mod="org_solicitudes"><span>Solicitudes de productores</span></button>
+        <button class="nav-item" data-mod="org_historial"><span>Historial de cambios</span></button>
+        <button class="nav-item" data-mod="org_cuentas"><span>Cuentas e instituciones</span></button>
         <button class="nav-item" data-adm="usuarios"><span>Usuarios y accesos</span></button>
       <button class="nav-item" data-adm="resumen"><span>Resumen general</span></button><button class="nav-item" data-adm="cumplimiento"><span>Cumplimiento por predio</span></button><button class="nav-item" data-adm="predios"><span>Predios · Fincas</span></button><button class="nav-item" data-adm="unidades"><span>Unidades productivas</span></button><button class="nav-item" data-adm="primario"><span>Producción primaria</span></button><button class="nav-item" data-adm="transformacion"><span>Transformación</span></button><button class="nav-item" data-adm="productosTerminados"><span>Productos terminados</span></button><button class="nav-item" data-adm="agritec"><span>Técnicos AgriTec</span></button><button class="nav-item" data-adm="modulos"><span>Registros por módulo</span></button><button class="nav-item" data-adm="agriquest"><span>Mapas de todos</span></button><button class="nav-item" data-adm="campos"><span>Configurar formularios</span></button><button class="nav-item" data-adm="papelera"><span>Papelera</span></button>
       </nav>
@@ -970,7 +998,7 @@ let currentArea = "campo";
 let currentModuleId = "inicio";
 let currentUserName = "";
 
-const VERSION_APP = "v37 · 25-12-2026";
+const VERSION_APP = "v38 · 25-12-2026";
 /* ================= Supabase: conexión y sincronización ================= */
 const SUPABASE_URL = "https://ldsencyeydodpgtmddji.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_OQd40jQcb-4OIryN8IaKHQ_k9GCdejW";
@@ -1146,13 +1174,13 @@ async function iniciarSesionUI(){
     // Técnico o responsable de una organización: entra directo a su espacio, sin finca propia
     currentUserName = perfil.nombre || "";
     document.getElementById("appScreen").style.display = "block";
-    currentArea = "campo"; currentModuleId = "orgs";
+    currentArea = "campo"; currentModuleId = "portada";
     renderAll();
     return;
   }
   if(!perfil && esMiembroAlguna()){
     document.getElementById("appScreen").style.display = "block";
-    currentArea = "campo"; currentModuleId = "orgs"; renderAll(); return;
+    currentArea = "campo"; currentModuleId = "portada"; renderAll(); return;
   }
   if(perfil && perfil.predio){
     currentUserName = perfil.nombre || "";
@@ -1401,7 +1429,7 @@ function renderAreaBar(){
   const abiertoArea = window.menuAbierto==="area";
   const nav = document.getElementById("navList");
   if(nav && bar.contains(nav)) bar.after(nav);   // sacarlo antes de redibujar para no perderlo
-  bar.innerHTML = AREA_ORDER.map(a=>`<button class="dm-row area-btn ${a===currentArea && currentModuleId!=="portada" && String(currentModuleId||"").indexOf("admin:")!==0 && !["instituciones","tiendas","biblioteca","aliados","orgs","org_planes","org_consumo","org_solicitudes","beneficios"].includes(currentModuleId) && !(currentModuleId==="ajustes_icono" && !AREAS[window.__ajK]) ?"active":""} ${a===currentArea && abiertoArea?"open":""}" data-a="${a}"><span class="dm-ic c-${a}">${AREAS[a].icon||""}</span><span class="dm-tx">${escHtml(uiNombre(a))}</span><span class="dm-chev">${CHEV}</span></button>`).join("");
+  bar.innerHTML = AREA_ORDER.map(a=>`<button class="dm-row area-btn ${a===currentArea && currentModuleId!=="portada" && String(currentModuleId||"").indexOf("admin:")!==0 && !["instituciones","tiendas","biblioteca","aliados","orgs","org_planes","org_consumo","org_solicitudes","beneficios","org_historial","org_cuentas","admin_hub","clima"].includes(currentModuleId) && !(currentModuleId==="ajustes_icono" && !AREAS[window.__ajK]) ?"active":""} ${a===currentArea && abiertoArea?"open":""}" data-a="${a}"><span class="dm-ic c-${a}">${AREAS[a].icon||""}</span><span class="dm-tx">${escHtml(uiNombre(a))}</span><span class="dm-chev">${CHEV}</span></button>`).join("");
   // Las secciones del área se despliegan justo debajo de su ícono
   const activo = bar.querySelector(`[data-a="${currentArea}"]`);
   if(activo) activo.after(nav);
@@ -1462,6 +1490,7 @@ function renderNav(){
   if(currentArea==="agritec") docsLabel = "Informes mensuales";
   if(currentArea==="transformacion") docsLabel = "Documentos y reconocimientos";
   if(currentArea==="campo") tools.push(["biblioteca","Suelos y mapas del VRAEM"]);
+  if(["campo","primario","transformacion"].includes(currentArea)) tools.push(["__nueva_ficha","＋ Crear ficha propia"]);
   tools.push(["documentos",docsLabel]);
   tools.push(["historial_reg","Historial de registros"]);
   if(currentArea==="agritec") tools.push(["fotos_agritec","Mis fotos"]);
@@ -1473,11 +1502,12 @@ function renderNav(){
   });
   nav.innerHTML = html;
   nav.querySelectorAll(".nav-item").forEach(btn=>{
-    btn.onclick = ()=>{ if(btn.dataset.id==="ajustes_icono") window.__ajK = currentArea; currentModuleId = btn.dataset.id; renderAll(); };
+    btn.onclick = ()=>{ if(btn.dataset.id==="__nueva_ficha"){ crearFichaPropia(); return; } if(btn.dataset.id==="ajustes_icono") window.__ajK = currentArea; currentModuleId = btn.dataset.id; renderAll(); };
   });
 }
 
 function renderAll(){
+  if(typeof aplicarFichasExtra==="function") aplicarFichasExtra();
   renderPredioBar();
   renderAreaBar();
   renderNav();
@@ -1495,6 +1525,10 @@ function renderAll(){
   if(currentModuleId==="org_consumo"){ renderOrgConsumo(main); sincronizarMenu(); return; }
   if(currentModuleId==="org_solicitudes"){ renderOrgSolicitudes(main); sincronizarMenu(); return; }
   if(currentModuleId==="beneficios"){ renderMisBeneficios(main); sincronizarMenu(); return; }
+  if(currentModuleId==="org_historial"){ renderHistorial(main); sincronizarMenu(); return; }
+  if(currentModuleId==="org_cuentas"){ renderCuentas(main); sincronizarMenu(); return; }
+  if(currentModuleId==="admin_hub"){ renderAdminHub(main); sincronizarMenu(); return; }
+  if(currentModuleId==="clima"){ renderClima(main); sincronizarMenu(); return; }
   if(currentModuleId==="ajustes_icono"){ renderAjustesIcono(main); sincronizarMenu(); return; }
   if(currentArea==="agriquest" && currentModuleId!=="config"){ renderAgriQuest(main); ponerBanner(main, "agriquest", false); return; }
   if(currentModuleId==="inicio") renderInicio(main);
@@ -2027,7 +2061,7 @@ function insMunicipios(body, pubs, admin, aviso){
 /* ================= Ajustes propios de cada ícono =================
    Cada sección (Finca, Acopio, Transformación, AgriTec, AgriQuest, Instituciones, Tiendas, Aliados)
    tiene su nombre, foto, color, fichas visibles y opciones propias. */
-const UI_POR_DEFECTO = {campo:"Finca", primario:"Acopio", transformacion:"Transformación", agritec:"AgriTec", agriquest:"AgriQuest", instituciones:"Instituciones", tiendas:"Tiendas agro", aliados:"Aliados por la Conservación"};
+const UI_POR_DEFECTO = {campo:"Finca", primario:"Acopio", transformacion:"Transformación", agritec:"AgriTec", agriquest:"AgriQuest", instituciones:"Novedades y programas", clima:"Clima", beneficios:"Mis beneficios", orgs:"Instituciones", tiendas:"Tiendas agro", aliados:"Aliados por la Conservación"};
 const UI_COLORES = ["#2e7d32","#1f7a62","#0277bd","#33489a","#6a1b9a","#b5452f","#c77700","#455a64"];
 function getUIAreas(){ try{ return JSON.parse(localStorage.getItem("agrigis_ui_areas")||"{}")||{}; }catch(e){ return {}; } }
 function uiArea(k){ return getUIAreas()[k] || {}; }
@@ -2127,10 +2161,12 @@ function capaANP(pane){
    actividades/entregas, cadena (finca-acopio-planta), revisiones, reportes,
    planes y pagos. El administrador ve y corrige todo.
    ===================================================================== */
+/* [pestaña, título, ícono, grupo (c = trabajo en campo, g = gestión), módulo contratado, solo gestores] */
 const ORG_MODULOS = [
-  ["resumen","Resumen","📊"], ["beneficiarios","Beneficiarios","👨‍🌾"], ["parcelas","Parcelas","🗺️"],
-  ["tecnicos","Técnicos","🧑‍💼"], ["visitas","Visitas","📋"], ["actividades","Actividades y entregas","📦"],
-  ["cadena","Cadena del producto","🍫"], ["revisiones","Revisiones","✅"], ["reportes","Reportes","📥"], ["ajustes","Plan y ajustes","⚙️"]
+  ["campo","Campo","🌱","c","finca",false], ["agriquest","AgriQuest","🗺️","c","parcelas",false], ["agritec","AgriTec","🧑‍🌾","c","visitas",false],
+  ["acopio","Acopio","🫘","c","acopio",false], ["transformacion","Transformación","🍫","c","transformacion",false],
+  ["resumen","Resumen","📊","g",null,false], ["beneficiarios","Beneficiarios","👨‍🌾","g","beneficiarios",false], ["actividades","Proyectos y entregas","🎁","g","actividades",false],
+  ["tecnicos","Técnicos","🧑‍💼","g","tecnicos",true], ["revisiones","Revisiones","✅","g","revisiones",true], ["reportes","Reportes","📥","g","reportes",true], ["ajustes","Plan y ajustes","⚙️","g",null,true]
 ];
 const ORG_TIPOS = {municipalidad:"Municipalidad", cooperativa:"Cooperativa", asociacion:"Asociación", institucion:"Institución", ong:"ONG", empresa:"Empresa", otro:"Otro"};
 const ORG_PLANES = {prueba:"Prueba", basico:"Básico", estandar:"Estándar", premium:"Premium"};
@@ -2149,6 +2185,7 @@ async function cargarOrganizaciones(){
     if(r.error){ window.orgsDisponible = false; return; }
     window.orgsDisponible = true;
     window.todasOrgs = r.data||[];
+    window.todasOrgs.sort((a,b)=>(a.estado==="activo"?0:1)-(b.estado==="activo"?0:1) || a.nombre.localeCompare(b.nombre));
     window.misOrgs = window.todasOrgs.filter(o=>window.esAdmin || window.misRoles[o.id]);
   }catch(e){ window.orgsDisponible = false; }
   aplicarMenuRol();
@@ -2171,6 +2208,7 @@ function aplicarMenuRol(){
   const p = window.perfilApp || {}, admin = !!window.esAdmin, miembro = esMiembroAlguna();
   const bOrg = document.getElementById("btnMenuOrgs"); if(bOrg) bOrg.style.display = (admin || miembro) ? "" : "none";
   const soloOrg = !admin && miembro && !p.predio;
+  if(bOrg) bOrg.querySelector(".dm-tx").textContent = "Instituciones";
   // Si la base aún no tiene la columna «modulos», nadie pierde lo que ya usa
   const mods = Array.isArray(p.modulos) ? (p.modulos.length ? p.modulos : ["campo"]) : ["campo","acopio","transformacion","asistencia"];
   const permit = new Set();
@@ -2182,7 +2220,8 @@ function aplicarMenuRol(){
     const ok = admin || (!soloOrg && permit.has(b.dataset.a));
     b.style.display = ok ? "" : "none";
   });
-  const ali = document.getElementById("btnMenuAliados"); if(ali) ali.style.display = soloOrg ? "none" : "";
+  const lbl = document.getElementById("lblMiFinca"); if(lbl) lbl.style.display = soloOrg ? "none" : "";
+  const sep = document.getElementById("sepInst"); if(sep) sep.style.display = (admin || miembro) ? "" : "none";
 }
 
 /* ---------- Cola sin conexión (técnicos en campo) ---------- */
@@ -2254,28 +2293,30 @@ function aCSV(filas, cols){
 
 /* ---------- Pantalla: lista de organizaciones ---------- */
 async function renderOrgs(main){
-  main.innerHTML = `<div class="card"><p style="color:var(--gray-500);font-size:13px;">Cargando organizaciones…</p></div>`;
+  main.innerHTML = `<div class="card"><p style="color:var(--gray-500);font-size:13px;">Cargando instituciones…</p></div>`;
   await cargarOrganizaciones();
   if(window.orgsDisponible === false){
-    main.innerHTML = `<div class="module-head"><div><h2>Organizaciones</h2></div></div><div class="card"><b>Falta activar la base de datos de organizaciones.</b><p style="font-size:13px;color:var(--gray-700);">Se activa al ejecutar en Supabase el archivo <code>database/organizaciones_20261225.sql</code>.</p></div>`; return;
+    main.innerHTML = `<div class="module-head"><div><h2>Instituciones</h2></div></div><div class="card"><b>Falta activar la base de datos de organizaciones.</b><p style="font-size:13px;color:var(--gray-700);">Se activa al ejecutar en Supabase el archivo <code>database/organizaciones_20261225.sql</code>.</p></div>`; return;
   }
   const admin = !!window.esAdmin;
   if(!admin && window.misOrgs.length === 1){ window.__org = window.misOrgs[0].id; return renderOrg(main); }
   main.innerHTML = `
-    <div class="module-head"><div><h2>Organizaciones</h2><p>${admin ? "Municipalidades, cooperativas, asociaciones e instituciones que usan AGRIGIS. Cada una tiene su propio espacio." : "Tus organizaciones."}</p></div></div>
-    ${admin ? `<div class="org-acc"><button class="primary" id="orgNueva">+ Nueva organización</button><button id="orgPlanes">💳 Planes y pagos</button><button id="orgConsumo">📈 Consumo del sistema</button><button id="orgSolic">📨 Solicitudes de productores <span id="orgSolicN" class="org-badge" hidden></span></button></div><div id="orgAlertaUso"></div>` : ""}
+    <div class="module-head"><div><h2>Instituciones</h2><p>${admin ? "Municipalidades, cooperativas, asociaciones e instituciones que usan AGRIGIS. Cada una tiene su propio espacio." : "Tus organizaciones."}</p></div></div>
+    ${admin ? `<div class="org-acc"><button class="primary" id="orgNueva">+ Nueva institución</button><button id="orgPlanes">💳 Planes y pagos</button><button id="orgConsumo">📈 Consumo del sistema</button><button id="orgSolic">📨 Solicitudes de productores <span id="orgSolicN" class="org-badge" hidden></span></button><button id="orgVraem">＋ PROVRAEM y municipalidades del VRAEM</button><button id="orgHist">🕑 Historial</button></div><div id="orgAlertaUso"></div>` : ""}
     <div class="org-grid">${window.misOrgs.length ? window.misOrgs.map(o=>{
       const d = diasHasta(o.vigencia_hasta), venc = d!=null && d<0, porV = d!=null && d>=0 && d<=30;
       return `<button class="org-card" data-id="${o.id}" style="border-top:4px solid ${o.color||"#1f7a62"}">
         <span class="org-logo">${o.logo_url?`<img src="${escHtml(o.logo_url)}" alt="">`:escHtml((o.nombre||"?").split(/\s+/).map(w=>w[0]).join("").slice(0,3).toUpperCase())}</span>
         <span class="org-tx"><b>${escHtml(o.nombre)}</b><small>${ORG_TIPOS[o.tipo]||o.tipo} · ${(o.cultivos||[]).map(cultivoTxt).join(", ")}</small>
-        <small>${o.estado==="suspendido"?'<span style="color:#b3382c;font-weight:700;">Suspendida</span>':venc?'<span style="color:#b3382c;font-weight:700;">Plan vencido</span>':porV?`<span style="color:#b45309;font-weight:700;">Vence en ${d} días</span>`:(o.vigencia_hasta?`Vigente hasta ${fechaCorta(o.vigencia_hasta)}`:"")}${admin?` · Plan ${ORG_PLANES[o.plan]||o.plan}`:` · ${rolEn(o.id)}`}</small></span></button>`; }).join("") : `<div class="card" style="font-size:13px;color:var(--gray-500);">${admin?"Aún no hay organizaciones. Crea la primera con «+ Nueva organización».":"Todavía no perteneces a ninguna organización."}</div>`}</div>`;
+        <small>${o.estado==="suspendido"?`<span style="color:#6b7280;font-weight:700;">${/sin convenio/i.test(o.notas||"")?"Sin convenio":"Suspendida"}</span>`:venc?'<span style="color:#b3382c;font-weight:700;">Plan vencido</span>':porV?`<span style="color:#b45309;font-weight:700;">Vence en ${d} días</span>`:(o.vigencia_hasta?`Vigente hasta ${fechaCorta(o.vigencia_hasta)}`:"")}${admin?` · Plan ${ORG_PLANES[o.plan]||o.plan}`:` · ${rolEn(o.id)}`}</small></span></button>`; }).join("") : `<div class="card" style="font-size:13px;color:var(--gray-500);">${admin?"Aún no hay organizaciones. Crea la primera con «+ Nueva institución».":"Todavía no perteneces a ninguna organización."}</div>`}</div>`;
   main.querySelectorAll(".org-card").forEach(b=>b.onclick = ()=>{ window.__org = b.dataset.id; window.__orgTab = "resumen"; renderOrg(main); window.scrollTo(0,0); });
   if(admin){
     document.getElementById("orgNueva").onclick = ()=>editarOrg(null, main);
     document.getElementById("orgPlanes").onclick = ()=>{ currentModuleId = "org_planes"; renderAll(); };
     document.getElementById("orgConsumo").onclick = ()=>{ currentModuleId = "org_consumo"; renderAll(); };
     document.getElementById("orgSolic").onclick = ()=>{ currentModuleId = "org_solicitudes"; renderAll(); };
+    document.getElementById("orgVraem").onclick = altaInstitucionesVRAEM;
+    document.getElementById("orgHist").onclick = ()=>{ currentModuleId = "org_historial"; renderAll(); };
     sb.from("agrigis_solicitudes").select("id", {count:"exact", head:true}).eq("estado","pendiente").then(r=>{ const el = document.getElementById("orgSolicN"); if(el && r.count){ el.textContent = r.count; el.hidden = false; } });
     alertaConsumo(document.getElementById("orgAlertaUso"));
   }
@@ -2283,7 +2324,7 @@ async function renderOrgs(main){
 
 /* ---------- Crear / editar organización (solo administrador) ---------- */
 async function editarOrg(o, main){
-  const r = await formulario(o ? "Datos de la organización" : "Nueva organización", [
+  const r = await formulario(o ? "Datos de la institución" : "Nueva institución", [
     {id:"nombre", label:"Nombre", valor:o?.nombre||"", requerido:true, ph:"Ej.: Municipalidad Distrital de Kimbiri"},
     {id:"tipo", label:"Tipo", tipo:"select", valor:o?.tipo||"municipalidad", opciones:Object.entries(ORG_TIPOS).map(([v,t])=>({v,t}))},
     {id:"ruc", label:"RUC", valor:o?.ruc||""},
@@ -2292,7 +2333,7 @@ async function editarOrg(o, main){
     {id:"telefono", label:"Teléfono", valor:o?.telefono||""},
     {id:"correo", label:"Correo", valor:o?.correo||""},
     {id:"cultivos", label:"Cultivos", tipo:"select", valor:(o?.cultivos||["cacao"]).join(","), opciones:[{v:"cacao",t:"Cacao"},{v:"cafe",t:"Café"},{v:"cacao,cafe",t:"Cacao y café"}]}
-  ], o ? "Guardar" : "Crear organización");
+  ], o ? "Guardar" : "Crear institución");
   if(!r) return;
   const fila = {nombre:r.nombre, tipo:r.tipo, ruc:r.ruc, distrito:r.distrito, contacto:r.contacto, telefono:r.telefono, correo:r.correo, cultivos:r.cultivos.split(",")};
   const q = o ? sb.from("agrigis_organizaciones").update(fila).eq("id", o.id) : sb.from("agrigis_organizaciones").insert(Object.assign(fila, {vigencia_hasta: new Date(Date.now()+30*86400000).toISOString().slice(0,10), plan:"prueba"})).select().single();
@@ -2310,26 +2351,33 @@ async function renderOrg(main){
   if(!o){ return renderOrgs(main); }
   const admin = !!window.esAdmin, gestor = esGestorOrg(o.id), rol = rolEn(o.id);
   const mods = new Set(o.modulos||[]);
-  const tabs = ORG_MODULOS.filter(([id])=> id==="resumen" || (id==="ajustes" && (admin || rol==="responsable")) || (id==="revisiones" && gestor && mods.has("revisiones")) || (id==="tecnicos" && gestor && mods.has("tecnicos")) ||
-    (id==="cadena" && (mods.has("finca")||mods.has("acopio")||mods.has("transformacion"))) || (!["ajustes","revisiones","cadena","tecnicos"].includes(id) && mods.has(id)));
-  if(!tabs.find(t=>t[0]===window.__orgTab)) window.__orgTab = "resumen";
+  const tabs = ORG_MODULOS.filter(([id,,,,mod,soloG])=>{
+    if(soloG && !gestor) return false;
+    if(id==="ajustes") return admin || rol==="responsable";
+    return !mod || mods.has(mod);
+  });
+  if(!tabs.find(t=>t[0]===window.__orgTab)) window.__orgTab = (tabs.find(t=>t[3]==="c")||tabs[0])[0];
   const d = diasHasta(o.vigencia_hasta);
   main.innerHTML = `
     <div class="org-head" style="--org:${o.color||"#1f7a62"}">
-      ${(admin || window.misOrgs.length>1) ? `<button class="org-volver" id="orgVolver">← Organizaciones</button>` : ""}
+      ${(admin || window.misOrgs.length>1) ? `<button class="org-volver" id="orgVolver">← Instituciones</button>` : ""}
       <div class="org-head-in"><span class="org-logo big">${o.logo_url?`<img src="${escHtml(o.logo_url)}" alt="">`:escHtml(o.nombre.split(/\s+/).map(w=>w[0]).join("").slice(0,3).toUpperCase())}</span>
       <div><h2>${escHtml(o.nombre)}</h2><p>${ORG_TIPOS[o.tipo]||o.tipo} · ${(o.cultivos||[]).map(cultivoTxt).join(" y ")} · ${admin?"Administrador":rol==="responsable"?"Responsable":rol==="supervisor"?"Supervisor":"Técnico"}</p>
       ${o.estado==="suspendido" ? `<p class="org-aviso">Acceso suspendido. Comunícate con AGRIGIS.</p>` : (d!=null && d<0 ? `<p class="org-aviso">El plan venció el ${fechaCorta(o.vigencia_hasta)}.</p>` : (d!=null && d<=30 ? `<p class="org-aviso ama">El plan vence en ${d} días.</p>` : ""))}</div></div>
       <span id="orgCola" class="org-cola" style="display:none"></span>
+      ${climaMiniHTML()}
     </div>
-    <div class="org-tabs">${tabs.map(([id,t,ic])=>`<button data-t="${id}" class="${window.__orgTab===id?"on":""}"><span>${ic}</span>${t}</button>`).join("")}</div>
+    ${tabs.some(t=>t[3]==="c") ? `<div class="org-tlbl">Trabajo en campo</div><div class="org-tabs campo">${tabs.filter(t=>t[3]==="c").map(([id,t,ic])=>`<button data-t="${id}" class="${window.__orgTab===id?"on":""}"><span>${ic}</span>${t}</button>`).join("")}</div>` : ""}
+    <div class="org-tlbl">Gestión</div><div class="org-tabs">${tabs.filter(t=>t[3]==="g").map(([id,t,ic])=>`<button data-t="${id}" class="${window.__orgTab===id?"on":""}"><span>${ic}</span>${t}</button>`).join("")}</div>
     <div id="orgBody"><div class="card" style="font-size:13px;color:var(--gray-500);">Cargando…</div></div>`;
   pintarCola();
   const v = document.getElementById("orgVolver"); if(v) v.onclick = ()=>{ window.__org = null; renderOrgs(main); };
   main.querySelectorAll(".org-tabs button").forEach(b=>b.onclick = ()=>{ window.__orgTab = b.dataset.t; renderOrg(main); });
   const body = document.getElementById("orgBody");
   if(o.estado==="suspendido" && !admin){ body.innerHTML = ""; return; }
-  const f = {resumen:orgResumen, beneficiarios:orgBeneficiarios, parcelas:orgParcelas, tecnicos:orgTecnicos, visitas:orgVisitas, actividades:orgActividades, cadena:orgCadena, revisiones:orgRevisiones, reportes:orgReportes, ajustes:orgAjustes}[window.__orgTab];
+  const f = {resumen:orgResumen, beneficiarios:orgBeneficiarios, agriquest:orgParcelas, tecnicos:orgTecnicos, agritec:orgVisitas, actividades:orgActividades,
+    campo:(b,o)=>orgCadena(b,o,"campo"), acopio:(b,o)=>orgCadena(b,o,"primario"), transformacion:(b,o)=>orgCadena(b,o,"transformacion"),
+    revisiones:orgRevisiones, reportes:orgReportes, ajustes:orgAjustes}[window.__orgTab];
   try{ await f(body, o, main); }catch(e){ body.innerHTML = `<div class="card"><div class="alert danger">No se pudo cargar: ${escHtml(e.message||String(e))}</div></div>`; }
 }
 
@@ -2358,10 +2406,22 @@ async function datosOrg(orgId, que){
     out.productores.forEach(p=>{ p._v = vmap[p.id]; });
     out.productores.sort((a,b)=>(a.apellidos||a.nombres||"").localeCompare(b.apellidos||b.nombres||""));
   }
+  if(rolEn(orgId)==="tecnico" && sbUser){
+    const yo = sbUser.id;
+    if(out.productores){
+      out.productores = out.productores.filter(p=>p._v && (p._v.tecnico_id===yo || p._v.registrado_por===yo));
+      const ids = new Set(out.productores.map(p=>p.id));
+      if(out.parcelas) out.parcelas = out.parcelas.filter(x=>ids.has(x.productor_id) || x.created_by===yo || x.tecnico_id===yo);
+      if(out.entregas) out.entregas = out.entregas.filter(x=>ids.has(x.productor_id) || x.tecnico_id===yo);
+      if(out.registros) out.registros = out.registros.filter(x=>ids.has(x.productor_id) || x.tecnico_id===yo);
+    }
+    if(out.visitas) out.visitas = out.visitas.filter(x=>x.tecnico_id===yo);
+  }
   return out;
 }
 function nombreProd(p){ return p ? [p.nombres, p.apellidos].filter(Boolean).join(" ") : "—"; }
-function nombreMiembro(lista, uid){ const m = (lista||[]).find(x=>x.user_id===uid); return m ? (m.nombre||m.correo||"Técnico") : (uid===sbUser?.id ? "Yo" : "—"); }
+function nombreMiembro(lista, uid){ if(!uid) return "—"; const m = (lista||[]).find(x=>x.user_id===uid); return m ? (m.nombre||m.correo||"Técnico") : (uid===sbUser?.id ? (window.esAdmin ? "AGRIGIS (admin)" : "Yo") : "AGRIGIS (admin)"); }
+function climaMiniHTML(){ const d = (typeof climaGuardado==="function") ? climaGuardado() : null; if(!d || d.temp==null) return ""; return `<button class="org-clima" onclick="currentModuleId='clima'; renderAll(); window.scrollTo(0,0);" title="Clima (SENAMHI)">🌡️ ${Math.round(Number(d.temp))} °C</button>`; }
 
 /* ---------- Resumen ---------- */
 async function orgResumen(body, o){
@@ -2408,7 +2468,7 @@ async function orgBeneficiarios(body, o){
     const lista = P.filter(p=>!q || normTxt([p.nombres,p.apellidos,p.dni,p.comunidad,p.distrito].join(" ")).includes(q)).slice(0,400);
     document.getElementById("bnLista").innerHTML = lista.length ? lista.map(p=>`<button class="org-fila" data-id="${p.id}">
       <span><b>${escHtml(nombreProd(p))}</b><small>DNI ${escHtml(p.dni||"—")} · ${escHtml(p.comunidad||"")} ${escHtml(p.distrito||"")}</small></span>
-      <span class="org-der"><small>${escHtml(cultivoTxt(p.cultivo))}</small><small>${D.parcelas.filter(x=>x.productor_id===p.id).length} parc. · ${D.visitas.filter(x=>x.productor_id===p.id).length} vis.</small></span></button>`).join("")
+      <span class="org-der"><small>${escHtml(cultivoTxt(p.cultivo))} · ${D.parcelas.filter(x=>x.productor_id===p.id).length} parc. · ${D.visitas.filter(x=>x.productor_id===p.id).length} vis.</small><small>Registró: ${escHtml(nombreMiembro(D.miembros, p._v?.registrado_por))}</small></span></button>`).join("")
       : `<p style="font-size:12.5px;color:var(--gray-500);padding:8px;">Sin beneficiarios${q?" con esa búsqueda":""}.</p>`;
     document.querySelectorAll("#bnLista .org-fila").forEach(b=>b.onclick = ()=>fichaProductor(P.find(p=>p.id===b.dataset.id), D, o));
   };
@@ -2453,7 +2513,7 @@ function fichaProductor(p, D, o){
   const parc = D.parcelas.filter(x=>x.productor_id===p.id), vis = D.visitas.filter(x=>x.productor_id===p.id), ent = D.entregas.filter(x=>x.productor_id===p.id);
   const fondo = document.createElement("div"); fondo.className = "fm-fondo";
   fondo.innerHTML = `<div class="fm-caja"><h3>${escHtml(nombreProd(p))}</h3>
-    <p style="font-size:12.5px;color:var(--gray-700);">DNI ${escHtml(p.dni||"—")} · ${escHtml(p.telefono||"sin teléfono")}<br>${escHtml(p.comunidad||"")} · ${escHtml(p.distrito||"")} · ${escHtml(cultivoTxt(p.cultivo))}<br>Técnico: ${escHtml(nombreMiembro(D.miembros, p._v?.tecnico_id))}</p>
+    <p style="font-size:12.5px;color:var(--gray-700);">DNI ${escHtml(p.dni||"—")} · ${escHtml(p.telefono||"sin teléfono")}<br>${escHtml(p.comunidad||"")} · ${escHtml(p.distrito||"")} · ${escHtml(cultivoTxt(p.cultivo))}<br>Técnico: ${escHtml(nombreMiembro(D.miembros, p._v?.tecnico_id))} · Registró: ${escHtml(nombreMiembro(D.miembros, p._v?.registrado_por))} (${fechaCorta(p._v?.fecha_alta)})</p>
     <b style="font-size:13px;">Parcelas (${parc.length})</b>${parc.map(x=>`<div class="org-mini">${escHtml(x.nombre||"Parcela")} · ${(+x.ha||0).toFixed(2)} ha ${chipEstado(x.estado)}</div>`).join("")||'<div class="org-mini">—</div>'}
     <b style="font-size:13px;">Visitas (${vis.length})</b>${vis.slice(0,8).map(x=>`<div class="org-mini">${fechaCorta(x.fecha)} · ${escHtml(x.tipo||"Visita")} · ${escHtml(nombreMiembro(D.miembros, x.tecnico_id))} ${chipEstado(x.estado)}</div>`).join("")||'<div class="org-mini">—</div>'}
     <b style="font-size:13px;">Beneficios recibidos (${ent.length})</b>${ent.slice(0,8).map(x=>`<div class="org-mini">${fechaCorta(x.fecha)} · ${(+x.cantidad||0).toLocaleString("es-PE")} · ${escHtml((D.actividades||[]).find(a=>a.id===x.actividad_id)?.nombre||"Entrega")}</div>`).join("")||'<div class="org-mini">—</div>'}
@@ -2475,14 +2535,18 @@ function mapaOrg(divId){
 
 /* ---------- Parcelas intervenidas ---------- */
 async function orgParcelas(body, o){
-  const D = await datosOrg(o.id, ["miembros","vinculos","parcelas"]);
+  const D = await datosOrg(o.id, ["miembros","vinculos","parcelas","visitas"]);
   const gestor = esGestorOrg(o.id);
   body.innerHTML = `
     <div class="org-acc"><button class="primary" id="opDibujar">✏️ Dibujar parcela</button><button id="opGPS" hidden>📍 Punto GPS</button><button id="opDeshacer" hidden>↶ Deshacer</button><button id="opTerminar" hidden class="primary">✔ Terminar</button><span id="opInfo" class="org-info"></span></div>
-    <div class="org-leyenda">${Object.keys(EST_COLOR).map(k=>`<span><i style="background:${EST_COLOR[k]}"></i>${EST_TXT[k]}</span>`).join("")}<span>· ${D.parcelas.length} parcelas · ${D.parcelas.reduce((s,p)=>s+(+p.ha||0),0).toFixed(2)} ha</span></div>
+    <div class="org-leyenda">${Object.keys(EST_COLOR).map(k=>`<span><i style="background:${EST_COLOR[k]}"></i>${EST_TXT[k]}</span>`).join("")}<span><i style="background:#1e88e5;border-radius:50%"></i>Visita</span><span>· ${D.parcelas.length} parcelas · ${D.parcelas.reduce((s,p)=>s+(+p.ha||0),0).toFixed(2)} ha · ${D.visitas.length} visitas</span></div>
     <div id="opMapa" class="org-mapa"></div>
     <div class="card"><b>Lista de parcelas</b><div class="org-lista">${D.parcelas.map(p=>`<button class="org-fila" data-id="${p.id}"><span><b>${escHtml(p.nombre||"Parcela")}</b><small>${escHtml(nombreProd(D.productores.find(x=>x.id===p.productor_id)))} · ${escHtml(cultivoTxt(p.cultivo))}</small></span><span class="org-der"><small>${(+p.ha||0).toFixed(2)} ha</small>${chipEstado(p.estado)}</span></button>`).join("") || '<p style="font-size:12.5px;color:var(--gray-500);padding:8px;">Aún no hay parcelas. Usa «Dibujar parcela».</p>'}</div></div>`;
   const m = mapaOrg("opMapa"), capa = L.featureGroup().addTo(m), capas = {};
+  const capaVis = L.layerGroup().addTo(m);
+  D.visitas.filter(v=>v.lat && v.lng).forEach(v=>L.circleMarker([v.lat, v.lng], {radius:6, color:"#fff", weight:2, fillColor:"#1e88e5", fillOpacity:0.95})
+    .bindPopup(`<b>Visita · ${escHtml(v.tipo||"")}</b><br>${fechaCorta(v.fecha)} ${escHtml(v.hora||"")}<br>${escHtml(nombreProd(D.productores.find(p=>p.id===v.productor_id)))}<br>Técnico: ${escHtml(nombreMiembro(D.miembros, v.tecnico_id))}`).addTo(capaVis));
+  L.control.layers(null, {"Parcelas": capa, "Visitas de técnicos": capaVis}, {position:"topleft", collapsed:false}).addTo(m);
   D.parcelas.forEach(p=>{
     if(!Array.isArray(p.puntos) || p.puntos.length<3) return;
     const pol = L.polygon(p.puntos, {color:EST_COLOR[p.estado]||"#fff", weight:2.5, fillOpacity:0.25}).addTo(capa);
@@ -2582,9 +2646,9 @@ async function orgTecnicos(body, o){
   if(g.getLayers().length) m.fitBounds(g.getBounds().pad(0.2));
   body.querySelectorAll(".org-mini-btn[data-u]").forEach(b=>b.onclick = async ()=>{ const mb = D.miembros.find(x=>x.user_id===b.dataset.u);
     const { error } = await sb.from("agrigis_org_miembros").update({activo: !mb.activo}).eq("org_id", o.id).eq("user_id", mb.user_id);
-    if(error) aviso(error.message); else { aviso(mb.activo ? "Cuenta desactivada en esta organización" : "Cuenta activada"); orgTecnicos(body, o); } });
+    if(error) aviso(error.message); else { aviso(mb.activo ? "Cuenta desactivada en esta institución" : "Cuenta activada"); orgTecnicos(body, o); } });
   const reg = document.getElementById("tcNuevo"); if(reg) reg.onclick = async ()=>{
-    const roles = admin ? [{v:"tecnico",t:"Técnico"},{v:"supervisor",t:"Supervisor"},{v:"responsable",t:"Responsable de la organización"}] : [{v:"tecnico",t:"Técnico"},{v:"supervisor",t:"Supervisor"}];
+    const roles = admin ? [{v:"tecnico",t:"Técnico"},{v:"supervisor",t:"Supervisor"},{v:"responsable",t:"Responsable de la institución"}] : [{v:"tecnico",t:"Técnico"},{v:"supervisor",t:"Supervisor"}];
     const r = await formulario("Registrar cuenta del equipo", [
       {id:"nombre", label:"Nombre completo", requerido:true}, {id:"dni", label:"DNI"}, {id:"telefono", label:"Celular"},
       {id:"correo", label:"Correo (será su usuario)", requerido:true, tipo:"email"}, {id:"pass", label:"Contraseña inicial (mín. 8)", requerido:true},
@@ -2690,13 +2754,14 @@ async function orgActividades(body, o){
 
 /* ---------- Cadena del producto (finca, fermentación, secado, almacén, planta) ----------
    Usa las mismas fichas BPA/BPM de la app, pero los registros quedan en la organización. */
-async function orgCadena(body, o){
-  const mods = new Set(o.modulos||[]);
-  const areas = [["campo","finca","Finca (BPA)"],["primario","acopio","Acopio: fermentación, secado y almacén (BPM)"],["transformacion","transformacion","Planta de transformación"]].filter(x=>mods.has(x[1]));
+async function orgCadena(body, o, soloArea){
+  const TIT = {campo:"Campo · fichas BPA por beneficiario", primario:"Acopio · fermentación, secado y almacén (BPM)", transformacion:"Transformación · planta y productos"};
+  const areas = [[soloArea, null, TIT[soloArea]]];
   const D = await datosOrg(o.id, ["miembros","vinculos","registros"]);
-  const sel = window.__orgFicha || null;
+  let sel = window.__orgFicha || null;
+  if(sel && sel.a !== soloArea){ sel = null; window.__orgFicha = null; }
   if(!sel){
-    body.innerHTML = areas.map(([a,,tit])=>`<div class="card"><b>${tit}</b><div class="org-fichas">${AREAS[a].modules.map(m=>{ const n = D.registros.filter(r=>r.area===a && r.ficha===m.id).length;
+    body.innerHTML = areas.map(([a,,tit])=>`<div class="card"><b>${tit}</b><p style="font-size:12px;color:var(--gray-500);margin:2px 0 0;">Elige la ficha; al registrar se escoge el beneficiario.</p><div class="org-fichas">${AREAS[a].modules.filter(m=>!m.extra).map(m=>{ const n = D.registros.filter(r=>r.area===a && r.ficha===m.id).length;
       return `<button data-a="${a}" data-f="${m.id}"><span>${escHtml(m.name)}</span><small>${n} registro(s)</small></button>`; }).join("")}</div></div>`).join("") || `<div class="card" style="font-size:13px;">Este plan no incluye la cadena del producto.</div>`;
     body.querySelectorAll(".org-fichas button").forEach(b=>b.onclick = ()=>{ window.__orgFicha = {a:b.dataset.a, f:b.dataset.f}; orgCadena(body, o); });
     return;
@@ -2708,8 +2773,8 @@ async function orgCadena(body, o){
     <div class="card"><div class="org-lista">${regs.map(r=>`<div class="org-fila"><span><b>${fechaCorta(r.fecha)} · ${escHtml(nombreProd(D.productores.find(p=>p.id===r.productor_id)))}</b><small>${cols.map(c=>`${escHtml(c.l)}: ${escHtml(r.datos?.[c.k]??"—")}`).join(" · ")}</small></span><span class="org-der">${chipEstado(r.estado)}<small>${escHtml(nombreMiembro(D.miembros, r.tecnico_id))}</small></span></div>`).join("") || '<p style="font-size:12.5px;color:var(--gray-500);padding:8px;">Sin registros.</p>'}</div></div>`;
   document.getElementById("cdVolver").onclick = ()=>{ window.__orgFicha = null; orgCadena(body, o); };
   document.getElementById("cdNuevo").onclick = async ()=>{
-    const fs = [{id:"__prod", label:"Productor", tipo:"select", opciones:[{v:"",t:"— (la organización) —"}].concat(D.productores.map(p=>({v:p.id, t:nombreProd(p)})))}]
-      .concat(campos.map(c=>({id:c.k, label:c.l, tipo: c.t==="textarea" ? "area" : (c.t==="select" ? "select" : (["date","number"].includes(c.t) ? c.t : "text")), opciones: c.t==="select" ? (c.o||c.opts||c.options||[]) : undefined})));
+    const fs = [{id:"__prod", label:"Productor", tipo:"select", opciones:[{v:"",t:"— (la institución) —"}].concat(D.productores.map(p=>({v:p.id, t:nombreProd(p)})))}]
+      .concat(campos.filter(c=>c && c.k).map(c=>({id:c.k, label:c.l, tipo: c.t==="textarea" ? "area" : (c.t==="select" ? "select" : (["date","number"].includes(c.t) ? c.t : "text")), opciones: c.t==="select" ? (c.o||c.opts||c.options||[]) : undefined})));
     fs.push({id:"__foto", label:"Foto (opcional)", tipo:"foto"});
     const r = await formulario(mod.name, fs, "Guardar");
     if(!r) return;
@@ -2747,17 +2812,18 @@ async function orgRevisiones(body, o){
 /* ---------- Reportes ---------- */
 async function orgReportes(body, o){
   body.innerHTML = `<div class="card"><b>Descargar información de ${escHtml(o.nombre)}</b><p style="font-size:12.5px;color:var(--gray-700);">Archivos CSV que se abren en Excel. Las parcelas también en GeoJSON (QGIS / Google Earth).</p>
-    <div class="org-acc"><button data-r="ben">👨‍🌾 Beneficiarios</button><button data-r="par">🗺️ Parcelas (CSV)</button><button data-r="geo">🌐 Parcelas (GeoJSON)</button><button data-r="vis">📋 Visitas</button><button data-r="ent">📦 Entregas</button><button data-r="reg">🍫 Cadena</button></div></div>`;
+    <div class="org-acc"><button data-r="ben">👨‍🌾 Beneficiarios</button><button data-r="par">🗺️ Parcelas (CSV)</button><button data-r="geo">🌐 Parcelas (GeoJSON)</button><button data-r="vis">📋 Visitas</button><button data-r="ent">📦 Entregas</button><button data-r="reg">🍫 Cadena</button><button data-r="pdf" class="primary">🖨️ Informe PDF</button></div></div>`;
   body.querySelectorAll("button[data-r]").forEach(b=>b.onclick = async ()=>{
     const D = await datosOrg(o.id, ["miembros","vinculos","parcelas","visitas","actividades","entregas","registros"]);
     const pn = id=>nombreProd(D.productores.find(p=>p.id===id)), dni = id=>(D.productores.find(p=>p.id===id)||{}).dni||"", tn = id=>nombreMiembro(D.miembros, id);
     const base = slug(o.nombre)+"_"+todayISO();
     const r = b.dataset.r;
-    if(r==="ben") descargarTexto(base+"_beneficiarios.csv", aCSV(D.productores, [["dni","DNI"],["nombres","Nombres"],["apellidos","Apellidos"],["sexo","Sexo"],["telefono","Teléfono"],["comunidad","Comunidad"],["distrito","Distrito"],[p=>cultivoTxt(p.cultivo),"Cultivo"],[p=>tn(p._v?.tecnico_id),"Técnico"],[p=>p._v?.codigo||"","Código"],[p=>p._v?.fecha_alta||"","Fecha de alta"]]), "text/csv");
+    if(r==="ben") descargarTexto(base+"_beneficiarios.csv", aCSV(D.productores, [["dni","DNI"],["nombres","Nombres"],["apellidos","Apellidos"],["sexo","Sexo"],["telefono","Teléfono"],["comunidad","Comunidad"],["distrito","Distrito"],[p=>cultivoTxt(p.cultivo),"Cultivo"],[p=>tn(p._v?.tecnico_id),"Técnico"],[p=>tn(p._v?.registrado_por),"Registró"],[p=>p._v?.codigo||"","Código"],[p=>p._v?.fecha_alta||"","Fecha de alta"]]), "text/csv");
     if(r==="par") descargarTexto(base+"_parcelas.csv", aCSV(D.parcelas, [["nombre","Parcela"],[p=>pn(p.productor_id),"Beneficiario"],[p=>dni(p.productor_id),"DNI"],[p=>cultivoTxt(p.cultivo),"Cultivo"],["variedad","Variedad"],[p=>(+p.ha||0).toFixed(4),"Hectáreas"],["lat","Latitud"],["lng","Longitud"],["estado","Estado"],["observacion","Observación"],[p=>tn(p.tecnico_id||p.created_by),"Técnico"],[p=>String(p.created_at).slice(0,10),"Registro"]]), "text/csv");
     if(r==="geo") descargarTexto(base+"_parcelas.geojson", JSON.stringify({type:"FeatureCollection", features:D.parcelas.filter(p=>Array.isArray(p.puntos)&&p.puntos.length>=3).map(p=>({type:"Feature", properties:{nombre:p.nombre, beneficiario:pn(p.productor_id), dni:dni(p.productor_id), cultivo:p.cultivo, ha:+p.ha, estado:p.estado, organizacion:o.nombre}, geometry:{type:"Polygon", coordinates:[p.puntos.map(q=>[q[1],q[0]]).concat([[p.puntos[0][1],p.puntos[0][0]]])]}}))}), "application/geo+json");
     if(r==="vis") descargarTexto(base+"_visitas.csv", aCSV(D.visitas, [["fecha","Fecha"],["hora","Hora"],[v=>tn(v.tecnico_id),"Técnico"],[v=>pn(v.productor_id),"Productor"],[v=>dni(v.productor_id),"DNI"],["tipo","Tipo"],["hallazgos","Hallazgos"],["recomendaciones","Recomendaciones"],["lat","Latitud"],["lng","Longitud"],["precision_m","Precisión GPS (m)"],["estado","Estado"],[v=>(v.fotos||[]).join(" "),"Fotos"]]), "text/csv");
     if(r==="ent") descargarTexto(base+"_entregas.csv", aCSV(D.entregas, [["fecha","Fecha"],[e=>(D.actividades.find(a=>a.id===e.actividad_id)||{}).nombre||"","Actividad"],[e=>pn(e.productor_id),"Beneficiario"],[e=>dni(e.productor_id),"DNI"],["cantidad","Cantidad"],[e=>(D.actividades.find(a=>a.id===e.actividad_id)||{}).unidad||"","Unidad"],[e=>tn(e.tecnico_id),"Registró"],["estado","Estado"],["foto_url","Foto"]]), "text/csv");
+    if(r==="pdf"){ informeOrgPDF(o, D); return; }
     if(r==="reg"){ const keys = new Set(); D.registros.forEach(x=>Object.keys(x.datos||{}).forEach(k=>keys.add(k)));
       descargarTexto(base+"_cadena.csv", aCSV(D.registros, [["fecha","Fecha"],[x=>(AREAS[x.area]?.modules.find(m=>m.id===x.ficha)||{}).name||x.ficha,"Ficha"],[x=>pn(x.productor_id),"Productor"],[x=>tn(x.tecnico_id),"Registró"],["estado","Estado"]].concat([...keys].map(k=>[x=>x.datos?.[k]??"", k]))), "text/csv"); }
     aviso("✓ Archivo descargado");
@@ -2829,8 +2895,8 @@ async function renderOrgPlanes(main){
   const orgs = window.misOrgs;
   const activos = orgs.filter(o=>o.estado==="activo" && (diasHasta(o.vigencia_hasta)??1)>=0);
   const anual = activos.reduce((s,o)=>s+(+o.monto_anual||0),0);
-  main.innerHTML = `<div class="module-head"><div><h2>Planes y pagos</h2><p>Estado de cada organización. Los pagos son por convenio (depósito a tu cuenta).</p></div><button id="ppVolver">← Organizaciones</button></div>
-    <div class="org-stats"><div><b>${orgs.length}</b><span>Organizaciones</span></div><div><b>${activos.length}</b><span>Activas y al día</span></div><div><b>S/ ${anual.toLocaleString("es-PE")}</b><span>Ingreso anual de planes activos</span></div><div class="${orgs.filter(o=>{const d=diasHasta(o.vigencia_hasta);return d!=null&&d<=30;}).length?"warn":""}"><b>${orgs.filter(o=>{const d=diasHasta(o.vigencia_hasta);return d!=null&&d<=30;}).length}</b><span>Vencen en 30 días o ya vencieron</span></div></div>
+  main.innerHTML = `<div class="module-head"><div><h2>Planes y pagos</h2><p>Estado de cada institución. Los pagos son por convenio (depósito a tu cuenta).</p></div><button id="ppVolver">← Instituciones</button></div>
+    <div class="org-stats"><div><b>${orgs.length}</b><span>Instituciones</span></div><div><b>${activos.length}</b><span>Activas y al día</span></div><div><b>S/ ${anual.toLocaleString("es-PE")}</b><span>Ingreso anual de planes activos</span></div><div class="${orgs.filter(o=>{const d=diasHasta(o.vigencia_hasta);return d!=null&&d<=30;}).length?"warn":""}"><b>${orgs.filter(o=>{const d=diasHasta(o.vigencia_hasta);return d!=null&&d<=30;}).length}</b><span>Vencen en 30 días o ya vencieron</span></div></div>
     <div class="card"><div class="org-lista">${orgs.map(o=>{ const d = diasHasta(o.vigencia_hasta), mb = uso ? ((uso.storage_por_org||{})[o.id]||0)/1048576 : 0;
       return `<button class="org-fila" data-id="${o.id}"><span><b>${escHtml(o.nombre)}</b><small>Plan ${ORG_PLANES[o.plan]||o.plan} · S/ ${(+o.monto_anual||0).toLocaleString("es-PE")}/año · ${mb.toFixed(1)} de ${o.limite_mb} MB</small></span>
         <span class="org-der">${o.estado==="suspendido"?'<span class="org-est" style="background:#6b7280">Suspendida</span>':d==null?'<small>Sin fecha</small>':d<0?`<span class="org-est" style="background:#e53935">Vencida hace ${-d} d</span>`:d<=30?`<span class="org-est" style="background:#f9a825">Vence en ${d} d</span>`:`<span class="org-est" style="background:#2e7d32">Al día · ${fechaCorta(o.vigencia_hasta)}</span>`}</span></button>`; }).join("") || '<p style="padding:8px;font-size:13px;">Sin organizaciones.</p>'}</div></div>`;
@@ -2854,7 +2920,7 @@ async function renderOrgConsumo(main){
   const barra = (t, usado, lim, txtU, txtL)=>{ const p = Math.min(100, usado/lim*100), c = p>=90?"#e53935":p>=70?"#f9a825":"#2e7d32";
     return `<div class="org-uso"><div><b>${t}</b><span>${txtU} de ${txtL} (${p.toFixed(1)}%)</span></div><div class="st-bar"><i style="width:${p}%;background:${c}"></i></div></div>`; };
   const mb = b=>b/1048576, gb = v=>v>=1024?(v/1024).toFixed(1)+" GB":v.toFixed(1)+" MB";
-  main.innerHTML = `<div class="module-head"><div><h2>Consumo del sistema</h2><p>Lo que usa AGRIGIS frente a los límites de tu plan de Supabase.</p></div><button id="ccVolver">← Organizaciones</button></div>
+  main.innerHTML = `<div class="module-head"><div><h2>Consumo del sistema</h2><p>Lo que usa AGRIGIS frente a los límites de tu plan de Supabase.</p></div><button id="ccVolver">← Instituciones</button></div>
     <div class="card"><div class="field"><label>Tu plan actual de Supabase</label><select id="ccPlan"><option value="gratis" ${plan==="gratis"?"selected":""}>Gratis (se pausa tras 1 semana sin uso)</option><option value="pro" ${plan==="pro"?"selected":""}>Pro (desde 25 US$/mes)</option></select></div>
       ${barra("Base de datos", mb(u.db_bytes), L0.db, gb(mb(u.db_bytes)), gb(L0.db))}
       ${barra("Fotos y archivos", mb(u.storage_bytes), L0.archivos, gb(mb(u.storage_bytes)), gb(L0.archivos))}
@@ -2873,7 +2939,7 @@ async function renderOrgSolicitudes(main){
   const { data, error } = await sb.from("agrigis_solicitudes").select("*").order("created_at", {ascending:false}).limit(300);
   if(error){ main.innerHTML = `<div class="card"><div class="alert danger">${escHtml(error.message)}</div></div>`; return; }
   const MODS = [["campo","Campo (finca y mapa)"],["acopio","Acopio: fermentación, secado y almacén"],["transformacion","Transformación"],["asistencia","Asistencia técnica"]];
-  main.innerHTML = `<div class="module-head"><div><h2>Solicitudes de productores</h2><p>Productores independientes que piden acceso a más módulos. Para ellos AGRIGIS es gratis.</p></div><button id="slVolver">← Organizaciones</button></div>
+  main.innerHTML = `<div class="module-head"><div><h2>Solicitudes de productores</h2><p>Productores independientes que piden acceso a más módulos. Para ellos AGRIGIS es gratis.</p></div><button id="slVolver">← Instituciones</button></div>
     ${(data||[]).map(s=>`<div class="card org-rev"><div><b>${escHtml(s.nombre||"Productor")}</b> ${s.estado==="pendiente"?chipEstado("pendiente"):`<span class="org-est" style="background:${s.estado==="aprobada"?"#2e7d32":"#6b7280"}">${s.estado}</span>`}<small>DNI ${escHtml(s.dni||"—")} · ${escHtml(s.telefono||"")} · ${escHtml(s.distrito||"")} · ${(s.cultivos||[]).map(cultivoTxt).join(", ")}</small><small>Pide: ${(s.actividades||[]).join(", ")}</small>${s.mensaje?`<small>«${escHtml(s.mensaje)}»</small>`:""}<small>${fechaCorta(s.created_at)}</small></div>
       ${s.estado==="pendiente"?`<div class="aj-mods">${MODS.map(([k,t])=>`<label><input type="checkbox" class="sm-${s.id}" value="${k}" ${k==="campo"||(s.actividades||[]).includes(k)?"checked":""}> ${t}</label>`).join("")}</div><div class="org-rev-b"><button class="primary" data-ok="${s.id}">Aprobar</button><button data-no="${s.id}">Rechazar</button></div>`:""}</div>`).join("") || `<div class="card" style="font-size:13px;color:var(--gray-500);">No hay solicitudes.</div>`}`;
   document.getElementById("slVolver").onclick = ()=>{ currentModuleId = "orgs"; renderAll(); };
@@ -2928,6 +2994,219 @@ async function conectarSolicitud(){
     const { error } = await sb.from("agrigis_solicitudes").insert({nombre:p.nombre, dni:p.dni, telefono:r.telefono, distrito:miDistrito(), cultivos:r.cultivo.split(","), actividades:["campo"].concat(r.act.split(",")), mensaje:r.mensaje});
     if(error) aviso(error.message); else { aviso("✓ Solicitud enviada. Te avisaremos cuando se apruebe."); conectarSolicitud(); }
   };
+}
+
+
+/* =====================================================================
+   v38 · Portada con accesos, Admin, Historial de cambios, Cuentas, Clima
+   para todos, fichas propias e informe PDF de la institución.
+   ===================================================================== */
+function accesosPortadaHTML(){
+  const p = window.perfilApp || {}, admin = !!window.esAdmin, miembro = esMiembroAlguna();
+  const tieneFinca = !!(p && p.predio) || admin;
+  const nOrgs = (window.misOrgs||[]).length;
+  const tarjeta = (id, ic, tit, sub, color)=>`<button class="pt-acc" data-acc="${id}" style="--c:${color}"><span class="pt-ic">${ic}</span><span class="pt-tx"><b>${tit}</b><small>${sub}</small></span></button>`;
+  return `<section class="pt-accesos">
+    <div class="pt-grid">
+      ${tieneFinca ? tarjeta("finca","🌱","Mi finca","Usuario independiente · "+escHtml(p.predio||"campo, mapa y registros"),"#2e7d32") : ""}
+      ${(admin || miembro) ? tarjeta("inst","🏛️","Instituciones", admin ? `${nOrgs} institución(es) · todas` : (nOrgs===1 ? escHtml(window.misOrgs[0].nombre) : `${nOrgs} institución(es)`),"#1f5fa8") : ""}
+      ${admin ? tarjeta("admin","🛡️","Admin","Instituciones, pagos, consumo e historial","#6a1b9a") : ""}
+    </div>
+    <div class="pt-lbl">Explorar</div>
+    <div class="pt-grid chico">
+      ${tarjeta("clima","🌡️","Clima","Estación SENAMHI","#0277bd")}
+      ${tarjeta("novedades","📰","Novedades y programas","Avisos de instituciones","#33489a")}
+      ${tarjeta("tiendas","🛒","Tiendas","Insumos y productos","#b5452f")}
+      ${tarjeta("beneficios","🎁","Mis beneficios","Lo que recibiste","#c77700")}
+    </div></section>`;
+}
+function conectarAccesosPortada(main){
+  main.querySelectorAll(".pt-acc").forEach(b=>b.onclick = ()=>{
+    const a = b.dataset.acc;
+    if(a==="finca"){ currentArea = "campo"; currentModuleId = "inicio"; window.menuAbierto = "area"; }
+    if(a==="inst"){ window.__org = null; currentModuleId = "orgs"; }
+    if(a==="admin") currentModuleId = "admin_hub";
+    if(a==="clima") currentModuleId = "clima";
+    if(a==="novedades"){ window.__insTab = "novedades"; currentModuleId = "instituciones"; }
+    if(a==="tiendas") currentModuleId = "tiendas";
+    if(a==="beneficios") currentModuleId = "beneficios";
+    renderAll(); window.scrollTo(0,0);
+  });
+}
+
+/* ---------- Clima para todos (independiente de la finca o la institución) ---------- */
+function renderClima(main){
+  const d = climaGuardado();
+  main.innerHTML = `<div class="module-head"><div><h2>Clima</h2><p>Datos oficiales de SENAMHI de la estación más cercana. Sirve para todos: productores, técnicos e instituciones.</p></div></div>
+    ${d && d.temp!=null ? `<div class="card clima-hoy"><span class="ch-t">${Math.round(Number(d.temp))}<sup>°C</sup></span><span><b>Temperatura medida</b><small>${escHtml(d.hora||"")}</small></span></div>` : ""}
+    <div class="card" id="weatherPanel"><p style="font-size:13px;color:var(--gray-500);">Cargando estaciones…</p></div>`;
+  let lat = null, lng = null;
+  try{ const a = (typeof getAreas==="function" && getCurrentPredio()) ? getAreas() : []; if(a[0]){ lat = +a[0].lat; lng = +a[0].lng; } }catch(e){}
+  loadWeather(lat, lng);
+}
+
+/* ---------- Panel del administrador ---------- */
+async function renderAdminHub(main){
+  if(!window.esAdmin){ currentModuleId = "portada"; return renderAll(); }
+  await cargarOrganizaciones();
+  const orgs = window.misOrgs||[], act = orgs.filter(o=>o.estado==="activo").length;
+  const venc = orgs.filter(o=>{ const d = diasHasta(o.vigencia_hasta); return o.estado==="activo" && d!=null && d<=30; }).length;
+  const t = (mod, ic, tit, sub)=>`<button class="pt-acc" data-mod="${mod}" style="--c:#6a1b9a"><span class="pt-ic">${ic}</span><span class="pt-tx"><b>${tit}</b><small>${sub}</small></span></button>`;
+  main.innerHTML = `<div class="module-head"><div><h2>Admin</h2><p>Todo AGRIGIS desde un solo lugar.</p></div></div>
+    <div class="org-stats"><div><b>${orgs.length}</b><span>Instituciones</span></div><div><b>${act}</b><span>Con convenio activo</span></div><div class="${venc?"warn":""}"><b>${venc}</b><span>Vencen en 30 días</span></div></div>
+    <div id="admAlerta"></div>
+    <div class="pt-grid">
+      ${t("orgs","🏛️","Instituciones","Crear, íconos, activar o suspender")}
+      ${t("org_planes","💳","Planes y pagos","Vigencias, montos y depósitos")}
+      ${t("org_consumo","📈","Consumo del sistema","Espacio y usuarios frente al límite")}
+      ${t("org_solicitudes","📨","Solicitudes","Productores que piden módulos")}
+      ${t("org_historial","🕑","Historial de cambios","Quién creó, cambió o borró")}
+      ${t("org_cuentas","👥","Cuentas e instituciones","Todas las cuentas y su rol")}
+      ${t("admin:usuarios","🧾","Usuarios y accesos","Registrar usuarios independientes")}
+      ${t("admin:resumen","📋","Resumen general","Cumplimiento por predio")}
+    </div>`;
+  main.querySelectorAll(".pt-acc").forEach(b=>b.onclick = ()=>{ if(b.dataset.mod==="orgs") window.__org = null; currentModuleId = b.dataset.mod; renderAll(); window.scrollTo(0,0); });
+  alertaConsumo(document.getElementById("admAlerta"));
+}
+
+/* ---------- Historial de cambios (quién creó, cambió o borró) ---------- */
+const AUD_TABLAS = {agrigis_parcelas:"Parcela", agrigis_visitas:"Visita", agrigis_entregas:"Entrega", agrigis_actividades:"Proyecto", agrigis_productores:"Beneficiario",
+  agrigis_org_productores:"Padrón", agrigis_org_miembros:"Cuenta de equipo", agrigis_org_registros:"Ficha", agrigis_organizaciones:"Institución", agrigis_pagos:"Pago", agrigis_kv:"Mapa (finca)"};
+function audResumen(a){
+  const x = a.despues || a.antes || {};
+  if(a.tabla==="agrigis_kv"){ const n = v=>{ try{ const j = JSON.parse(v||"[]"); return Array.isArray(j) ? j.length : (j.areas||[]).length; }catch(e){ return "?"; } };
+    return `${escHtml(String(x.data_key||"").replace(/^agrigis_/,"").replace(/_aq_/," · "))}: ${a.antes?n(a.antes.value):0} → ${a.despues?n(a.despues.value):0} elementos`; }
+  const nom = x.nombre || x.nombres && (x.nombres+" "+(x.apellidos||"")) || x.tipo || x.ficha || "";
+  let cambios = "";
+  if(a.accion==="cambiar" && a.antes && a.despues){
+    const ks = Object.keys(a.despues).filter(k=>!["updated_at","revisado_en"].includes(k) && JSON.stringify(a.antes[k])!==JSON.stringify(a.despues[k]));
+    cambios = ks.slice(0,5).map(k=>k==="puntos" ? "forma del polígono" : `${k}: ${String(a.antes[k]??"—").slice(0,24)} → ${String(a.despues[k]??"—").slice(0,24)}`).join(" · ");
+  }
+  return `${escHtml(String(nom).slice(0,60))}${x.ha?` · ${(+x.ha).toFixed(2)} ha`:""}${cambios?`<br><small>${escHtml(cambios)}</small>`:""}`;
+}
+async function renderHistorial(main){
+  main.innerHTML = `<div class="module-head"><div><h2>Historial de cambios</h2><p>Cada vez que alguien crea, cambia o borra algo (en la app o desde QGIS) queda aquí, con fecha, hora y quién fue.</p></div></div>
+    <div class="card"><div class="field-grid">
+      <div class="field"><label>Institución</label><select id="hiOrg"><option value="">Todas</option><option value="__finca">Mapas de finca (independientes)</option>${(window.todasOrgs||window.misOrgs||[]).map(o=>`<option value="${o.id}">${escHtml(o.nombre)}</option>`).join("")}</select></div>
+      <div class="field"><label>Qué</label><select id="hiTabla"><option value="">Todo</option>${Object.entries(AUD_TABLAS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div>
+      <div class="field"><label>Acción</label><select id="hiAcc"><option value="">Todas</option><option value="crear">Creó</option><option value="cambiar">Cambió</option><option value="borrar">Borró</option></select></div>
+      <div class="field"><label>Desde</label><input type="date" id="hiDesde" value="${new Date(Date.now()-30*86400000).toISOString().slice(0,10)}"></div>
+    </div><div class="org-acc"><button class="primary" id="hiVer">Ver</button><button id="hiCSV">📥 Descargar (Excel)</button></div></div>
+    <div id="hiLista"></div>`;
+  let filas = [];
+  const cargar = async ()=>{
+    const el = document.getElementById("hiLista"); el.innerHTML = `<div class="card" style="font-size:13px;color:var(--gray-500);">Cargando…</div>`;
+    let q = sb.from("agrigis_auditoria").select("*").gte("fecha", document.getElementById("hiDesde").value || "2020-01-01").order("fecha", {ascending:false}).limit(500);
+    const org = document.getElementById("hiOrg").value, tb = document.getElementById("hiTabla").value, ac = document.getElementById("hiAcc").value;
+    if(org==="__finca") q = q.eq("tabla","agrigis_kv"); else if(org) q = q.eq("org_id", org);
+    if(tb) q = q.eq("tabla", tb); if(ac) q = q.eq("accion", ac);
+    const { data, error } = await q;
+    if(error){ el.innerHTML = `<div class="card"><div class="alert danger">${escHtml(/does not exist|schema cache/.test(error.message) ? "Falta activar el historial (SQL plataforma_v38)." : error.message)}</div></div>`; return; }
+    filas = data||[];
+    const ICA = {crear:["Creó","#2e7d32"], cambiar:["Cambió","#1e88e5"], borrar:["Borró","#e53935"]};
+    el.innerHTML = filas.length ? `<div class="card"><div class="org-lista" style="max-height:none;">${filas.map((a,i)=>`<div class="org-fila"><span><b><span class="org-est" style="background:${ICA[a.accion][1]}">${ICA[a.accion][0]}</span> ${AUD_TABLAS[a.tabla]||a.tabla}</b><small>${audResumen(a)}</small><small>${escHtml(a.usuario_nombre||"—")} · ${(orgPorId(a.org_id)||{}).nombre ? escHtml(orgPorId(a.org_id).nombre) : (a.tabla==="agrigis_kv" ? "Finca" : "")}</small></span>
+      <span class="org-der"><small>${new Date(a.fecha).toLocaleString("es-PE",{dateStyle:"short",timeStyle:"short"})}</small>${a.accion==="borrar" && window.esAdmin && a.tabla!=="agrigis_kv" && a.tabla!=="agrigis_organizaciones" && a.tabla!=="agrigis_pagos" ? `<button class="org-mini-btn" data-rest="${i}">↩ Restaurar</button>` : ""}</span></div>`).join("")}</div></div>`
+      : `<div class="card" style="font-size:13px;color:var(--gray-500);">Sin cambios en ese periodo.</div>`;
+    el.querySelectorAll("[data-rest]").forEach(b=>b.onclick = async ()=>{ const a = filas[+b.dataset.rest]; const { error } = await sb.rpc("agrigis_restaurar", {p_aud:a.id}); if(error) aviso("No se pudo restaurar: "+error.message); else { aviso("✓ Restaurado"); cargar(); } });
+  };
+  document.getElementById("hiVer").onclick = cargar;
+  document.getElementById("hiCSV").onclick = ()=>{ if(!filas.length){ aviso("Primero pulsa «Ver»."); return; }
+    descargarTexto("historial_agrigis_"+todayISO()+".csv", aCSV(filas, [[a=>new Date(a.fecha).toLocaleString("es-PE"),"Fecha"],["usuario_nombre","Quién"],["accion","Acción"],[a=>AUD_TABLAS[a.tabla]||a.tabla,"Qué"],[a=>(orgPorId(a.org_id)||{}).nombre||"","Institución"],[a=>audResumen(a).replace(/<[^>]+>/g," "),"Detalle"],["registro_id","Código"]]), "text/csv"); };
+  await cargarOrganizaciones(); cargar();
+}
+
+/* ---------- Cuentas e instituciones ---------- */
+async function renderCuentas(main){
+  main.innerHTML = `<div class="module-head"><div><h2>Cuentas e instituciones</h2><p>Todas las cuentas de AGRIGIS, su último ingreso y a qué institución pertenecen.</p></div></div><div id="cuCuerpo"><div class="card" style="font-size:13px;color:var(--gray-500);">Cargando…</div></div>`;
+  const { data, error } = await sb.rpc("agrigis_cuentas");
+  const el = document.getElementById("cuCuerpo");
+  if(error){ el.innerHTML = `<div class="card"><div class="alert danger">${escHtml(/does not exist|schema cache|function/.test(error.message) ? "Falta activar esta lista (SQL plataforma_v38)." : error.message)}</div></div>`; return; }
+  const L0 = data||[];
+  el.innerHTML = `<div class="org-stats"><div><b>${L0.length}</b><span>Cuentas</span></div><div><b>${L0.filter(u=>u.predio).length}</b><span>Con finca propia</span></div><div><b>${L0.filter(u=>u.instituciones).length}</b><span>En instituciones</span></div></div>
+    <div class="card"><input id="cuBuscar" placeholder="Buscar por nombre, correo o institución…"><div class="org-lista" id="cuLista" style="max-height:none;"></div></div>`;
+  const pintar = ()=>{ const q = normTxt(document.getElementById("cuBuscar").value||"");
+    document.getElementById("cuLista").innerHTML = L0.filter(u=>!q || normTxt([u.nombre,u.correo,u.instituciones,u.predio].join(" ")).includes(q)).map(u=>`<div class="org-fila"><span><b>${escHtml(u.nombre||"Sin nombre")}${u.is_admin?' <span class="org-est" style="background:#6a1b9a">Admin</span>':""}</b><small>${escHtml(u.correo||"")}</small><small>${u.predio?"🌱 "+escHtml(u.predio)+" · ":""}${u.instituciones?"🏛️ "+escHtml(u.instituciones):"Sin institución"}</small></span><span class="org-der"><small>Último ingreso</small><small>${u.ultimo_ingreso?new Date(u.ultimo_ingreso).toLocaleDateString("es-PE"):"nunca"}</small></span></div>`).join(""); };
+  document.getElementById("cuBuscar").oninput = pintar; pintar();
+}
+
+/* ---------- Instituciones del VRAEM (alta rápida, sin convenio hasta activarlas) ---------- */
+async function altaInstitucionesVRAEM(){
+  await cargarOrganizaciones();
+  const ya = new Set((window.todasOrgs||[]).map(o=>normTxt(o.nombre)));
+  const nuevas = [{nombre:"PROVRAEM", tipo:"institucion", distrito:"Pichari"}]
+    .concat([].concat(...Object.values(DISTRITOS_VRAEM)).map(d=>({nombre:"Municipalidad Distrital de "+d, tipo:"municipalidad", distrito:d})))
+    .filter(x=>!ya.has(normTxt(x.nombre)));
+  if(!nuevas.length){ aviso("Ya están todas las instituciones del VRAEM."); return; }
+  if(!confirm(`Se agregarán ${nuevas.length} instituciones (PROVRAEM y municipalidades del VRAEM) como «Sin convenio». No verán nada hasta que actives su plan. ¿Continuar?`)) return;
+  const filas = nuevas.map(x=>Object.assign(x, {cultivos:["cacao","cafe"], estado:"suspendido", plan:"prueba", notas:"Sin convenio aún"}));
+  const { error } = await sb.from("agrigis_organizaciones").insert(filas);
+  if(error){ aviso("No se pudo: "+error.message); return; }
+  aviso(`✓ ${filas.length} instituciones agregadas. Actívalas en «Plan y ajustes» cuando firmen el convenio.`, 8000);
+  window.__org = null; currentModuleId = "orgs"; renderAll();
+}
+
+/* ---------- Informe PDF de la institución ---------- */
+function informeOrgPDF(o, D){
+  const ha = D.parcelas.reduce((s,p)=>s+(+p.ha||0),0), mes = todayISO().slice(0,7);
+  const tec = D.miembros.filter(m=>m.activo);
+  const w = window.open("", "_blank");
+  if(!w){ aviso("Permite las ventanas emergentes para generar el PDF."); return; }
+  const fila = (a,b)=>`<tr><td>${a}</td><td><b>${b}</b></td></tr>`;
+  w.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Informe ${escHtml(o.nombre)}</title><style>
+    body{font-family:Arial,sans-serif;color:#1d2b25;margin:28px;font-size:12px}h1{font-size:19px;margin:0}h2{font-size:14px;border-bottom:2px solid ${o.color||"#1f7a62"};padding-bottom:3px;margin-top:20px}
+    table{border-collapse:collapse;width:100%;margin-top:6px}td,th{border:1px solid #ccd;padding:4px 6px;text-align:left;font-size:11px}th{background:#eef2ef}.cab{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid ${o.color||"#1f7a62"};padding-bottom:8px}
+    .pie{margin-top:24px;font-size:10px;color:#667}@media print{button{display:none}}</style></head><body>
+    <div class="cab"><div><h1>${escHtml(o.nombre)}</h1><div>Informe de gestión · AGRIGIS · ${new Date().toLocaleDateString("es-PE",{dateStyle:"long"})}</div></div>${o.logo_url?`<img src="${escHtml(o.logo_url)}" style="height:56px">`:""}</div>
+    <h2>Resumen</h2><table>${fila("Beneficiarios", D.productores.length)}${fila("Mujeres / hombres", D.productores.filter(p=>p.sexo==="F").length+" / "+D.productores.filter(p=>p.sexo==="M").length)}${fila("Parcelas georreferenciadas", D.parcelas.length+" ("+ha.toFixed(2)+" ha)")}${fila("Parcelas aprobadas", D.parcelas.filter(p=>p.estado==="aprobado").length)}${fila("Visitas de asistencia técnica (total / este mes)", D.visitas.length+" / "+D.visitas.filter(v=>String(v.fecha).startsWith(mes)).length)}${fila("Técnicos activos", tec.length)}</table>
+    <h2>Visitas por técnico</h2><table><tr><th>Técnico</th><th>Rol</th><th>Visitas</th><th>Última</th></tr>${tec.map(m=>{ const v = D.visitas.filter(x=>x.tecnico_id===m.user_id); return `<tr><td>${escHtml(m.nombre||m.correo||"")}</td><td>${m.rol}</td><td>${v.length}</td><td>${v[0]?fechaCorta(v[0].fecha):"—"}</td></tr>`; }).join("")||'<tr><td colspan="4">Sin técnicos</td></tr>'}</table>
+    <h2>Proyectos y entregas</h2><table><tr><th>Proyecto</th><th>Meta</th><th>Entregado</th><th>Avance</th><th>Beneficiarios</th></tr>${D.actividades.map(a=>{ const e = D.entregas.filter(x=>x.actividad_id===a.id), t = e.reduce((s,x)=>s+(+x.cantidad||0),0); return `<tr><td>${escHtml(a.nombre)}</td><td>${a.meta?(+a.meta).toLocaleString("es-PE")+" "+escHtml(a.unidad||""):"—"}</td><td>${t.toLocaleString("es-PE")}</td><td>${a.meta?Math.round(t/a.meta*100)+" %":"—"}</td><td>${new Set(e.map(x=>x.productor_id)).size}</td></tr>`; }).join("")||'<tr><td colspan="5">Sin proyectos</td></tr>'}</table>
+    <h2>Parcelas</h2><table><tr><th>Parcela</th><th>Beneficiario</th><th>DNI</th><th>Cultivo</th><th>Ha</th><th>Estado</th></tr>${D.parcelas.slice(0,300).map(p=>{ const b = D.productores.find(x=>x.id===p.productor_id)||{}; return `<tr><td>${escHtml(p.nombre||"")}</td><td>${escHtml(nombreProd(b))}</td><td>${escHtml(b.dni||"")}</td><td>${escHtml(cultivoTxt(p.cultivo))}</td><td>${(+p.ha||0).toFixed(2)}</td><td>${EST_TXT[p.estado]||p.estado}</td></tr>`; }).join("")||'<tr><td colspan="6">Sin parcelas</td></tr>'}</table>
+    <p class="pie">Generado con AGRIGIS · Los datos son los registrados por el equipo de la institución.</p>
+    <button onclick="print()" style="margin-top:12px;padding:8px 14px">Imprimir / guardar como PDF</button>
+    <script>setTimeout(()=>print(), 600)<\/script></body></html>`);
+  w.document.close();
+}
+
+/* ---------- Fichas propias del usuario independiente (Campo, Acopio, Transformación) ---------- */
+function fichasExtra(){ try{ return getCurrentPredio() ? JSON.parse(localStorage.getItem(pKey("fichas_extra"))||"[]") : []; }catch(e){ return []; } }
+function aplicarFichasExtra(){
+  const ex = fichasExtra();
+  ["campo","primario","transformacion"].forEach(a=>{
+    if(!AREAS[a]) return;
+    AREAS[a].modules = AREAS[a].modules.filter(m=>!m.extra);
+    AREAS[a].groups = (AREAS[a].groups||[]).filter(g=>g!=="Mis fichas");
+    const mias = ex.filter(f=>f.area===a);
+    if(mias.length){ AREAS[a].groups.push("Mis fichas"); mias.forEach(f=>AREAS[a].modules.push(Object.assign({}, f, {group:"Mis fichas", extra:true}))); }
+  });
+}
+async function crearFichaPropia(){
+  if(!getCurrentPredio()){ aviso("Las fichas propias son para tu finca."); return; }
+  const r = await formulario("Crear ficha propia · " + uiNombre(currentArea), [
+    {id:"nombre", label:"Nombre de la ficha", requerido:true, ph:"Ej.: Control de sombra"},
+    {id:"desc", label:"Para qué sirve (opcional)"},
+    {id:"campos", label:"Datos que vas a llenar (uno por línea). Tipos: texto, número, fecha, nota", tipo:"area", requerido:true, valor:"Lote | texto\nCantidad (kg) | número\nResponsable | texto\nObservaciones | nota"}
+  ], "Crear ficha");
+  if(!r) return;
+  const T = {texto:"text", numero:"number", "número":"number", fecha:"date", nota:"textarea"};
+  const fields = [{k:"fecha", l:"Fecha", t:"date"}];
+  r.campos.split(/\n+/).map(l=>l.trim()).filter(Boolean).forEach((l,i)=>{
+    const [et, tp] = l.split("|").map(x=>(x||"").trim());
+    const t = T[normTxt(tp||"texto")] || T[(tp||"").toLowerCase()] || "text";
+    if(normTxt(et)==="fecha") return;
+    fields.push({k:"c"+(i+1)+"_"+slug(et).slice(0,20), l:et, t, full: t==="textarea"});
+  });
+  if(fields.length<2){ aviso("Agrega al menos un dato."); return; }
+  const id = "x_" + slug(r.nombre).slice(0,24) + "_" + Date.now().toString(36);
+  const lista = fichasExtra(); lista.push({area:currentArea, id, name:r.nombre, desc:r.desc||"Ficha propia", fields});
+  localStorage.setItem(pKey("fichas_extra"), JSON.stringify(lista));
+  currentModuleId = id; renderAll();
+  aviso("✓ Ficha creada. Ya puedes registrar en ella.");
+}
+function quitarFichaPropia(id){
+  const n = getRecords(id).length;
+  if(!confirm(n ? `Esta ficha tiene ${n} registro(s). Se ocultará la ficha, pero sus registros se conservan guardados. ¿Quitarla?` : "¿Quitar esta ficha propia?")) return;
+  localStorage.setItem(pKey("fichas_extra"), JSON.stringify(fichasExtra().filter(f=>f.id!==id)));
+  currentModuleId = "inicio"; renderAll();
 }
 
 
@@ -3717,8 +3996,12 @@ function actualizarMenuAdmin(){
   m.querySelectorAll("[data-adm]").forEach(b=>{
     b.onclick = ()=>{ currentModuleId = "admin:"+b.dataset.adm; renderAll(); window.scrollTo({top:0}); };
   });
+  m.querySelectorAll("[data-mod]").forEach(b=>{
+    b.onclick = ()=>{ if(b.dataset.mod==="orgs") window.__org = null; currentModuleId = b.dataset.mod; renderAll(); window.scrollTo({top:0}); };
+  });
 }
 function marcarMenuAdmin(){
+  document.querySelectorAll("#adminMenu [data-mod]").forEach(b=>b.classList.toggle("active", currentModuleId===b.dataset.mod));
   document.querySelectorAll("#adminMenu [data-adm]").forEach(b=>b.classList.toggle("active", currentModuleId==="admin:"+b.dataset.adm));
 }
 function renderAdminIntegrado(main, tab){
@@ -4017,7 +4300,8 @@ function portadaHTML(){
   </section>`;
 }
 function renderPortada(main){
-  main.innerHTML = portadaHTML();
+  main.innerHTML = portadaHTML() + (typeof accesosPortadaHTML==="function" ? accesosPortadaHTML() : "");
+  if(typeof conectarAccesosPortada==="function") conectarAccesosPortada(main);
 }
 /* Portada pública (antes de iniciar sesión) */
 (function(){
@@ -4041,6 +4325,7 @@ function renderModuleView(main, moduleId){
         <button id="btnExportExcel">Excel</button>
         <button id="btnShareExcel">Compartir</button>
         ${moduleId==="plagas"?'<button id="btnConsultarAgronomos" style="background:#25D366;color:#fff;border:none;">📷 Consultar a agrónomos</button>':""}
+        ${m.extra ? '<button id="btnQuitarFicha" title="Quitar esta ficha propia">🗑 Quitar ficha</button>' : ""}
         <button class="primary" id="btnNewRecord">+ Nuevo registro</button>
       </div>
     </div>
@@ -4048,6 +4333,7 @@ function renderModuleView(main, moduleId){
     <div id="tableArea"></div>`;
   document.getElementById("searchBox").oninput = (e)=>{ currentFilterText=e.target.value; renderTable(moduleId, fields); };
   document.getElementById("btnNewRecord").onclick = ()=> openModal(moduleId, null);
+  const bq = document.getElementById("btnQuitarFicha"); if(bq) bq.onclick = ()=>quitarFichaPropia(moduleId);
   document.getElementById("btnExportExcel").onclick = ()=> exportModuleExcel(moduleId, false);
   document.getElementById("btnShareExcel").onclick = ()=> exportModuleExcel(moduleId, true);
   if(moduleId==="plagas"){
