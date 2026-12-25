@@ -298,7 +298,10 @@ alter table public.agrigis_org_registros enable row level security;
 alter table public.agrigis_solicitudes enable row level security;
 
 do $$ declare t text; p text; begin
-  for t, p in select tablename, policyname from pg_policies where schemaname='public' and policyname like 'agr_%' loop
+  for t, p in select tablename, policyname from pg_policies
+      where schemaname='public' and policyname like 'agr\_%'
+        and tablename in ('agrigis_organizaciones','agrigis_org_miembros','agrigis_productores','agrigis_org_productores','agrigis_parcelas',
+                          'agrigis_visitas','agrigis_actividades','agrigis_entregas','agrigis_pagos','agrigis_org_registros','agrigis_solicitudes') loop
     execute format('drop policy if exists %I on public.%I', p, t);
   end loop;
 end $$;
