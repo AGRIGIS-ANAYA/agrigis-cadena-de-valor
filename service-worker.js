@@ -9,7 +9,7 @@
    existe, por lo que nunca se instalaba; además no estaba registrada.)
 ===================================== */
 
-const VERSION = "agrigis-v39-20261225";  // cambiar en cada publicación importante
+const VERSION = "agrigis-v40-20270101";  // cambiar en cada publicación importante
 const SHELL = [
   "./",
   "./index.html",
@@ -18,7 +18,17 @@ const SHELL = [
   "./assets/logo.png",
   "./assets/icon-192.png",
   "./assets/icon-512.png",
-  "./assets/portada_cacao.jpg"
+  "./assets/portada_cacao.jpg",
+  "./src/agriquest/zee_motor.js?v=40",
+  "./src/agriquest/mapas.js?v=40",
+  "./src/agriquest/zee_trabajo.js?v=40",
+  "./src/agriquest/laminas.js?v=40",
+  "./datos/limites.json",
+  "./src/agriquest/lib/shp.min.js",
+  "./datos/sectores.json",
+  "./datos/sectores/distritos.json",
+  "./datos/zee.json",
+  "./datos/catastro.json"
 ];
 const CDN_HOSTS = ["cdn.jsdelivr.net", "cdnjs.cloudflare.com", "unpkg.com"];
 

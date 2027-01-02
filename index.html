@@ -1002,7 +1002,7 @@ let currentArea = "campo";
 let currentModuleId = "inicio";
 let currentUserName = "";
 
-const VERSION_APP = "v39 · 25-12-2026";
+const VERSION_APP = "v40 · 01-01-2027";
 /* ================= Supabase: conexión y sincronización ================= */
 const SUPABASE_URL = "https://ldsencyeydodpgtmddji.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_OQd40jQcb-4OIryN8IaKHQ_k9GCdejW";
@@ -1049,7 +1049,7 @@ async function syncPushMapa(key, rawValue){
       valor = JSON.stringify(comb);
       localStorage.__setSinSync(key, valor);
       aviso(`Se conservaron ${comb.length-local.length} elemento(s) agregados desde QGIS u otro equipo.`);
-      if(currentArea==="agriquest") setTimeout(()=>renderAll(), 50);
+      if(currentArea==="agriquest" && (!window.AQM || AQM._S.tab==="predio")) setTimeout(()=>renderAll(), 50);
     }
   }
   const t = new Date().toISOString();
@@ -1072,7 +1072,7 @@ async function refrescarMapaDesdeNube(){
     if(JSON.stringify(final) !== JSON.stringify(local)){ localStorage.__setSinSync(r.data_key, JSON.stringify(final)); cambio = true; }
     fijarBase(r.data_key, final, r.updated_at);
   });
-  if(cambio && currentArea==="agriquest" && document.getElementById("appScreen").style.display!=="none"){ renderAll(); aviso("Mapa actualizado con los cambios de QGIS."); }
+  if(cambio && currentArea==="agriquest" && (!window.AQM || (AQM._S.tab==="predio" && !aqDrawing && aqEditingIndex===null)) && document.getElementById("appScreen").style.display!=="none"){ renderAll(); aviso("Mapa actualizado con los cambios de QGIS."); }
 }
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) refrescarMapaDesdeNube(); });
 setInterval(()=>{ if(!document.hidden) refrescarMapaDesdeNube(); }, 60000);
@@ -2172,7 +2172,7 @@ function capaANP(pane){
    ===================================================================== */
 /* [pestaña, título, ícono, grupo (c = trabajo en campo, g = gestión), módulo contratado, solo gestores] */
 const ORG_MODULOS = [
-  ["campo","Campo","🌱","c","finca",false], ["agriquest","AgriQuest","🗺️","c","parcelas",false], ["agritec","AgriTec","🧑‍🌾","c","visitas",false],
+  ["campo","Campo","🌱","c","finca",false], ["agriquest","AgriQuest","🗺️","c","parcelas",false], ["agritec","AgriTec","🧑‍🌾","c","visitas",false], ["mapas","Mapas y ZEE","🧩","c","mapas",false],
   ["acopio","Acopio","🫘","c","acopio",false], ["transformacion","Transformación","🍫","c","transformacion",false],
   ["resumen","Resumen","📊","g",null,false], ["beneficiarios","Beneficiarios","👨‍🌾","g","beneficiarios",false], ["actividades","Proyectos y entregas","🎁","g","actividades",false],
   ["tecnicos","Técnicos","🧑‍💼","g","tecnicos",true], ["revisiones","Revisiones","✅","g","revisiones",true], ["reportes","Reportes","📥","g","reportes",true], ["ajustes","Plan y ajustes","⚙️","g",null,true]
@@ -2384,7 +2384,7 @@ async function renderOrg(main){
   main.querySelectorAll(".org-tabs button").forEach(b=>b.onclick = ()=>{ window.__orgTab = b.dataset.t; renderOrg(main); });
   const body = document.getElementById("orgBody");
   if(o.estado==="suspendido" && !admin){ body.innerHTML = ""; return; }
-  const f = {resumen:orgResumen, beneficiarios:orgBeneficiarios, agriquest:orgParcelas, tecnicos:orgTecnicos, agritec:orgVisitas, actividades:orgActividades,
+  const f = {resumen:orgResumen, beneficiarios:orgBeneficiarios, agriquest:orgParcelas, mapas:(b,o)=>AQM.montarOrg(b,o), tecnicos:orgTecnicos, agritec:orgVisitas, actividades:orgActividades,
     campo:(b,o)=>orgCadena(b,o,"campo"), acopio:(b,o)=>orgCadena(b,o,"primario"), transformacion:(b,o)=>orgCadena(b,o,"transformacion"),
     revisiones:orgRevisiones, reportes:orgReportes, ajustes:orgAjustes}[window.__orgTab];
   try{ await f(body, o, main); }catch(e){ body.innerHTML = `<div class="card"><div class="alert danger">No se pudo cargar: ${escHtml(e.message||String(e))}</div></div>`; }
@@ -2846,7 +2846,7 @@ async function orgAjustes(body, o, main){
   let uso = null; if(admin){ const r = await sb.rpc("agrigis_uso"); if(!r.error) uso = r.data; }
   const usadoMB = uso ? ((uso.storage_por_org||{})[o.id]||0)/1048576 : null;
   const { data: pagos } = await sb.from("agrigis_pagos").select("*").eq("org_id", o.id).order("fecha", {ascending:false});
-  const MODS = [["beneficiarios","Beneficiarios"],["parcelas","Parcelas"],["tecnicos","Técnicos"],["visitas","Visitas"],["actividades","Actividades y entregas"],["finca","Cadena: finca (BPA)"],["acopio","Cadena: acopio, fermentación y almacén"],["transformacion","Cadena: planta de transformación"],["revisiones","Revisiones"],["reportes","Reportes"]];
+  const MODS = [["beneficiarios","Beneficiarios"],["parcelas","Parcelas"],["tecnicos","Técnicos"],["visitas","Visitas"],["actividades","Actividades y entregas"],["finca","Cadena: finca (BPA)"],["acopio","Cadena: acopio, fermentación y almacén"],["transformacion","Cadena: planta de transformación"],["revisiones","Revisiones"],["reportes","Reportes"],["mapas","Mapas editables y sectores del VRAEM"],["zee","Hacer ZEE (servicio)"]];
   const d = diasHasta(o.vigencia_hasta);
   body.innerHTML = `
     <div class="card"><b>Plan</b>
@@ -2948,7 +2948,7 @@ async function renderOrgConsumo(main){
 async function renderOrgSolicitudes(main){
   const { data, error } = await sb.from("agrigis_solicitudes").select("*").order("created_at", {ascending:false}).limit(300);
   if(error){ main.innerHTML = `<div class="card"><div class="alert danger">${escHtml(error.message)}</div></div>`; return; }
-  const MODS = [["campo","Campo (finca y mapa)"],["acopio","Acopio: fermentación, secado y almacén"],["transformacion","Transformación"],["asistencia","Asistencia técnica"]];
+  const MODS = [["campo","Campo (finca y mapa)"],["acopio","Acopio: fermentación, secado y almacén"],["transformacion","Transformación"],["asistencia","Asistencia técnica"],["zee","Hacer ZEE (servicio)"]];
   main.innerHTML = `<div class="module-head"><div><h2>Solicitudes de productores</h2><p>Productores independientes que piden acceso a más módulos. Para ellos AGRIGIS es gratis.</p></div><button id="slVolver">← Instituciones</button></div>
     ${(data||[]).map(s=>`<div class="card org-rev"><div><b>${escHtml(s.nombre||"Productor")}</b> ${s.estado==="pendiente"?chipEstado("pendiente"):`<span class="org-est" style="background:${s.estado==="aprobada"?"#2e7d32":"#6b7280"}">${s.estado}</span>`}<small>DNI ${escHtml(s.dni||"—")} · ${escHtml(s.telefono||"")} · ${escHtml(s.distrito||"")} · ${(s.cultivos||[]).map(cultivoTxt).join(", ")}</small><small>Pide: ${(s.actividades||[]).join(", ")}</small>${s.mensaje?`<small>«${escHtml(s.mensaje)}»</small>`:""}<small>${fechaCorta(s.created_at)}</small></div>
       ${s.estado==="pendiente"?`<div class="aj-mods">${MODS.map(([k,t])=>`<label><input type="checkbox" class="sm-${s.id}" value="${k}" ${k==="campo"||(s.actividades||[]).includes(k)?"checked":""}> ${t}</label>`).join("")}</div><div class="org-rev-b"><button class="primary" data-ok="${s.id}">Aprobar</button><button data-no="${s.id}">Rechazar</button></div>`:""}</div>`).join("") || `<div class="card" style="font-size:13px;color:var(--gray-500);">No hay solicitudes.</div>`}`;
@@ -2996,7 +2996,7 @@ async function conectarSolicitud(){
   b.onclick = async ()=>{
     const p = window.perfilApp || {};
     const r = await formulario("Solicitar módulos", [
-      {id:"act", label:"¿Qué necesitas registrar?", tipo:"select", opciones:[{v:"acopio",t:"Acopio: fermentación, secado y almacén"},{v:"transformacion",t:"Transformo y vendo mi producto"},{v:"acopio,transformacion",t:"Acopio y transformación"},{v:"asistencia",t:"Asistencia técnica"}]},
+      {id:"act", label:"¿Qué necesitas registrar?", tipo:"select", opciones:[{v:"acopio",t:"Acopio: fermentación, secado y almacén"},{v:"transformacion",t:"Transformo y vendo mi producto"},{v:"acopio,transformacion",t:"Acopio y transformación"},{v:"asistencia",t:"Asistencia técnica"},{v:"zee",t:"Hacer ZEE (zonificación, servicio)"}]},
       {id:"cultivo", label:"Cultivo", tipo:"select", opciones:[{v:"cacao",t:"Cacao"},{v:"cafe",t:"Café"},{v:"cacao,cafe",t:"Cacao y café"}]},
       {id:"telefono", label:"Celular", valor:""}, {id:"mensaje", label:"Mensaje (opcional)", tipo:"area"}
     ], "Enviar solicitud");
@@ -5904,6 +5904,7 @@ function renderAgriQuest(main){
       <div id="aqExpMsg" style="font-size:12px;margin-top:6px;"></div>
     </div>`;
 
+  if(window.AQM) AQM.montar(main);
   setTimeout(()=> initAqMap(), 50);
   if(bjActiva){ bjActiva = false; window.removeEventListener("deviceorientationabsolute", bjHandler); window.removeEventListener("deviceorientation", bjHandler); }
   if(localStorage.getItem("ui_brujula_agrigis")==="1" && /Android/i.test(navigator.userAgent)) setTimeout(()=>{ const b=document.getElementById("btnAqBrujula"); if(b) alternarBrujula(b); }, 300);
@@ -5958,13 +5959,15 @@ function initAqMap(){
   if(navigator.geolocation){
     navigator.geolocation.getCurrentPosition(pos=>{
       const ll = [pos.coords.latitude, pos.coords.longitude];
-      aqMap.setView(ll, 16);
+      if(!window.AQM || AQM._S.tab==="predio") aqMap.setView(ll, 16);
       if(aqUserMarker) aqMap.removeLayer(aqUserMarker);
       aqUserMarker = L.circleMarker(ll, {radius:8, color:"#2b5f8a", fillColor:"#2b5f8a", fillOpacity:0.8}).addTo(aqMap).bindPopup("Tu ubicación actual");
       loadWeather(ll[0], ll[1]);
     }, ()=>{}, {enableHighAccuracy:true});
   }
   aqMap.on('click', onAqMapClick);
+  aqMap._distritos = capaDist;
+  if(window.AQM && document.querySelector(".aqm-tabs")) AQM.mapaListo(aqMap);   /* sectores, catastro, mapas y ZEE */
 }
 
 function onAqMapClick(e){
@@ -6504,5 +6507,9 @@ if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){
   });
 }
 </script>
+<script src="src/agriquest/zee_motor.js?v=40"></script>
+<script src="src/agriquest/mapas.js?v=40"></script>
+<script src="src/agriquest/zee_trabajo.js?v=40"></script>
+<script src="src/agriquest/laminas.js?v=40"></script>
 </body>
 </html>
